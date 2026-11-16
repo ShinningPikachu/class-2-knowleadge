@@ -235,6 +235,10 @@ final class AppModel: ObservableObject {
         try await backend.call("voice.install_default")
     }
 
+    func installNaturalVoice() async throws -> VoiceOptions {
+        try await backend.call("voice.install_natural")
+    }
+
     func synthesizeVoice(
         _ text: String,
         voice requestedVoice: String? = nil,
@@ -247,7 +251,7 @@ final class AppModel: ObservableObject {
             let options = try await availableVoices()
             guard let first = options.voices.first else {
                 throw NativeBackendError.processFailed(
-                    options.setupMessage.isEmpty ? "Install a Piper voice before narrating." : options.setupMessage
+                    options.setupMessage.isEmpty ? "Install a local voice before narrating." : options.setupMessage
                 )
             }
             voice = first

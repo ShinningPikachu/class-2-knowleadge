@@ -1,0 +1,461 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 7: Uncertainty in Game Trees (9 Nov)",
+    "section_label": "Slide",
+    "completed": 50,
+    "total": 50,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Fundamentals of Artificial Intelligence",
+      "summary": "This lecture introduces game trees with uncertainty within the fundamentals of artificial intelligence, presented by Professor Tias Guns for the 2026-27 academic year. The material builds upon concepts from UC Berkeley's CS188 course to explore decision-making processes where outcomes are not fully deterministic.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "FAI: Reasoning & decisions",
+      "summary": "The \"FAI: Reasoning & decisions\" course schedule outlines ten lectures covering algorithmic search fundamentals, constraint satisfaction, game trees, Markov decision processes, and logic-based planning. The curriculum progresses from deterministic search applications to stochastic environments, supplemented by two project hackerspaces and a guest lecture on AI ethics. Key topics include informed search, uncertainty in game trees, SAT solving, and first-order logic, culminating in an exam information session.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "The game tree story so far…",
+      "summary": "This review covers two-player, zero-sum, deterministic, observable, turn-taking games where Minimax defines rational behavior. A recursive depth-first search implementation requires $O(b^m)$ time and space complexity, though alpha-beta pruning with ideal node ordering reduces the time complexity to $O(b^{m/2})$. To address scalability in large game trees, evaluation functions are employed for depth-bounded search.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Outline",
+      "summary": "The lecture outline introduces two core topics: games that incorporate chance elements and the Monte Carlo tree search algorithm. These concepts will be explored to understand how decision-making strategies adapt when outcomes involve randomness rather than being purely deterministic.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Worst-Case vs. Average Case",
+      "summary": "Worst-case and average-case analyses distinguish how algorithms perform under different input conditions. The worst case represents the maximum possible running time (e.g., 100), while the average case reflects typical performance based on probabilistic inputs (e.g., 9 or 10). Crucially, these uncertain outcomes are governed by chance rather than an adversary deliberately constructing the most difficult input to maximize runtime.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 6,
+      "title": "Expectimax Search",
+      "summary": "Expectimax search computes average-case outcomes for environments with uncertainty, such as explicit randomness, unpredictable opponents, or action failures, replacing the worst-case assumption of minimax. It utilizes max nodes for optimal agent decisions and chance nodes that calculate expected utility by taking a weighted average of children based on outcome probabilities. While maximizing expected utility ensures rationality over repeated trials, it does not guarantee success in any single instance due to inherent luck.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 7,
+      "title": "Video of Demo Minimax vs Expectimax (Min)",
+      "summary": "This section presents a video demonstration comparing the decision-making behaviors of the Minimax and Expectimax algorithms in a scenario where the opponent acts as a minimizing agent. The visual comparison illustrates how Minimax assumes an adversarial opponent that always selects the worst possible outcome for the player, whereas Expectimax incorporates probabilistic chance nodes to model uncertain outcomes rather than assuming optimal opposition.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Video of Demo Minimax vs Expectimax (Exp)",
+      "summary": "This section presents a video demonstration comparing the decision-making behaviors of the Minimax and Expectimax algorithms. The visual comparison illustrates how Minimax, which assumes an optimal opponent, differs from Expectimax, which accounts for probabilistic chance outcomes in its search tree evaluation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Expectimax Pseudocode",
+      "summary": "The Expectimax algorithm recursively evaluates game states by returning the utility for terminal states or delegating to specific functions based on the next agent. The `max-value` function selects the maximum utility among successors, while the `exp-value` function calculates the expected value by summing the products of each successor's probability and its recursive value. This structure allows the algorithm to handle both deterministic maximizing moves and stochastic chance events within a single decision framework.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Probabilities",
+      "summary": "The lecture introduces the topic of probabilities, a fundamental concept in statistics used to quantify the likelihood of events occurring. As no specific definitions, formulas, or examples were provided in the aligned transcript for this section, the material serves as a thematic header indicating the upcoming discussion on chance and uncertainty.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Reminder: Probabilities",
+      "summary": "A random variable represents an event with an unknown outcome, while a probability distribution assigns weights to those outcomes. For instance, freeway traffic (T) can be none, light, or heavy with probabilities of 0.25, 0.50, and 0.25 respectively; these values must always be non-negative and sum to one. As new evidence emerges, such as the time being 8 a.m., these probabilities update via conditional probability, increasing the likelihood of heavy traffic from 0.25 to 0.60.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 12,
+      "title": "The expected value of a function of a random variable is",
+      "summary": "The expected value of a function of a random variable is the average outcome weighted by its probability distribution. To compute this, multiply each possible outcome by its corresponding probability and sum the results, as illustrated by calculating the expected travel time to an airport using specific probabilities for 20, 30, and 60-minute durations. These probabilities are typically derived from a given probabilistic model describing how an opponent or environment behaves within expectation nodes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 13,
+      "title": "In expectimax search, we have a probabilistic model",
+      "summary": "Expectimax search employs a probabilistic model to predict opponent or environment behavior at chance nodes, ranging from simple uniform distributions to complex computations. This approach calculates expected values by weighting outcomes with their probabilities, allowing agents to hedge bets against random actions rather than assuming worst-case scenarios like Minimax. While alpha-beta pruning is theoretically possible, the loose bounds created by probability multiplication make it rarely effective in practice for these trees.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 14,
+      "title": "Expectimax Pseudocode",
+      "summary": "The `exp-value` function calculates the expected utility of a state by initializing a sum to zero and iterating through all successors. For each successor, it multiplies the probability of that outcome by its value and accumulates the result. As demonstrated in the example, combining outcomes with values 8, 24, and -12 weighted by probabilities 1/2, 1/3, and 1/6 respectively yields a final expected value of 10.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Expectimax Example",
+      "summary": "This Expectimax example illustrates a decision tree where chance nodes, each with three equally likely outcomes (probability 1/3), branch into terminal states with values such as 12, 9, 6, 0, 3, 2, 15, 4, and 6. The algorithm calculates the expected utility at each chance node by averaging these leaf values, allowing a maximizing agent to select the action leading to the highest expected outcome under uncertainty.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Quiz: Informed Probabilities",
+      "summary": "When an opponent uses a depth-2 minimax strategy 80% of the time and moves randomly otherwise, Expectimax is the appropriate search algorithm. Determining probabilities for each chance node requires simulating the opponent's behavior, which becomes computationally expensive, especially if recursive simulation of the opponent modeling you is needed. However, because minimax possesses the property that such nested simulations collapse into a single game tree, this specific scenario remains tractable despite the general slowness of simulating informed probabilities.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Expectimax Pruning?",
+      "summary": "The slide presents a visual inquiry into whether pruning techniques applicable to minimax trees can be extended to Expectimax trees, which model stochastic environments using chance nodes. The diagram displays a tree structure with specific utility values (12, 9, 3, 2) at leaf nodes and uniform probabilities (1/3) assigned to branches emerging from chance nodes. This setup serves as the basis for evaluating if bounds can be established to safely eliminate subtrees without affecting the final expected value calculation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Modeling Assumptions",
+      "summary": "This section introduces the concept of modeling assumptions, which are the foundational simplifications or constraints adopted when constructing a theoretical model to represent a real-world system. These assumptions define the boundaries and conditions under which the model operates, allowing for tractable analysis while acknowledging that no model can capture every detail of reality.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Assumptions vs. Reality",
+      "summary": "Experiments comparing Minimax and Expectimax against adversarial or random ghosts reveal that matching the algorithm to reality is critical for performance. While Minimax guarantees wins in both scenarios by assuming worst-case behavior, Expectimax fails catastrophically (1/5 wins, negative score) against an adversarial ghost due to excessive risk-taking, yet achieves the highest average score (503) against random ghosts by exploiting their unpredictability. This demonstrates that modeling an opponent as optimistic when they are actually rational leads to dangerous failures, whereas pessimistic assumptions ensure safety but may sacrifice potential utility in benign…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 20,
+      "title": "Assumptions vs. Reality",
+      "summary": "Experimental results comparing Minimax and Expectimax agents reveal how performance depends on the accuracy of world assumptions. While Minimax consistently wins against both adversarial and random ghosts, Expectimax fails dramatically against adversarial opponents (winning only 1/5 games with a negative average score) despite excelling against random ones. This contrast demonstrates that Expectimax's probabilistic model is highly effective when ghost behavior matches its randomness assumption but becomes a critical liability when facing deterministic, seeking adversaries.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Assumptions vs. Reality",
+      "summary": "Experimental results comparing Minimax and Expectimax agents reveal how performance depends on the accuracy of world assumptions. While Minimax consistently wins against both adversarial and random ghosts, Expectimax fails dramatically against adversarial opponents (winning only 1/5 games with a negative average score) despite excelling against random ones. This contrast demonstrates that Expectimax's probabilistic model is highly effective when ghost behavior matches its randomness assumption but becomes a critical liability when facing deterministic, seeking adversaries.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Assumptions vs. Reality",
+      "summary": "Experimental results comparing Minimax and Expectimax agents reveal how performance depends on the accuracy of world assumptions. While Minimax consistently wins against both adversarial and random ghosts, Expectimax fails dramatically against adversarial opponents (winning only 1/5 games with a negative average score) despite excelling against random ones. This contrast demonstrates that Expectimax's probabilistic model is highly effective when ghost behavior matches its randomness assumption but becomes a critical liability when facing deterministic, seeking adversaries.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Assumptions vs. Reality",
+      "summary": "Experimental results comparing Minimax and Expectimax agents reveal how performance depends on the accuracy of world assumptions. While Minimax consistently wins against both adversarial and random ghosts, Expectimax fails dramatically against adversarial opponents (1/5 wins, -303 score) because it incorrectly assumes randomness, yet excels against truly random ghosts (5/5 wins, 503 score). These outcomes, derived from five games using depth-4 Pacman search versus depth-2 ghost search, demonstrate that Expectimax is highly sensitive to the mismatch between its probabilistic model and actual agent behavior.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Video of Demo World Assumptions",
+      "summary": "This section presents a video demonstration illustrating the assumptions underlying the Minimax algorithm applied to Pacman. The scenario specifically features an adversarial ghost, representing an opponent that actively attempts to minimize Pacman's utility rather than acting randomly or cooperatively. This setup validates the core requirement of Minimax: modeling the environment as a zero-sum game where one agent maximizes its score while the other minimizes it.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Video of Demo World Assumptions",
+      "summary": "This demonstration illustrates the behavior of a Minimax Pacman agent operating in a world where ghosts act randomly. The scenario contrasts the optimal decision-making of the Minimax algorithm against non-strategic, stochastic ghost movements to highlight how the agent navigates uncertainty without assuming adversarial intelligence from opponents.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Video of Demo World Assumptions",
+      "summary": "This section presents a video demonstration of the Expectimax algorithm applied to Pacman, specifically under the assumption that ghosts behave randomly. The demo illustrates how the agent makes decisions by evaluating expected utility across possible future states where opponent actions are modeled as stochastic rather than adversarial. This visualization highlights the practical application of Expectimax in environments with uncertain, non-deterministic opponents.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Video of Demo World Assumptions",
+      "summary": "This section presents a video demonstration of the Expectimax algorithm applied to Pacman, specifically under the assumption that ghosts act as adversarial agents. Unlike probabilistic models where ghost movements are random, this scenario treats opponents as rational entities actively attempting to minimize Pacman's utility. The demo illustrates how the Expectimax decision-making process adapts when facing strategic adversaries rather than stochastic environments.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 28,
+      "title": "The Dangers of Optimism and Pessimism",
+      "summary": "Dangerous optimism occurs when one assumes outcomes are driven by chance in a world that is actually adversarial, leading to unpreparedness for intentional threats. Conversely, dangerous pessimism involves assuming the worst-case scenario will occur even when it is unlikely, resulting in unnecessary fear or paralysis. Both mindsets distort reality by misaligning expectations with the true nature of the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 29,
+      "title": "Other Game Types",
+      "summary": "The lecture identifies \"Other Game Types\" as a distinct category within the broader classification of games, though no specific examples, definitions, or characteristics for these types are provided in the current slide or aligned transcript. This section serves as a placeholder indicating that additional game classifications exist beyond those previously discussed, without elaborating on their mechanics or strategic implications at this stage.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Mixed Layer Types",
+      "summary": "Mixed layer types, exemplified by Backgammon, utilize the expectiminimax algorithm to handle games combining strategic decisions with chance events. In this framework, the environment acts as an additional \"random agent\" that moves after each player, modeling dice rolls as expectation nodes rather than deterministic actions. This approach significantly increases the branching factor, as a single turn can yield 21 possible dice outcomes, requiring each node to compute the appropriate combination of its children based on whether it represents a max, min, or chance event.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 31,
+      "title": "Example: Backgammon",
+      "summary": "Backgammon's high branching factor, driven by 21 possible dice rolls and roughly 20 legal moves, creates an enormous search space where deep expectiminimax becomes computationally expensive. However, as search depth increases, the probability of reaching any specific node shrinks significantly, diminishing the marginal utility of deeper exploration compared to investing in a strong evaluation function. Consequently, historic systems like TD-Gammon achieved world-champion performance using only depth-2 search combined with reinforcement learning, demonstrating that limited-depth search is less damaging in stochastic games than in deterministic ones.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 32,
+      "title": "Chance outcomes in trees",
+      "summary": "Decision trees for games with chance outcomes require algorithms beyond standard minimax. While deterministic games like Tic-Tac-Toe and chess use minimax, games involving randomness such as Tetris or investing utilize expectimax to average over probabilistic branches. Backgammon and Monopoly, which combine adversarial moves with chance events, are solved using expectiminimax, integrating both maximization for player choices and expectation for random outcomes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Depth-Limited Expectimax",
+      "summary": "Depth-limited Expectimax computes an estimate of the true expectimax value by terminating the search at a fixed depth rather than exploring the entire game tree. This approach is necessary because calculating the exact value requires prohibitive computational effort, as illustrated by the slide's numerical examples where the estimated values (e.g., 492, 362) approximate the true outcome. The method trades off perfect accuracy for feasibility in complex decision-making scenarios under uncertainty.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 34,
+      "title": "What Values to Use?",
+      "summary": "For worst-case minimax reasoning, the absolute scale of evaluation values is irrelevant; decisions remain invariant under any monotonic transformation that preserves state ordering. In contrast, expectiminimax decisions are only invariant under positive affine transformations ($f(x) = Ax + B$ where $A > 0$), meaning non-linear changes like squaring values alter the outcome. Consequently, expectiminimax evaluation functions must be strictly aligned with actual win probabilities to ensure correct decision-making in stochastic environments.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 35,
+      "title": "36",
+      "summary": "The provided source material for this section contains only the numerical identifier \"36\" without any accompanying explanatory text, definitions, or professor commentary. As no substantive concepts, examples, or clarifications are present in either the slide content or the aligned transcript, no study note regarding lecture material can be generated.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 36,
+      "title": "Monte Carlo Tree Search",
+      "summary": "Monte Carlo Tree Search (MCTS) addresses the limitations of fixed-horizon alpha-beta search in high-branching domains like Go by combining selective search with evaluation by rollouts. Instead of exploring all options to a uniform depth, MCTS creates an unbalanced tree that prioritizes promising actions regardless of depth. It replaces heuristic evaluation functions with rollouts, where games are played to termination using simple policies—potentially random—to count wins and losses as the value estimate.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 37,
+      "title": "Rollouts",
+      "summary": "Rollouts evaluate positions by repeatedly simulating games to a terminal state using a fixed, fast policy without further search, such as random moves or neural network sampling in AlphaGo. The resulting fraction of wins across multiple simulations provides a probabilistic estimate that correlates with the position's true value, where superior rollout policies yield more accurate estimates. While a naive approach allocates equal simulation budgets to all actions, effective strategies recognize that persisting with consistently losing rollouts is inefficient and should redirect resources toward more promising branches.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 38,
+      "title": "MCTS Version 0",
+      "summary": "MCTS Version 0 is a basic Monte Carlo Tree Search approach where N random rollouts are performed from each child of the root node to estimate move quality. The algorithm records the fraction of wins for each move and selects the one with the highest win rate as the optimal action. This method relies entirely on the statistical outcome of these simulations without further tree expansion or backpropagation logic.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 39,
+      "title": "MCTS Version 0",
+      "summary": "MCTS Version 0 is a baseline algorithm where N random rollouts are performed from each child of the root node to estimate move quality. The fraction of wins recorded for each child serves as the evaluation metric, and the algorithm selects the move with the maximum win rate. For instance, if one child yields a 59/100 success rate while others perform lower or zero, that superior move is chosen as the optimal action.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 40,
+      "title": "MCTS Version 0.9",
+      "summary": "MCTS Version 0.9 introduces a strategy to allocate rollouts preferentially to more promising nodes rather than distributing them uniformly. The slide illustrates this concept with specific node statistics, showing visit counts and win ratios (such as 77/140 and 90/150) alongside a node with zero visits, highlighting the algorithm's focus on exploring high-value areas of the search tree.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 41,
+      "title": "MCTS Version 0.9",
+      "summary": "MCTS Version 0.9 improves efficiency by allocating rollouts to more promising nodes rather than wasting them on branches that yield no utility. While a node with the highest current win rate might seem optimal, the professor highlights the difficulty in defining \"promising\" when comparing nodes with vastly different sample sizes, such as a high-performing but under-sampled branch versus a well-explored one. This version introduces the critical need to balance exploration of uncertain branches against exploitation of known winners to accurately determine the best action.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 42,
+      "title": "MCTS Version 1.0",
+      "summary": "MCTS Version 1.0 balances exploration and exploitation by allocating rollouts to both the most promising nodes, which have high win rates, and the most uncertain nodes, which require further investigation. The slide illustrates this trade-off with three examples: a highly successful node (61/100), a moderately successful one (48/100), and a rarely visited but potentially valuable node (6/10). This dual allocation strategy ensures the algorithm refines known good paths while discovering new opportunities.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 43,
+      "title": "UCB (Upper Confidence Bound) metric",
+      "summary": "The Upper Confidence Bound (UCB1) metric guides node selection in MCTS by balancing exploitation of promising moves against exploration of uncertain ones. It combines the average utility of rollouts, such as win counts, with an exploration bonus proportional to the square root of log(parent visits) divided by current visits. This bonus is significant for nodes with few visits, encouraging further sampling, but diminishes as visit counts increase, ensuring the algorithm eventually prioritizes high-utility actions despite the formula's origins in bandit problems rather than tree search.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 44,
+      "title": "MCTS Version 2.0: UCT (Upp. Conf. Trees)",
+      "summary": "Unlike previous algorithms that store only a frontier, MCTS maintains the entire explored search tree in memory. The UCT algorithm repeatedly applies the Upper Confidence Bound (UCB) formula to recursively select a path from the root to a not-fully-expanded node, expands it by adding a new child, and runs a rollout where only the win/loss result is stored while intermediate actions are discarded. After updating win counts ($U$) and visit counters ($N$) back up to the root, this cycle continues until time expires; the final action is then chosen based…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 45,
+      "title": "UCT Example",
+      "summary": "This UCT example calculates selection scores for child nodes using the formula $U(n)/N(n) + C\\sqrt{\\log(N_{parent})/N(n)}$ with $C=1$. A node visited seven times (one initial rollout upon expansion plus six from its children) yields a score of 0.940, while a less-visited child with zero wins scores 0.977 due to the exploration term. This demonstrates how the algorithm balances exploitation of high win rates against exploring under-sampled nodes, ultimately selecting the latter despite its lower observed utility.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 46,
+      "title": "Why is there no min or max?????",
+      "summary": "Monte Carlo Tree Search omits explicit min/max operators because a node's value, calculated as the weighted average $U(n)/N(n)$, naturally converges to the optimal move. As the number of rollouts approaches infinity, simulations concentrate on the best children, causing their weighted average to reflect the maximum (or minimum) value without requiring alternating layers. Consequently, while UCT theoretically selects the minimax move as $N \\to \\infty$, practical applications operate with finite rollouts where this convergence is approximate.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 47,
+      "title": "Monte Carlo Tree Search",
+      "summary": "Monte Carlo Tree Search (MCTS) integrates selective search with evaluation by rollouts to optimize decision-making at the root. Selective search focuses exploration on tree branches that improve the root decision regardless of depth, while evaluation by rollouts involves playing multiple games to termination from a state using a simple, fast policy to count wins and losses. Although better rollout policies yield more accurate estimates, they must remain computationally efficient to balance the tradeoff between UCT expansion time and rollout duration.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 48,
+      "title": "Deepdive AlphaGo Zero",
+      "summary": "AlphaGo Zero learns to play Go entirely through self-play using a modified Monte Carlo Tree Search (MCTS) that replaces random rollouts with a neural network evaluation. This network simultaneously predicts the state value and action probabilities, which guide node selection via an upper confidence bound formula and are updated during the backup phase. Instead of selecting a single best move, the system returns the visit count distribution from the root node as the final policy, while deeper search iterations refine value estimates by averaging predictions across visited nodes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 49,
+      "title": "Deepdive AlphaGo Zero",
+      "summary": "AlphaGo Zero employs reinforcement learning to master Go without human knowledge by iteratively training a randomly initialized neural network through self-play. For each game state, it runs Monte Carlo Tree Search (MCTS) using the current network, samples an action with temperature, and updates the network via mean squared error on the game outcome and negative log-likelihood on the MCTS policy distribution. This process creates a synergistic loop where MCTS strengthens the neural network's predictions, while the improved network subsequently enhances the efficiency of future MCTS searches.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 50,
+      "title": "Summary",
+      "summary": "Games necessitate decision-making even when optimality is unattainable, relying on bounded-depth search and approximate evaluation functions to enforce computational efficiency through techniques like alpha-beta pruning and Monte Carlo tree search. This domain has driven significant research advancements, including reinforcement learning in checkers, iterative deepening in chess, rational metareasoning in Othello, and solutions for partial-information games like poker. Video games present further challenges due to massive branching factors, enormous state spaces, long horizons, partial observability, and multi-player dynamics.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

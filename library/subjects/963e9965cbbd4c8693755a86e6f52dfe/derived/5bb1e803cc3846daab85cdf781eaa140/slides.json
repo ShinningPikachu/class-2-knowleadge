@@ -1,0 +1,460 @@
+{
+  "metadata": {
+    "source_file": "Lecture_07_Uncertainty_in_Game_Trees_9_Nov_Slides.pdf",
+    "created_at": "2026-11-13T18:36:00.371681+00:00",
+    "slide_count": 50,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Fundamentals of Artificial Intelligence",
+      "content": "Fundamentals of Artificial Intelligence Prof. Tias Guns Lecture 07, 2026-27 Game Trees with Uncertainty Based on the slides of CS188 @ Berkeley",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "FAI: Reasoning & decisions",
+      "content": "FAI: Reasoning & decisions L01: Mon 21/09, 10:35 -- 12:30, Intro AI L02: Mon 28/09, 10:35 -- 12:30, Agents + Search (1/2) L03: Mon 05/10, 10:35 -- 12:30, Search (2/2) HS1: Mon 05/10, 17:00 -- 18:30, #Project hackerspace 1: get rollin’ L04: Mon 12/10, 10:35 -- 12:30, Informed Search L05: Mon 19/10, 10:35 -- 12:30, Constraint Satisfaction Problems L06: Mon 26/10, 10:35 -- 12:30, Game trees HS2: Fri 06/11, 12:35 -- 14:00, #Project hackerspace 2: last resort L07: Mon 09/11, 10:35 -- 12:30, Uncertainty in Game Trees L08: Mon 16/11, 10:35 -- 12:30, Markov Decision Processes L09: Mon 23/11, 10:35 -- 12:30, SAT Solving + Logic L10: Mon 30/11, 10:35 -- 12:30, 1st order Logic + Planning LXX: Mon 07/12, 10:35 -- 12:30, Exam info + Q&A LGG: Thu 17/12, 13:00 – 16:00, Guest Lecture: Ethics in AI Algorithmic fundamentals of search Applications of search in deterministic environments Applications of search in stochastic env. Implications of AI",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "The game tree story so far…",
+      "content": "The game tree story so far… Focus on two-player, zero-sum, deterministic, observable, turn-taking games Minimax defines rational behavior Recursive DFS implementation: space complexity O(bm), time complexity O(bm) Alpha-beta pruning with ideal node ordering reduces time complexity to O(bm/2) Evaluation functions for depth-bounded search (scalability)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Outline",
+      "content": "Outline Games with chance elements Monte Carlo tree search",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Worst-Case vs. Average Case",
+      "content": "Worst-Case vs. Average Case 10 10 9 100 max min Idea: Uncertain outcomes controlled by chance, not an adversary!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Expectimax Search",
+      "content": "Expectimax Search Why wouldn’t we know what the result of an action will be? Explicit randomness: rolling dice Unpredictable opponents: the ghosts respond randomly Actions can fail: when moving a robot, wheels might slip Values should now reflect average-case (expectimax) outcomes, not worst-case (minimax) outcomes Expectimax search: compute the average score under optimal play Max nodes as in minimax search Chance nodes are like min nodes but the outcome is uncertain Calculate their expected utilities I.e. take weighted average (expectation) of children Later, we’ll learn how to formalize the underlying uncertain- result problems as Markov Decision Processes 10 4 5 7 max chance 10 10 9 100",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Video of Demo Minimax vs Expectimax (Min)",
+      "content": "Video of Demo Minimax vs Expectimax (Min)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Video of Demo Minimax vs Expectimax (Exp)",
+      "content": "Video of Demo Minimax vs Expectimax (Exp)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Expectimax Pseudocode",
+      "content": "Expectimax Pseudocode def value(state): if the state is a terminal state: return the state’s utility if the next agent is MAX: return max-value(state) if the next agent is EXP: return exp-value(state) def exp-value(state): initialize v = 0 for each successor of state: p = probability(successor) v += p * value(successor) return v def max-value(state): initialize v = -∞ for each successor of state: v = max(v, value(successor)) return v",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Probabilities",
+      "content": "Probabilities",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Reminder: Probabilities",
+      "content": "Reminder: Probabilities  A random variable represents an event whose outcome is unknown  A probability distribution is an assignment of weights to outcomes  Example: Traffic on freeway Random variable: T = whether there’s traffic Outcomes: T in {none, light, heavy} Distribution: P(T=none) = 0.25, P(T=light) = 0.50, P(T=heavy) = 0.25  Some laws of probability: Probabilities are always non-negative Probabilities over all possible outcomes sum to one  As we get more evidence, probabilities may change: P(T=heavy) = 0.25, P(T=heavy | Hour=8am) = 0.60 You see this in other courses 0.25 0.50 0.25",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "The expected value of a function of a random variable is",
+      "content": "The expected value of a function of a random variable is the average, weighted by the probability distribution over outcomes Example: How long to get to the airport? Reminder: Expectations 0.25 0.50 0.25 Probability: 20 min 30 min 60 min Time: 35 min x x x + +",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "In expectimax search, we have a probabilistic model",
+      "content": "In expectimax search, we have a probabilistic model of how the opponent (or environment) will behave in any state Model could be a simple uniform distribution (roll a die) Model could be sophisticated and require a great deal of computation We have a chance node for any outcome out of our control: opponent or environment The model might say that adversarial actions are likely! For now, assume each chance node magically comes along with probabilities that specify the distribution over its outcomes What Probabilities to Use? Having a probabilistic belief about another agent’s action does not mean that the agent is flipping any coins!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "Expectimax Pseudocode",
+      "content": "Expectimax Pseudocode def exp-value(state): initialize v = 0 for each successor of state: p = probability(successor) v += p * value(successor) return v 5 7 8 24 -12 1/2 1/3 1/6 v = (1/2) (8) + (1/3) (24) + (1/6) (-12) = 10",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Expectimax Example",
+      "content": "Expectimax Example 12 9 6 0 3 2 15 4 6 1/3 1/3 1/3 1/3 1/3 1/3 1/3 1/3 1/3",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Quiz: Informed Probabilities",
+      "content": "Quiz: Informed Probabilities Let’s say you know that your opponent is actually running a depth 2 minimax, using the result 80% of the time, and moving randomly otherwise Question: What tree search should you use? 0.1 0.9 Answer: Expectimax!  To figure out EACH chance node’s probabilities, you have to run a simulation of your opponent  This kind of thing gets very slow very quickly  Even worse if you have to simulate your opponent simulating you…  … except for minimax, which has the nice property that it all collapses into one game tree",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Expectimax Pruning?",
+      "content": "Expectimax Pruning? 12 9 3 2 1/3 1/3 1/3 1/3 1/3 1/3",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Modeling Assumptions",
+      "content": "Modeling Assumptions",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Assumptions vs. Reality",
+      "content": "Assumptions vs. Reality Adversarial Ghost Random Ghost Minimax Pacman Won 5/5 Avg. Score: 483 Won 5/5 Avg. Score: 493 Expectimax Pacman Won 1/5 Avg. Score: -303 Won 5/5 Avg. Score: 503 [Demos: world assumptions (L7D3,4,5,6)] Results from playing 5 games Pacman used depth 4 search with an eval function that avoids trouble Adversarial ghost used depth 2 search with an eval function that seeks Pacman",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "Assumptions vs. Reality",
+      "content": "Assumptions vs. Reality Adversarial Ghost Random Ghost Minimax Pacman Won 5/5 Avg. Score: 483 Won 5/5 Avg. Score: 493 Expectimax Pacman Won 1/5 Avg. Score: -303 Won 5/5 Avg. Score: 503 [Demos: world assumptions (L7D3,4,5,6)] Results from playing 5 games Pacman used depth 4 search with an eval function that avoids trouble Adversarial ghost used depth 2 search with an eval function that seeks Pacman",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Assumptions vs. Reality",
+      "content": "Assumptions vs. Reality Adversarial Ghost Random Ghost Minimax Pacman Won 5/5 Avg. Score: 483 Won 5/5 Avg. Score: 493 Expectimax Pacman Won 1/5 Avg. Score: -303 Won 5/5 Avg. Score: 503 [Demos: world assumptions (L7D3,4,5,6)] Results from playing 5 games Pacman used depth 4 search with an eval function that avoids trouble Adversarial ghost used depth 2 search with an eval function that seeks Pacman",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Assumptions vs. Reality",
+      "content": "Assumptions vs. Reality Adversarial Ghost Random Ghost Minimax Pacman Won 5/5 Avg. Score: 483 Won 5/5 Avg. Score: 493 Expectimax Pacman Won 1/5 Avg. Score: -303 Won 5/5 Avg. Score: 503 [Demos: world assumptions (L7D3,4,5,6)] Results from playing 5 games Pacman used depth 4 search with an eval function that avoids trouble Adversarial ghost used depth 2 search with an eval function that seeks Pacman",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Assumptions vs. Reality",
+      "content": "Assumptions vs. Reality Adversarial Ghost Random Ghost Minimax Pacman Won 5/5 Avg. Score: 483 Won 5/5 Avg. Score: 493 Expectimax Pacman Won 1/5 Avg. Score: -303 Won 5/5 Avg. Score: 503 [Demos: world assumptions (L7D3,4,5,6)] Results from playing 5 games Pacman used depth 4 search with an eval function that avoids trouble Adversarial ghost used depth 2 search with an eval function that seeks Pacman",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Video of Demo World Assumptions",
+      "content": "Video of Demo World Assumptions Minimax Pacman – Adversarial Ghost",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Video of Demo World Assumptions",
+      "content": "Video of Demo World Assumptions Minimax Pacman – Random Ghost",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Video of Demo World Assumptions",
+      "content": "Video of Demo World Assumptions Expectimax Pacman – Random Ghost",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Video of Demo World Assumptions",
+      "content": "Video of Demo World Assumptions Expectimax Pacman – Adversarial Ghost",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "The Dangers of Optimism and Pessimism",
+      "content": "The Dangers of Optimism and Pessimism Dangerous Optimism Assuming chance when the world is adversarial Dangerous Pessimism Assuming the worst case when it’s not likely",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "Other Game Types",
+      "content": "Other Game Types",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Mixed Layer Types",
+      "content": "Mixed Layer Types E.g. Backgammon Expectiminimax Environment is an extra “random agent” player that moves after each min/max agent Each node computes the appropriate combination of its children",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Example: Backgammon",
+      "content": "Example: Backgammon Dice rolls increase b: 21 possible rolls with 2 dice Backgammon + - 20 legal moves Depth 4 = 20 x (21 x 20)3 = 1.2 x 109 As depth increases, probability of reaching a given search node shrinks So usefulness of search is diminished So limiting depth is less damaging But pruning is trickier… Historic AI: TDGammon uses depth-2 search + very good evaluation function + reinforcement learning: world-champion level play Berliner’s BKG9.8 beat world champion in 1979 Image: Wikipedia",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Chance outcomes in trees",
+      "content": "Chance outcomes in trees 10 10 9 100 10 10 9 100 9 10 9 10 10 100 Tictactoe, chess Minimax Tetris, investing Expectimax Backgammon, Monopoly Expectiminimax",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Depth-Limited Expectimax",
+      "content": "Depth-Limited Expectimax … … 492 362 … 400 300 Estimate of true expectimax value (which would require a lot of work to compute)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "What Values to Use?",
+      "content": "What Values to Use? For worst-case minimax reasoning, evaluation function scale doesn’t matter We just want better states to have higher evaluations (get the ordering right) Minimax decisions are invariant with respect to monotonic transformations on values Expectiminimax decisions are invariant with respect to positive affine transformations Expectiminimax evaluation functions have to be aligned with actual win probabilities! 0 40 20 30 x2 0 1600 400 900 x>y => f(x)>f(y) f(x) = Ax+B where A>0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "36",
+      "content": "36",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "Monte Carlo Tree Search",
+      "content": "Monte Carlo Tree Search Methods based on alpha-beta search assume a fixed horizon Pretty hopeless for Go, with b > 300 MCTS combines two important ideas: Evaluation by rollouts – play multiple games to termination from a state s (using a simple, fast rollout policy) and count wins and losses Selective search – explore parts of the tree that will help improve the decision at the root, regardless of depth 37",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "Rollouts",
+      "content": "Rollouts For each rollout: Repeat until terminal: Play a move according to a fixed, fast rollout policy Record the result Fraction of wins correlates with the true value of the position! Having a “better” rollout policy helps 38 “Move 37”",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "MCTS Version 0",
+      "content": "MCTS Version 0 Do N rollouts from each child of the root, record fraction of wins Pick the move that gives the best (max) outcome by this metric 39 57/100 65/100 39/100",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "MCTS Version 0",
+      "content": "MCTS Version 0 Do N rollouts from each child of the root, record fraction of wins Pick the move that gives the best (max) outcome by this metric 40 57/100 59/100 0/100",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "MCTS Version 0.9",
+      "content": "MCTS Version 0.9 Allocate rollouts to more promising nodes 41 77/140 90/150 0/10",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 41,
+      "title": "MCTS Version 0.9",
+      "content": "MCTS Version 0.9 Allocate rollouts to more promising nodes 42 61/100 48/100 6/10",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 42,
+      "title": "MCTS Version 1.0",
+      "content": "MCTS Version 1.0 Allocate rollouts to more promising nodes Allocate rollouts to more uncertain nodes 43 61/100 48/100 6/10",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 43,
+      "title": "UCB (Upper Confidence Bound) metric",
+      "content": "UCB (Upper Confidence Bound) metric What metric to use in each node n (higher is better)? UCB1 formula combines “promising” and “uncertain”: U(n) = total utility of rollouts (e.g., # wins) for Player(Parent(n)) N(n) = number of rollouts from node n A provably not terrible heuristic for bandit problems (which are not the same as the problem we face here! Here: trees) 44",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 44,
+      "title": "MCTS Version 2.0: UCT (Upp. Conf. Trees)",
+      "content": "MCTS Version 2.0: UCT (Upp. Conf. Trees) Repeat until out of time: Given the current search tree, recursively apply UCB to select a path down to a not-fully-expanded node n Expand the tree by adding a new child c to n and run a rollout from c Update the win counts from c back up to the root Choose the root-node action leading to the child with highest U(n)/N(n) 45",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 45,
+      "title": "UCT Example",
+      "content": "UCT Example 46 2/3 0/1 2/2 4/7 0/1 0/1 4/9 1/1 1/2 5/10 U(n)/N(n) + C*sqrt(log(N(parent))/N(n)) = 4/7 + C*sqrt(log(9)/7) = 0.571 + C*0.369 = 0.940 (for C=1) U(n)/N(n) + C*sqrt(log(N(parent))/N(n)) = 0/1 + C*sqrt(log(9)/1) = 0 + C*0.977 = 0.977 (for C=1) 7 because 1 rollout when it was first expanded + 6 from its children Selection Expansion Simulation Backpropag.",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 46,
+      "title": "Why is there no min or max?????",
+      "content": "Why is there no min or max????? “Value” of a node, U(n)/N(n), is a weighted sum of child values! Idea: as N → ∞ , the vast majority of rollouts are concentrated in the best child(ren), so weighted average → max/min Theorem: as N → ∞ UCT selects the minimax move (but N never approaches infinity!) 47",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 47,
+      "title": "Monte Carlo Tree Search",
+      "content": "Monte Carlo Tree Search MCTS combines two important ideas: Selective search – explore parts of the tree that will help improve the decision at the root, regardless of depth Evaluation by rollouts – play multiple games to termination from a state s (using a simple, fast rollout policy) and count wins and losses Better rollout policies give better win/loss estimates (but have to be fast: tradeoff UCT expansion versus rollout time) 48",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 48,
+      "title": "Deepdive AlphaGo Zero",
+      "content": "Deepdive AlphaGo Zero [Mastering the Game of Go without Human Knowledge. Silver et all, 2017] MCTS-like: a. Select based on U(n)/N(n) + C*P(n)/(1+N(n)) with P(n) the probability of the child, U(n) = sum of v estimates of all visited children b1. Expand: like standard MCTS b2. Evaluate: NO rollout! Instead used trained neural network f_theta() to get estimated value v and child probabilities P(n) c. Backup = update counters like in standard MCTS (update N(n), recompute U(n)) Play: don’t take argmax, but return N(n) of each direct child of the root node = probability distribution over (visited) actions of our player",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 49,
+      "title": "Deepdive AlphaGo Zero",
+      "content": "Deepdive AlphaGo Zero [Mastering the Game of Go without Human Knowledge. Silver et all, 2017] RL-like training ●Assume given a neural network f_theta (initially randomly initialised) ●For each game state (both ‘you’ and ‘opponent’): ●Run MCTS-like on this state with f_theta for a fixed expansion budget ●Delete the MCTS search tree ●Sample an action (with a temperature) ●Observe game outcome: z in (-1 or 1) ●Update neural network for each self-play action: ●loss(v, z) = (z – v)^2 (MSE on outcome) ●loss(P, pi) = -pi log(P) (neg log likelihood on the ‘P’ produced by MCTS) MCTS strengthens NN, and NN strengthens MCTS!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 50,
+      "title": "Summary",
+      "content": "Summary Games require decisions even when optimality is impossible Bounded-depth search and approximate evaluation functions Games force efficient use of computation Alpha-beta pruning, MCTS Game playing has produced important research ideas Reinforcement learning (checkers) Iterative deepening (chess) Rational metareasoning (Othello) Monte Carlo tree search (chess, Go) Solution methods for partial-information games in economics (poker) Video games present much greater challenges – lots to do! b = 10500, |S| = 104000, m = 10,000 , partially observable, often > 2 players",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

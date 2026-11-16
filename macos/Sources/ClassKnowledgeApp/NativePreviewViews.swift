@@ -59,6 +59,14 @@ struct LectureSlidesPreview: View {
         return bundle.sourceJob == nil ? "Slide explanation" : "Slide and lecture note"
     }
 
+    private func narrationContentID(at index: Int) -> String {
+        let page = bundle.slides[min(max(index, 0), max(bundle.slides.count - 1, 0))]
+        let pageLanguage = language == "English" || page.translations[language] != nil ? language : "English"
+        let summary = pageLanguage == "English" ? page.summary : (page.translations[pageLanguage] ?? page.summary)
+        let content = summary.isEmpty ? page.content : summary
+        return "\(document.id):\(page.slide):\(pageLanguage):\(content)"
+    }
+
     var body: some View {
         Group {
             if fullScreen {
@@ -136,9 +144,14 @@ struct LectureSlidesPreview: View {
             .disabled(slideIndex >= bundle.slides.count - 1)
             Spacer()
             LocalVoiceControl(
-                contentID: "\(document.id):\(slide.slide):\(language):\(noteContent)",
+                contentID: narrationContentID(at: slideIndex),
                 buttonTitle: "Speak",
-                text: { "Slide \(slide.slide). \(slide.title). \(noteContent)" }
+                text: { "Slide \(slide.slide). \(slide.title). \(noteContent)" },
+                nextContentID: slideIndex + 1 < bundle.slides.count ? narrationContentID(at: slideIndex + 1) : nil,
+                advanceToNext: {
+                    guard slideIndex + 1 < bundle.slides.count else { return }
+                    selectSlide(slideIndex + 1)
+                }
             )
             Button("Translate…") { translationSlide = slide }
                 .disabled(bundle.sourceJob == nil || slide.summary.isEmpty)

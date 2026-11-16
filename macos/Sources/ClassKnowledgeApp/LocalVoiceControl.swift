@@ -1,7 +1,7 @@
 import AVKit
 import SwiftUI
 
-/// Shared offline Piper narration control for slide notes and PDFs.
+/// Shared offline neural narration control for slide notes and PDFs.
 /// The model and text stay on the local machine; only the initial voice download uses the network.
 struct LocalVoiceControl: View {
     @EnvironmentObject private var model: AppModel
@@ -9,6 +9,8 @@ struct LocalVoiceControl: View {
     let contentID: String
     let buttonTitle: String
     let text: () -> String
+    var nextContentID: String? = nil
+    var advanceToNext: (() -> Void)? = nil
 
     @State private var presenting = false
     @State private var options: VoiceOptions?
@@ -18,10 +20,44 @@ struct LocalVoiceControl: View {
     @State private var isGenerating = false
     @State private var player: AVPlayer?
     @State private var outputURL: URL?
-    @State private var requestID = UUID()
+    @State private var sequence = NarrationSequence()
     @State private var errorMessage: String?
+    @State private var generationTask: Task<Void, Never>?
 
     var body: some View {
+        HStack(spacing: 6) {
+            voiceButton
+            if isGenerating || player != nil {
+                Button("Stop narration", systemImage: "stop.fill") { clearAudio() }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.bordered)
+            }
+        }
+        .onChange(of: contentID) { _, newValue in
+            let continueNarration = sequence.contentChanged(to: newValue)
+            clearAudio()
+            if continueNarration { startGeneration() }
+        }
+        .onChange(of: chosenVoice) { _, _ in clearAudio() }
+        .onDisappear { clearAudio() }
+        .onReceive(NotificationCenter.default.publisher(for: AVPlayerItem.didPlayToEndTimeNotification)) { notification in
+            guard let item = notification.object as? AVPlayerItem,
+                  item === player?.currentItem else { return }
+            let continueNarration = sequence.finished(nextContentID: nextContentID)
+            clearAudio(resetSequence: false)
+            if continueNarration, let advanceToNext {
+                advanceToNext()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVPlayerItem.failedToPlayToEndTimeNotification)) { notification in
+            guard let item = notification.object as? AVPlayerItem,
+                  item === player?.currentItem else { return }
+            clearAudio()
+            errorMessage = "Narration playback failed. Start speaking again to retry."
+        }
+    }
+
+    private var voiceButton: some View {
         Button {
             presenting = true
         } label: {
@@ -32,7 +68,7 @@ struct LocalVoiceControl: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Offline narration")
                     .font(.headline)
-                Text("Piper runs on this computer. The initial voice download requires internet access.")
+                Text("Kokoro and Piper run on this computer. The initial voice download requires internet access.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
@@ -48,9 +84,24 @@ struct LocalVoiceControl: View {
                 }
 
                 if let options {
+                    if !options.voices.contains(where: { $0.hasPrefix("kokoro/") }) {
+                        Text("Try Kokoro for more natural English or Mandarin narration. One-time model download; about 400 MB on disk.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Button {
+                            Task { await installNaturalVoices() }
+                        } label: {
+                            if isInstalling {
+                                ProgressView().controlSize(.small)
+                            } else {
+                                Label("Install natural voices (Kokoro)", systemImage: "arrow.down.circle")
+                            }
+                        }
+                        .disabled(isInstalling || isGenerating)
+                    }
                     if options.voices.isEmpty {
                         Text(options.setupMessage.isEmpty
-                             ? "No Piper voices found in models/piper."
+                             ? "No local voices installed."
                              : options.setupMessage)
                             .font(.callout)
                             .textSelection(.enabled)
@@ -65,7 +116,7 @@ struct LocalVoiceControl: View {
                                     Label("Install English voice", systemImage: "arrow.down.circle")
                                 }
                             }
-                            .disabled(isInstalling)
+                            .disabled(isInstalling || isGenerating)
                         } else {
                             Text("Run: .venv/bin/python -m pip install -r requirements.txt")
                                 .font(.caption.monospaced())
@@ -74,13 +125,14 @@ struct LocalVoiceControl: View {
                     } else {
                         Picker("Installed voice", selection: $chosenVoice) {
                             ForEach(options.voices, id: \.self) { voice in
-                                Text(voice).tag(voice)
+                                Text(voiceLabel(voice)).tag(voice)
                             }
                         }
                         .pickerStyle(.menu)
+                        .disabled(isGenerating || isInstalling)
 
                         Button {
-                            Task { await generate() }
+                            startGeneration()
                         } label: {
                             if isGenerating {
                                 ProgressView().controlSize(.small)
@@ -100,6 +152,11 @@ struct LocalVoiceControl: View {
                         Text("Choose a voice matching the language of the displayed text.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                        if advanceToNext != nil {
+                            Text("When narration finishes, the next slide plays automatically. Stop or change slides to end continuous narration.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
             }
@@ -107,9 +164,6 @@ struct LocalVoiceControl: View {
             .frame(width: 360)
             .task { await refreshVoices() }
         }
-        .onChange(of: contentID) { _, _ in clearAudio() }
-        .onChange(of: chosenVoice) { _, _ in clearAudio() }
-        .onDisappear { clearAudio() }
     }
 
     private func refreshVoices() async {
@@ -141,7 +195,35 @@ struct LocalVoiceControl: View {
         }
     }
 
+    private func voiceLabel(_ voice: String) -> String {
+        guard voice.hasPrefix("kokoro/") else { return "Piper · \(voice)" }
+        let name = String(voice.dropFirst("kokoro/".count))
+        let language = name.hasPrefix("z") ? "Mandarin"
+            : (name.hasPrefix("b") ? "British English" : "US English")
+        let speaker = name.split(separator: "_").last.map(String.init) ?? name
+        return "Kokoro · \(speaker.capitalized) · \(language)"
+    }
+
+    private func installNaturalVoices() async {
+        isInstalling = true
+        errorMessage = nil
+        defer { isInstalling = false }
+        do {
+            let received = try await model.installNaturalVoice()
+            options = received
+            chosenVoice = received.voices.first ?? ""
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    private func startGeneration() {
+        clearAudio()
+        generationTask = Task { await generate() }
+    }
+
     private func generate() async {
+        guard !Task.isCancelled else { return }
         let spoken = text().trimmingCharacters(in: .whitespacesAndNewlines)
         guard !spoken.isEmpty else {
             errorMessage = "This document has no readable text to narrate."
@@ -154,19 +236,19 @@ struct LocalVoiceControl: View {
             return
         }
         guard !chosenVoice.isEmpty else {
-            errorMessage = "Install and select a Piper voice first."
+            errorMessage = "Install and select a local voice first."
             return
         }
 
-        clearAudio()
-        let currentRequest = UUID()
-        requestID = currentRequest
+        let currentRequest = sequence.start()
         isGenerating = true
         errorMessage = nil
-        defer { isGenerating = false }
+        defer {
+            if sequence.contains(currentRequest) { isGenerating = false }
+        }
         do {
             let url = try await model.synthesizeVoice(spoken, voice: chosenVoice)
-            guard currentRequest == requestID else {
+            guard !Task.isCancelled, sequence.generated(currentRequest) else {
                 try? FileManager.default.removeItem(at: url)
                 return
             }
@@ -175,14 +257,19 @@ struct LocalVoiceControl: View {
             player = audioPlayer
             audioPlayer.play()
         } catch {
-            if currentRequest == requestID {
+            if !Task.isCancelled, sequence.contains(currentRequest) {
                 errorMessage = error.localizedDescription
+                isGenerating = false
+                sequence.stop()
             }
         }
     }
 
-    private func clearAudio() {
-        requestID = UUID()
+    private func clearAudio(resetSequence: Bool = true) {
+        if resetSequence { sequence.stop() }
+        generationTask?.cancel()
+        generationTask = nil
+        isGenerating = false
         player?.pause()
         player = nil
         if let outputURL {

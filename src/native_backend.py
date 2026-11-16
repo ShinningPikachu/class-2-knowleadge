@@ -691,6 +691,10 @@ class NativeBackend:
             from src.voice import install_default_voice, local_voice_options, neural_voice_setup_message
             install_default_voice()
             return {"voices": list(local_voice_options()), "setup_message": neural_voice_setup_message() or ""}
+        if method == "voice.install_natural":
+            from src.voice import install_natural_voice, local_voice_options, neural_voice_setup_message
+            install_natural_voice()
+            return {"voices": list(local_voice_options()), "setup_message": neural_voice_setup_message() or ""}
         if method == "voice.synthesize":
             from src.voice import prepare_narration, synthesize_speech, wav_duration_seconds
             raw_limit = params.get("maximum_chars")
@@ -698,7 +702,7 @@ class NativeBackend:
             if limit is not None and limit <= 0:
                 raise ValueError("maximum_chars must be a positive integer.")
             text, truncated = prepare_narration(str(params.get("text", "")), limit)
-            audio = synthesize_speech(text, str(params.get("voice", "en_US-lessac-medium")))
+            audio = synthesize_speech(text, str(params["voice"]) if params.get("voice") else None)
             return {
                 "audio_base64": base64.b64encode(audio).decode("ascii"),
                 "duration_seconds": wav_duration_seconds(audio),

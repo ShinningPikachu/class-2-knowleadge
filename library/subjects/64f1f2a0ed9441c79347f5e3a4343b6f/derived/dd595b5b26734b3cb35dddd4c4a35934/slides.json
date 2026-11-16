@@ -1,0 +1,541 @@
+{
+  "metadata": {
+    "source_file": "Lecture_07_Rules_and_clustering_12_Nov_Slides.pdf",
+    "created_at": "2026-11-14T01:38:16.649493+00:00",
+    "slide_count": 59,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Lecture 7 :",
+      "content": "Lecture 7 : - Rule learners - clustering",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Learning if-then rules",
+      "content": "Learning if-then rules",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Rule sets",
+      "content": "Rule sets 3 • A rule set is a set of rules of the form “if … then …” • Rule sets can be ordered (rule i only applies if rules 1 to i-1 did not apply) or unordered (each rule always applies) • An ordered rule set is also called a decision list • Ordered rule sets really have “if - then - else if …” semantics • Example: definition of leap years (years with 366 days) If year is a multiple of 400 then leap else if year is a multiple of 100 then not leap else if year is multiple of 4 then leap else not leap Examples of leap years 2000, 1992, 2004, … Examples of non-leap years 1993, 1900, 2011, 2018, …",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Rules with exceptions :",
+      "content": "Rules with exceptions : Rule sets vs. decision lists 4 • Decision lists can be more compact than rule sets, but individual rules are more difficult to interpret, context is needed • Compare: If year is a multiple of 400 then leap else if year is a multiple of 100 then not leap else if year is multiple of 4 then leap else not leap If year is a multiple of 400 then leap if year is multiple of 4 but not of 100 then leap Each rule is correct by itself if-then part is correct within a certain context",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Another illustration",
+      "content": "Another illustration 5 R1 R4 R3 R2 Unordered rules R1: if .... then pos R2: if .... then pos R3: if .... then pos R4: if .... then pos R2 R1 Ordered rules: R1: if .... then neg R2: if .... then pos Concept = gray area 16 (implicit else if) If 1 rule covers a rectangle, how to represent this?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Learning rule sets",
+      "content": "Learning rule sets 6 • Note : a decision tree can be turned into a set of rules ! • This is one way to learn sets of rules • These sets of rules tend to have many conditions in common and no overlap • We here look at some other approaches to learning rules If Outlook=sunny and humidity=normal then yes If Outlook=overcast then yes If Outlook=rainy and Wind=weak then yes [Otherwise : no]",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Sequential covering",
+      "content": "Sequential covering 7 • Or: “separate-and-conquer” (as opposed to trees, which are “divide-and- conquer”) • A rule covers an instance if the instance fulfils its conditions (= the rule makes a prediction for that instance) • Principle: • Learn one rule at a time; ideally, the rule has • High accuracy: when it makes a prediction, it should be correct • Reasonable coverage: it need not make a prediction for each instance - but the more, the better • Mark the examples covered by the rule • Repeat for unmarked examples, until all examples taken care of",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Learning one rule",
+      "content": "Learning one rule 8 • Typically done using a greedy search in a generality lattice • Can be top-down or bottom-up • Top-down: • Start with maximally general rule (has maximal coverage but low accuracy) • Add conditions one by one • Gradually maximize accuracy without sacrificing coverage (using some heuristic) • Bottom-up: • Start with maximally specific rule (has minimal coverage but maximal accuracy) • Remove conditions one by one • Gradually maximize coverage without sacrificing accuracy (using some heuristic)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Illustration on “cocktails” dataset",
+      "content": "Illustration on “cocktails” dataset 9 Shape Color Content Sick? Cylinder Orange 25cl No Cylinder Black 25cl No Coupe White 10cl No Trapezoid Green 15cl No Coupe Yellow 15cl No Trapezoid Orange 15cl Yes Coupe Orange 15cl Yes Coupe Orange 10cl Yes Set of conditions to consider: Shape = cylinder Shape = coupe Shape = trapezoid Color = orange Color = black Color = white Color = green Color = yellow Content = 25cl Content = 15cl Content = 10cl Could also treat Content as continuous and have, e.g. Content < c Content > c for some threshold c. In this example, we treat it as nominal.",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Illustration on “cocktails” dataset",
+      "content": "Illustration on “cocktails” dataset 10 Shape Color Content Sick? Cylinder Orange 25cl No Cylinder Black 25cl No Coupe White 10cl No Trapezoid Green 15cl No Coupe Yellow 15cl No Trapezoid Orange 15cl Yes Coupe Orange 15cl Yes Coupe Orange 10cl Yes Shape = cylinder Shape = coupe Shape = trapezoid Color = orange Color = black Color = white Color = green Color = yellow Content = 25cl Content = 15cl Content = 10cl IF true THEN Sick?=yes 3/8 Start IF Shape=cylinder THEN Sick?=yes IF Shape=coupe THEN Sick?=yes IF Shape=trapezoid THEN Sick?=yes IF Color=orange THEN Sick?=yes IF Color=black THEN Sick?=yes 0/2 2/4 1/2 3/4 0/1 IF Color=white THEN Sick?=yes IF Color=green THEN Sick?=yes IF Color=yellow THEN Sick?=yes IF Content=25cl THEN Sick?=yes 0/1 IF Content=15cl THEN Sick?=yes IF Content=10cl THEN Sick?=yes 0/1 0/1 0/2 2/4 1/2 Candidate refinements",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Illustration on “cocktails” dataset",
+      "content": "Illustration on “cocktails” dataset 11 Shape Color Content Sick? Cylinder Orange 25cl No Cylinder Black 25cl No Coupe White 10cl No Trapezoid Green 15cl No Coupe Yellow 15cl No Trapezoid Orange 15cl Yes Coupe Orange 15cl Yes Coupe Orange 10cl Yes Shape = cylinder Shape = coupe Shape = trapezoid Color = orange Color = black Color = white Color = green Color = yellow Content = 25cl Content = 15cl Content = 10cl IF Color=orange THEN Sick?=yes 3/4 Current IF Color=orange and Shape=Cylinder THEN Sick?=yes IF Color=orange and Shape=coupe THEN Sick?=yes IF Color=orange and Shape=trapezoid THEN Sick?=yes 0/1 2/2 1/1 IF Color=orange and Content=25cl THEN Sick?=yes IF Color=orange and Content=15cl THEN Sick?=yes IF Color=orange and Content=10cl THEN Sick?=yes 0/1 2/2 1/1 Candidat refinements Rule is accurate (100%), but does not cover all positives yet. Hence, mark covered examples & learn another rule, focusing on what’s not yet covered.",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Illustration on “cocktails” dataset",
+      "content": "Illustration on “cocktails” dataset 12 Shape Color Content Sick? Cylinder Orange 25cl No Cylinder Black 25cl No Coupe White 10cl No Trapezoid Green 15cl No Coupe Yellow 15cl No Trapezoid Orange 15cl Yes Coupe Orange 15cl Yes Coupe Orange 10cl Yes Shape = cylinder Shape = coupe Shape = trapezoid Color = orange Color = black Color = white Color = green Color = yellow Content = 25cl Content = 15cl Content = 10cl IF true THEN Sick?=yes 1/6 Start IF Shape=cylinder THEN Sick?=yes IF Shape=coupe THEN Sick?=yes IF Shape=trapezoid THEN Sick?=yes IF Color=orange THEN Sick?=yes IF Color=black THEN Sick?=yes 0/2 0/2 1/2 1/2 0/1 IF Color=white THEN Sick?=yes IF Color=green THEN Sick?=yes IF Color=yellow THEN Sick?=yes IF Content=25cl THEN Sick?=yes 0/1 IF Content=15cl THEN Sick?=yes IF Content=10cl THEN Sick?=yes 0/1 0/1 0/2 1/3 0/1 Candidate refinements",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Illustration on “cocktails” dataset",
+      "content": "Illustration on “cocktails” dataset 13 Shape Color Content Sick? Cylinder Orange 25cl No Cylinder Black 25cl No Coupe White 10cl No Trapezoid Green 15cl No Coupe Yellow 15cl No Trapezoid Orange 15cl Yes Coupe Orange 15cl Yes Coupe Orange 10cl Yes Shape = cylinder Shape = coupe Shape = trapezoid Color = orange Color = black Color = white Color = green Color = yellow Content = 25cl Content = 15cl Content = 10cl IF Shape=trapezoid THEN Sick?=yes 1/2 Current IF Shape=trapezoid and Color=orange THEN Sick?=yes IF Shape=trapezoid and Color=black THEN Sick?=yes IF Shape=trapezoid and Color=white THEN Sick?=yes 1/1 0/0 0/0 IF Shape=trapezoid and Content=25cl THEN Sick?=yes IF Shape=trapezoid and Content=15cl THEN Sick?=yes IF Shape=trapezoid and Content=10cl THEN Sick?=yes 0/0 1/2 0/0 Candidat refinements IF Shape=trapezoid and Color=green THEN Sick?=yes 0/1 IF Shape=trapezoid and Color=yellow THEN Sick?=yes 0/0 Second rule is accurate (100%) and covers all remaining positives - done!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "A simple algorithm",
+      "content": "A simple algorithm 14 function LearnRuleSet(Pos, Neg): RuleSet = ∅ while Pos not empty: R = learnOneRule(Pos, Neg) if R does not meet acceptance criteria: break add R to RuleSet remove instances covered by R from Pos return RuleSet function LearnOneRule(Pos,Neg): Rule = if true then positive while Rule covers elements of Neg: C* = argmaxC∈CandidateConditions() heuristic(refine(Rule,C), Pos, Neg) Rule = refine(Rule,C*) function refine(Rule, C): let Rule = if conditions then positive return if conditions and C then positive Training set D is partitioned into Pos (instances of class we want to predict) and Neg (all other instances) Assumes we go for 100% accuracy. Other stopping criteria possible.",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "15",
+      "content": "15 • Can you think of a good heuristic to select rules? Note: We need a heuristic that favors (1) high accuracy, (2, less important) reasonably high coverage",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Heuristics for rule learners",
+      "content": "Heuristics for rule learners 16 • The accuracy of a rule that predicts class C is p / (p+n), with p, n = #positives (class C), resp. #negatives (not class C), covered • = what proportion of predictions by this rule are correct? • Rule A scores 2/3, rule B scores 20/30. Which rule is most likely to ultimaly lead to a rule with high accuracy? • 1) A might have got lucky: a rule with 50% accuracy can accidentally score 2 out of 3. For B, that is much less likely. • 2) B has better coverage: that’s good in itself — we will need fewer rules! • 3) rule B has more potential of eventually (after further specialization) leading to a good rule • That’s 3 reasons why B should score higher",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Heuristics for rule learners",
+      "content": "Heuristics for rule learners 17 • The m-estimate of a rule is with p, n as before; q a prior estimate of accuracy; and m a weight for that prior estimate • = a conservative estimate of accuracy • when p+n small, estimate is closer to some given prior estimate q • converges to accuracy as p+n grows • Larger m gives more conservative (closer to prior) m-estimate m-estimate(m, q) = p + mq p + n + m m=0 p p + n m >> p+n q",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Example-driven top-down",
+      "content": "Example-driven top-down rule induction 18 • Originally introduced in Michalski’s AQ algorithms • Works like regular top-down approach, except: • Pick a not-yet-covered example • Use as hypothesis space, rules that cover this example • Search within this (much smaller!) hypothesis space • More efficient: searching smaller search space • Less robust to noise • What if initial example was noisy? • May need to restart several times",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Cocktails: example-driven",
+      "content": "Cocktails: example-driven 19 Shape Color Content Sick? Cylinder Orange 25cl No Cylinder Black 25cl No Coupe White 10cl No Trapezoid Green 15cl No Coupe Yellow 15cl No Trapezoid Orange 15cl Yes Coupe Orange 15cl Yes Coupe Orange 10cl Yes Shape = cylinder Shape = coupe Shape = trapezoid Color = orange Color = black Color = white Color = green Color = yellow Content = 25cl Content = 15cl Content = 10cl IF true THEN Sick?=yes 3/8 Start IF Shape=trapezoid THEN Sick?=yes IF Color=orange THEN Sick?=yes 1/2 3/4 2/4 IF Content=15cl THEN Sick?=yes Candidate refinements IF Color=orange THEN Sick?=yes 3/4 IF Color=orange and Shape=trapezoid THEN Sick?=yes IF Color=orange and Content=15cl THEN Sick?=yes 1/1 2/2",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "RIPPER",
+      "content": "RIPPER 20 • A well-known implementation of rule learning, perhaps the most effective rule set learner to date • Separate-and-conquer approach, with key modifications: • Prune each rule after learning it, using a separate pruning set (= “reduced error pruning”, see also tree learning) • Learn rules for one class at a time, starting with the smallest classes (hence, ordered rule set) • Optimize the rule set afterwards, by re-learning each rule (in the order first learned) within the context of the other rules, and replacing the original rule by the new one when better • + carefully chosen heuristics and stopping criteria • See Cohen, 1995, “Fast Effective Rule Induction”, for details",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Rule learning in Weka",
+      "content": "Rule learning in Weka 21 • Weka implementation of Ripper: JRip • Below: comparison of J48 and JRip on “contact lenses” dataset • Try it yourself on, e.g., Soybean dataset tear-prod-rate = reduced: none (12.0) tear-prod-rate = normal | astigmatism = no: soft (6.0/1.0) | astigmatism = yes | | spectacle-prescrip = myope: hard (3.0) | | spectacle-prescrip = hypermetrope: none (3.0/1.0) (tear-prod-rate = normal) and (astigmatism = yes) => contact-lenses=hard (6.0/2.0) (tear-prod-rate = normal) => contact-lenses=soft (6.0/1.0) => contact-lenses=none (12.0/0.0) J48 tree JRIP rules",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Link: Association rules",
+      "content": "Link: Association rules 22 • Association rules look somewhat similar to classification rules, but have a very different purpose: they are descriptive rules that indicate patterns in data • For that reason, the algorithm for finding them is very different (e.g., look for all rules that satisfy the given criteria, rather than a minimal subset) • Covered in the course on Data Mining Client cheese bread butter wine jam ham 1 yes yes yes yes no yes 2 yes no yes no no no 3 no yes yes no no yes ... ... ... ... ... ... ... IF bread & butter THEN cheese confidence: 50% support: 5%",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Clustering",
+      "content": "Clustering",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Clustering: task",
+      "content": "Clustering: task 24 • Find structure in the data, in the form of groups of instances that are highly similar to each other • Very different from what we did until now (classification / regression) : unsupervised machine learning • Note, clustering ≠ k-NN! The latter is an approach to classification / regression, the former is a task • But clustering often relies on a notion of similarity, just like k-NN",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "What is clustering?",
+      "content": "What is clustering? 25 • Find groups (clusters) of instances so that • Instances in the same group are similar • Instances in different groups are different • Sometimes called “unsupervised classification” • Assigns classes (clusters) to examples • Difference: classes not known in advance • Hence \"unsupervised learning\" • Classes (even taxonomies) are “invented\" . . . . .. . . . . . . + - - - + + + + - - - + Classification problem Clustering problem 37",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Examples",
+      "content": "Examples 26 • Typical example: how humans construct a taxonomy of, e.g., animals (= \"hierarchical clustering”) • In machine learning / data mining: • Applicable, for instance, in marketing: • identify typical customers, e.g., car drivers • Produce products (e.g. cars) that aim at one specific group • Auxiliary method for other techniques • e.g., can be used for constructing local models (cf. local weighted regression or model trees; but now: one model per cluster)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Flat versus hierarchical clustering",
+      "content": "Flat versus hierarchical clustering 27 • “Flat” or “partitional” clustering returns a partition of the data • Each element belongs to exactly 1 cluster • Hierarchical clustering returns a hierarchy of clusters, a.k.a. taxonomy (graphical representation: dendrogram) • Can still be cut along one level to return a flat clustering A B C D E F {A,B,C}, {D,E}, {F} . . . . .. . . . . . .",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Extensional vs. conceptual clustering",
+      "content": "Extensional vs. conceptual clustering 28 • Extensional clustering: clusters are defined by listing their elements • Typical criteria: high intra-cluster / low inter-cluster similarity • Intensional / conceptual clustering: clusters are defined using a conceptual description • Requires a description language for the clusters • Typical criteria: same as above, + simple conceptual description in the given language • Model-based clustering ≈ conceptual clustering (but often with simpler descriptions, only estimating parameters, e.g. Gaussian models)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "Flat, extensional clustering",
+      "content": "Flat, extensional clustering 29 • Task: given a set of unlabeled data, find groups of highly similar instances • Some constraints may additionally be given (e.g., number of clusters, specific quality criteria) • Example: K-means clustering: given k, attempts to form k clusters such that sum of mean squared distances within clusters is minimized • Can see this as an optimization problem with a particular loss function, namely squared loss",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Example: k-means",
+      "content": "Example: k-means 30 Input : dataset D ⊂ X, number of clusters k Output : partition of D into k clusters Algorithm: Choose k random seeds (points in X) Repeat until no changes: Assign each instance to the cluster of its closest seed Redefine seeds as cluster means Return the k clusters Similar algorithms: - k-medoids : uses medoids (most central element) instead of means - EM: proportionally assigns points to seeds according to probability distributions (Gaussian densities centered in seeds)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "K-means: illustration",
+      "content": "K-means: illustration 31 . . . . . . . . . . . . . . .",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "32",
+      "content": "32 . . . . . . . . . . . . . . . 2 “seeds” chosen at random",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "33",
+      "content": "33 . . . . . . . . . . . . . . . x x - Other points assigned to closest seed: gives “red” and “blue” cluster - Centers of these clusters (x) serve as new seeds",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "34",
+      "content": "34 . . . . . . . . . . . . . . . x x Reassign points to closest seed",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "35",
+      "content": "35 . . . . . . . . . . . . . . . x x Recompute seeds (centers of current clusters)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "36",
+      "content": "36 . . . . . . . . . . . . . . . x x Reassign points, recompute seeds, reassign points. When no points are re-assigned to another cluster, stop.",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "Hierarchical extensional clustering",
+      "content": "Hierarchical extensional clustering 37 • Top-down (“divisive”) methods • Start with 1 cluster (whole data set) • Divide it into subsets • Subdivide subsets further, etc. • Bottom-up (“agglomerative”) methods • Start with singleton clusters • Join closest clusters together • Repeat until 1 cluster",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "Bottom-up methods",
+      "content": "Bottom-up methods 38 • Several well-known agglomerative methods exist • Variants according to definition of “closest clusters” • Distance between examples is given — but how does it generalize to distance between clusters? • Options: • Single linkage: distance between clusters = distance between closest points • Complete linkage: cluster distance = distance between furthest points • Average distance, ...",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "39",
+      "content": "39 a b c d e f a b d e f c Single linkage: d-e closest -> join first e-f next ...",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "Conceptual clustering",
+      "content": "Conceptual clustering 40 • Cluster + find a conceptual description of each cluster (in some given description language L) • An old example: how would you cluster these data points? • Clearly, the clusters are not defined using distance alone! Context is important (as provided by the description language)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 41,
+      "title": "Cobweb (Fisher, 1987)",
+      "content": "Cobweb (Fisher, 1987) 41 • One of the first methods to find a conceptual hierarchical clustering • Uses probabilistic descriptions : probability distribution of attribute values for each cluster • Heuristic: (assuming nominal values) • Maximize predictiveness and predictability of attribute values • Predictability : given cluster, how well can you predict attribute values? • Predictiveness : given attribute values, how well can you predict cluster? • Maximize a combination of both • An incremental algorithm that repeatedly merges and splits clusters as it sees more data",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 42,
+      "title": "Cobweb: illustration",
+      "content": "Cobweb: illustration 42 . . .",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 43,
+      "title": "Illustration",
+      "content": "Illustration 43 . . . . . .",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 44,
+      "title": "Illustration",
+      "content": "Illustration 44 . . . . . .",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 45,
+      "title": "45",
+      "content": "45 . . . . . . . . . . . . .",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 46,
+      "title": "46",
+      "content": "46 . . . . . . . . . . . . . Description: Color=blue (90%), red (10%) Size=small (80%), medium (15%), large (5%) ...",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 47,
+      "title": "Decision tree learning, viewed as",
+      "content": "Decision tree learning, viewed as clustering 47 • A decision tree defines a conceptual, hierarchical clustering of the data • Each node = subset of the data • Conceptual description of these data = conjunction of test outcomes from root to node • Is it a good clustering? What criterion does it optimize? • Can we change the heuristic to make the DT learner behave more like an unsupervised clustering method? - It tries to make clusters of instances that have the same class. But clustering is usually unsupervised, there are no class labels. - Can change this by using a heuristic that maximizes intra-branch similarity! E.g.: minimize variance in input space (instead of output space, as for regression trees)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 48,
+      "title": "Clustering trees",
+      "content": "Clustering trees 48 For regression, heuristics minimize average variance of Y within subsets: For clustering, given some distance metric d that indicates dissimilarity, we can minimize the average variance of X within subsets: V ar(S) = X (x,y)2S (y −¯y)2 |S| −1 with ¯y = X (x,y)2S y |S| V ar(S) = X x2S d(x, ¯x)2 |S| −1 with ¯x = X x2S x |S|",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 49,
+      "title": "Main difference with",
+      "content": "Main difference with other clustering methods 49 A decision tree splits a cluster into two or more subclusters based on a specific test. Hence, each cluster in the hierarchy is defined by a particular conjunction of tests. Regular clustering methods do not have that restriction. The restriction gives an inductive bias to the learner, which can be good, or bad…",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 50,
+      "title": "Predictive clustering",
+      "content": "Predictive clustering 50 Predictive clustering is an approach to learning predictive functions that identifies clusters of instances such that • instances can easily be assigned to clusters, based on their attributes • target values can easily be predicted, given the cluster That is: clusters much be such that known attributes are highly predictive for the cluster, and unknown attributes are highly predictable from the clusters",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 51,
+      "title": "Predictive clustering",
+      "content": "Predictive clustering 51 Predictive clustering builds a model consisting of • a set of clusters C • a function c assigning instances to clusters • a function p assigning a target value to the instance, given the cluster The overall predictive function is then f(x) = p(c(x),x) The accuracy of f will depend on that of c and p. An accurate c requires good predictiveness. An accurate p requires good predictability. x c p1 p2 p3 y",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 52,
+      "title": "Applied to trees / rules…",
+      "content": "Applied to trees / rules… 52 • Try to apply these concepts to decision trees and rule learners • What is the c function? What is the p function? How does the learner try to guarantee a high-quality c / p ?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 53,
+      "title": "Similarity measures",
+      "content": "Similarity measures 53 • Similarity is often represented using a distance metric • Small distance = high similarity • Euclidean distance, Manhattan distance, Hamming distance, … • Not all similarity measures can be expressed in that way! • Distance metric fulfills symmetry and triangle inequality • Some similarity measures cannot be mapped to such a distance measure dEucl(x, x′￼) = ∑ i (xi −x′￼i)2 dManh(x, x′￼) = ∑ i |xi −x′￼i|",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 54,
+      "title": "Learning the similarity measure",
+      "content": "Learning the similarity measure 54 • Clustering relies strongly on defining an appropriate similarity measure • This may be very difficult: we recognize similarity when we see it, but we often cannot define it in terms of features • Solution: semi-supervised clustering • Computer learns the similarity from examples of pairs of instances that should be in the same / in different clusters, a.k.a. “must-link” and “cannot-link” constraints How would you cluster these images? Can you write down a formula that defines similarity in a way consistent with how you would cluster them?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 55,
+      "title": "Learning preferred clusterings",
+      "content": "Learning preferred clusterings 55 • Different clustering algorithms have different biases • k-means: spherical clusters • Density-based : can return concave (but still connected) clusters • Some methods can even return disconnected clusters (and yes, this can be meaningful) • We can try to learn not only the similarity measure but also the most suitable algorithm (Van Craenendonck, 2017: COBS)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 56,
+      "title": "Interactive clustering:",
+      "content": "Interactive clustering: the COBRAS method 56 • Key idea of COBRAS: • Uses an intermediate level of “super-instances” • Clustering = set of clusters • Cluster = set of super-instances • Super-instance = set of clusters • Super-instances are constructed using k-means (hence, spherical) • Super-instances are combined into clusters using hierarchical clustering (allowing for non-convex clusters) • COBRAS determines an appropriate granularity level for super-instances using must-link / cannot-link constraints • See Van Craenendonck, 2018 - https://dtai.cs.kuleuven.be/software/cobras/",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 57,
+      "title": "Evaluating clusterings",
+      "content": "Evaluating clusterings 57 • How can we assess whether a clustering is good or bad? • Explicit objective: • Sometimes we have an explicit criterion (loss function to be optimized), e.g. : minimize intra-cluster variance • Note: not a very meaningful criterion when we compare clusterings with a different number of clusters • Internal criteria: not explicitly optimized, inherent to the clustering • e.g. silhouette index : compares average similarity of points in same cluster with average similarity of points in nearest different cluster",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 58,
+      "title": "Evaluating clusterings",
+      "content": "Evaluating clusterings 58 • External criteria: comparing to a reference clustering • We have some reference clustering R in mind; we check how well our clustering C corresponds to it • Rand Index: if we randomly select a pair (x1,x2) and ask “are they in the same cluster?”, what is the probability that C agrees with R on this? • Problem with Rand Index: expected value for a random clustering C (with same number of clusters) is >0. (Even random clusterings get lucky now and then.) So if I score 0.3, is that good or bad? Is it even better than random? • Adjusted Rand Index (ARI): rescaled version of Rand Index, indicates how much better than random we perform (0 = as good as random, 1 = perfect agreement)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 59,
+      "title": "More variants",
+      "content": "More variants 59 • Many more variants of clustering exist • Fitting a statistical model to the data (e.g., mixture of Gaussians) • Spectral clustering: based on a graph derived from data • ε-neighborhood graph: edge between points at distance <ε • k-NN-graph: connect each point with k nearest neighbors • Fully connected graph: weighted edges between all points, weights decrease fast with distance • Much more about clustering in the Data Mining course",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

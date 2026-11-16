@@ -16,13 +16,15 @@ In **Settings → App startup**, enable **Open Class Knowledge when I sign in** 
 
 ## Local text-to-speech
 
-Piper is part of `requirements.txt`. With the project's Python environment installed, open a processed lecture's slide, click **Speak**, and select **Install English voice** in the popover (one-time model download). Choose an installed voice and click **Generate and play**. The PDF reader offers the same controls. Speech synthesis itself is offline, and the voice files remain in the local ignored `models/piper/` directory.
+Kokoro and Piper are included in `requirements.txt`. Open a processed lecture's slide, click **Speak**, and choose **Install natural voices (Kokoro)** for natural English or Mandarin narration. The one-time download installs about 400 MB into the ignored `models/kokoro/` directory. **Kokoro · Heart · US English** is the initial selection when installed; other US English, British English, and Mandarin voices are available. Select a voice matching the displayed text, then **Generate and play**. The PDF reader offers the same controls. Generation runs entirely offline through `sherpa-onnx`, which supports the existing Python 3.9 environment. See the [model documentation](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html).
+
+Piper remains available as a smaller alternative and for additional languages. **Install English voice** installs `en_US-lessac-medium` into `models/piper/`. Existing Piper users can install Kokoro from the same popover. Starting speech on any slide continues automatically through the following slides with the same voice. Each slide advances only when its audio finishes; pausing holds the current slide. Use **Stop narration** beside **Speak** to end playback, or change slides, note language, or voice. Leaving the reader or a generation/playback error also ends the sequence. The last slide stops without looping. Restart the app after updating dependencies or the backend.
 
 You can also install voices manually from the repository root:
 
 ```sh
 source .venv/bin/activate
-python -m piper.download_voices en_US-lessac-medium --data-dir models/piper
+python -m piper.download_voices en_US-lessac-medium --download-dir models/piper
 # View the available models and pick a matching voice for translated notes:
 python -m piper.download_voices
 ```

@@ -7,8 +7,13 @@ from functools import lru_cache
 import io
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import tarfile
+import tempfile
+import threading
+from urllib.request import urlopen
 import wave
 
 
@@ -17,6 +22,23 @@ class VoiceNarrationError(RuntimeError):
 
 
 DEFAULT_PIPER_VOICE = "en_US-lessac-medium"
+DEFAULT_KOKORO_VOICE = "kokoro/af_heart"
+KOKORO_BUNDLE = "kokoro-multi-lang-v1_0"
+KOKORO_DOWNLOAD_URL = (
+    "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/"
+    f"{KOKORO_BUNDLE}.tar.bz2"
+)
+# Speaker IDs belong to this specific v1.0 bundle, not other Kokoro exports.
+KOKORO_VOICES = {
+    "af_heart": (3, "Heart · US English"),
+    "af_bella": (2, "Bella · US English"),
+    "am_michael": (16, "Michael · US English"),
+    "bf_emma": (21, "Emma · British English"),
+    "bm_george": (26, "George · British English"),
+    "zf_xiaoxiao": (47, "Xiaoxiao · Mandarin"),
+    "zm_yunxi": (50, "Yunxi · Mandarin"),
+}
+_KOKORO_LOCK = threading.Lock()
 NARRATION_CHUNK_CHARS = 320
 MINIMUM_RECOVERY_CHARS = 48
 MAXIMUM_RECOVERY_DEPTH = 4
@@ -41,12 +63,88 @@ def _installed_voice_models() -> dict[str, Path]:
 
 
 def local_voice_options() -> tuple[str, ...]:
-    """Return current Piper voice-model names, including models added manually."""
-    return tuple(_installed_voice_models())
+    """Prefer installed Kokoro voices, retaining manually added Piper models."""
+    natural = tuple(f"kokoro/{name}" for name in KOKORO_VOICES) if _kokoro_installed() else ()
+    return natural + tuple(_installed_voice_models())
+
+
+def voice_label(voice: str) -> str:
+    if voice.startswith("kokoro/"):
+        entry = KOKORO_VOICES.get(voice.removeprefix("kokoro/"))
+        if entry:
+            return f"Kokoro · {entry[1]}"
+    return f"Piper · {voice}"
+
+
+def _kokoro_root() -> Path:
+    return _voice_models_root().parent / "kokoro" / KOKORO_BUNDLE
+
+
+def _kokoro_installed(root: Path | None = None) -> bool:
+    root = root or _kokoro_root()
+    return all((root / name).is_file() and (root / name).stat().st_size > 0 for name in (
+        "model.onnx", "voices.bin", "tokens.txt", "lexicon-us-en.txt", "lexicon-zh.txt",
+    )) and (root / "espeak-ng-data" / "en_dict").is_file()
+
+
+def install_natural_voice() -> Path:
+    """Install a complete Kokoro bundle atomically; synthesis never downloads."""
+    try:
+        import sherpa_onnx  # noqa: F401
+    except ImportError as exc:
+        raise VoiceNarrationError(
+            "The Kokoro runtime is not installed. Update the app dependencies, then restart it."
+        ) from exc
+    with _KOKORO_LOCK:
+        root = _kokoro_root()
+        if _kokoro_installed(root):
+            return root
+        if root.exists():
+            raise VoiceNarrationError(
+                f"An incomplete Kokoro model exists at {root}. Move it aside and retry installation."
+            )
+        root.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with tempfile.TemporaryDirectory(dir=root.parent) as directory:
+                staging = Path(directory).resolve()
+                archive_path = staging / "model.tar.bz2"
+                with urlopen(KOKORO_DOWNLOAD_URL, timeout=60) as response, archive_path.open("wb") as output:
+                    shutil.copyfileobj(response, output)
+                with tarfile.open(archive_path, "r:bz2") as archive:
+                    for member in archive:
+                        target = (staging / member.name).resolve()
+                        if not target.is_relative_to(staging / KOKORO_BUNDLE) or not (member.isdir() or member.isfile()):
+                            raise VoiceNarrationError("The Kokoro download contains an unexpected archive entry.")
+                        if member.isdir():
+                            target.mkdir(parents=True, exist_ok=True)
+                        else:
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            source = archive.extractfile(member)
+                            if source is None:
+                                raise VoiceNarrationError("The Kokoro archive contains an unreadable file.")
+                            with source, target.open("wb") as output:
+                                shutil.copyfileobj(source, output)
+                extracted = staging / KOKORO_BUNDLE
+                if not _kokoro_installed(extracted):
+                    raise VoiceNarrationError("The Kokoro download is incomplete. Try installation again.")
+                extracted.rename(root)
+        except VoiceNarrationError:
+            raise
+        except (OSError, tarfile.TarError, EOFError) as exc:
+            raise VoiceNarrationError(f"Could not install the Kokoro voice model: {exc}") from exc
+        _load_kokoro_voice.cache_clear()
+        return root
 
 
 def neural_voice_setup_message() -> str | None:
     """Explain the one-time local setup required before narration can run."""
+    if _kokoro_installed():
+        try:
+            import sherpa_onnx  # noqa: F401
+            return None
+        except ImportError:
+            if not _installed_voice_models():
+                return "The Kokoro runtime is not installed. Update the app dependencies, then restart it."
     try:
         import piper  # noqa: F401
     except ImportError:
@@ -315,17 +413,89 @@ def _synthesize_with_piper(text: str, voice: str) -> bytes:
     return _validate_wav_bytes(output.getvalue())
 
 
-def synthesize_speech(text: str, voice: str = DEFAULT_PIPER_VOICE) -> bytes:
-    """Synthesize all text locally with Piper and return one complete PCM WAV."""
+@lru_cache(maxsize=1)
+def _load_kokoro_voice(model_root: str) -> object:
+    try:
+        import sherpa_onnx
+        root = Path(model_root)
+        config = sherpa_onnx.OfflineTtsConfig(
+            model=sherpa_onnx.OfflineTtsModelConfig(
+                kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
+                    model=str(root / "model.onnx"),
+                    voices=str(root / "voices.bin"),
+                    tokens=str(root / "tokens.txt"),
+                    data_dir=str(root / "espeak-ng-data"),
+                    lexicon=",".join(str(root / name) for name in ("lexicon-us-en.txt", "lexicon-zh.txt")),
+                ),
+                num_threads=2,
+                provider="cpu",
+            ),
+            max_num_sentences=1,
+        )
+        if not config.validate():
+            raise VoiceNarrationError("The Kokoro model configuration is incomplete. Reinstall the voice model.")
+        return sherpa_onnx.OfflineTts(config)
+    except ImportError as exc:
+        raise VoiceNarrationError("The Kokoro runtime is not installed. Update dependencies and restart the app.") from exc
+    except VoiceNarrationError:
+        raise
+    except Exception as exc:
+        raise VoiceNarrationError(f"Could not load the Kokoro voice model: {exc}") from exc
+
+
+def _validate_kokoro_voice(voice: str) -> int:
+    entry = KOKORO_VOICES.get(voice.removeprefix("kokoro/"))
+    if entry is None:
+        raise VoiceNarrationError(f"Unknown Kokoro voice '{voice}'. Choose an installed voice.")
+    if not _kokoro_installed():
+        raise VoiceNarrationError("The Kokoro model is not installed. Select Install natural voices first.")
+    return entry[0]
+
+
+def _synthesize_with_kokoro(text: str, voice: str) -> bytes:
+    speaker = _validate_kokoro_voice(voice)
+    try:
+        import numpy as np
+        with _KOKORO_LOCK:
+            model = _load_kokoro_voice(str(_kokoro_root()))
+            audio = model.generate(text, sid=speaker, speed=1.0)
+        samples = np.asarray(audio.samples, dtype=np.float32)
+        if samples.ndim != 1 or not samples.size or not np.isfinite(samples).all() or audio.sample_rate <= 0:
+            raise VoiceNarrationError("Kokoro returned empty or invalid audio samples.")
+        pcm = (np.clip(samples, -1.0, 1.0) * 32767).astype("<i2").tobytes()
+        output = io.BytesIO()
+        with wave.open(output, "wb") as wav:
+            wav.setparams((1, 2, int(audio.sample_rate), 0, "NONE", "not compressed"))
+            wav.writeframes(pcm)
+        return _validate_wav_bytes(output.getvalue())
+    except VoiceNarrationError:
+        raise
+    except Exception as exc:
+        raise VoiceNarrationError(f"Kokoro could not create narration: {exc}") from exc
+
+
+def synthesize_speech(text: str, voice: str | None = None) -> bytes:
+    """Synthesize all text locally and return one complete PCM WAV."""
     narration, _ = prepare_narration(text)
+    if voice is None:
+        options = local_voice_options()
+        voice = next(
+            (preferred for preferred in (DEFAULT_KOKORO_VOICE, DEFAULT_PIPER_VOICE) if preferred in options),
+            options[0] if options else DEFAULT_PIPER_VOICE,
+        )
     # Resolve the voice before consuming time on chunk synthesis, so a missing
     # model is reported once with an actionable message.
-    _piper_voice_path(voice)
+    if voice.startswith("kokoro/"):
+        _validate_kokoro_voice(voice)
+        engine = _synthesize_with_kokoro
+    else:
+        _piper_voice_path(voice)
+        engine = _synthesize_with_piper
     chunks = _narration_chunks(narration)
     segments: list[bytes] = []
     for index, chunk in enumerate(chunks, start=1):
         try:
-            segments.extend(_synthesize_complete_segment(chunk, _synthesize_with_piper, voice))
+            segments.extend(_synthesize_complete_segment(chunk, engine, voice))
         except VoiceNarrationError as exc:
             raise VoiceNarrationError(
                 f"Narration part {index} of {len(chunks)} failed: {exc}"

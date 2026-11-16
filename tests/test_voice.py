@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import io
+import sys
+import tarfile
 from types import SimpleNamespace
 import tempfile
 import wave
@@ -12,11 +14,15 @@ from unittest.mock import patch
 
 from src.voice import (
     DEFAULT_PIPER_VOICE,
+    DEFAULT_KOKORO_VOICE,
+    KOKORO_BUNDLE,
     VoiceNarrationError,
     _narration_chunks,
     _piper_voice_path,
     _read_wav,
     _synthesize_with_piper,
+    _synthesize_with_kokoro,
+    install_natural_voice,
     local_voice_options,
     prepare_narration,
     synthesize_speech,
@@ -88,7 +94,7 @@ class VoiceNarrationTest(unittest.TestCase):
         with patch("src.voice._piper_voice_path", return_value=Path("voice.onnx")), patch(
             "src.voice._synthesize_with_piper", return_value=_wav(20)
         ) as backend:
-            audio = synthesize_speech(text)
+            audio = synthesize_speech(text, DEFAULT_PIPER_VOICE)
         self.assertEqual([call.args[0] for call in backend.call_args_list], chunks)
         with wave.open(io.BytesIO(audio), "rb") as output:
             self.assertEqual(output.getnframes(), 22_050 * 20 * len(chunks))
@@ -98,7 +104,7 @@ class VoiceNarrationTest(unittest.TestCase):
             "src.voice._synthesize_with_piper", return_value=_wav(0.1)
         ) as backend:
             with self.assertRaisesRegex(VoiceNarrationError, "stopped early"):
-                synthesize_speech("This narration must finish every spoken word.")
+                synthesize_speech("This narration must finish every spoken word.", DEFAULT_PIPER_VOICE)
         self.assertEqual(backend.call_count, 2)
 
     def test_truncated_long_segment_recovers_with_smaller_complete_segments(self) -> None:
@@ -114,7 +120,7 @@ class VoiceNarrationTest(unittest.TestCase):
         with patch("src.voice._piper_voice_path", return_value=Path("voice.onnx")), patch(
             "src.voice._synthesize_with_piper", side_effect=flaky_backend
         ):
-            audio = synthesize_speech(narration)
+            audio = synthesize_speech(narration, DEFAULT_PIPER_VOICE)
 
         self.assertGreater(len(calls), 2)
         self.assertGreater(wav_duration_seconds(audio), 2.0)
@@ -178,6 +184,130 @@ class VoiceNarrationTest(unittest.TestCase):
             (root / "second.onnx").write_bytes(b"model")
             (root / "second.onnx.json").write_text("{}", encoding="utf-8")
             self.assertEqual(local_voice_options(), ("second", "valid"))
+
+    def test_kokoro_is_preferred_and_explicit_piper_still_works(self) -> None:
+        with patch("src.voice._kokoro_installed", return_value=True), patch(
+            "src.voice._installed_voice_models", return_value={DEFAULT_PIPER_VOICE: Path("piper.onnx")}
+        ), patch("src.voice._synthesize_with_kokoro", return_value=_wav(3)) as natural, patch(
+            "src.voice._synthesize_with_piper", return_value=_wav(3)
+        ) as piper:
+            self.assertEqual(local_voice_options()[0], DEFAULT_KOKORO_VOICE)
+            synthesize_speech("Read this complete sentence.")
+            natural.assert_called_once_with("Read this complete sentence.", DEFAULT_KOKORO_VOICE)
+            piper.assert_not_called()
+            synthesize_speech("Read this complete sentence.", DEFAULT_PIPER_VOICE)
+            piper.assert_called_once()
+
+    def test_kokoro_float_audio_becomes_standard_pcm(self) -> None:
+        model = SimpleNamespace(generate=lambda text, **kwargs: SimpleNamespace(
+            samples=[-1.5, -0.5, 0, 0.5, 1.5], sample_rate=24_000,
+        ))
+        with patch("src.voice._kokoro_installed", return_value=True), patch(
+            "src.voice._load_kokoro_voice", return_value=model
+        ):
+            audio = _synthesize_with_kokoro("A sentence.", DEFAULT_KOKORO_VOICE)
+        with wave.open(io.BytesIO(audio), "rb") as wav:
+            self.assertEqual((wav.getnchannels(), wav.getsampwidth(), wav.getframerate()), (1, 2, 24_000))
+            self.assertEqual(wav.getnframes(), 5)
+
+    def test_kokoro_invalid_samples_and_unknown_voices_are_rejected(self) -> None:
+        for samples in ([], [float("nan")], [float("inf")], [0.0] * 100):
+            model = SimpleNamespace(generate=lambda *args, **kwargs: SimpleNamespace(
+                samples=samples, sample_rate=24_000,
+            ))
+            with patch("src.voice._kokoro_installed", return_value=True), patch(
+                "src.voice._load_kokoro_voice", return_value=model
+            ), self.assertRaises(VoiceNarrationError):
+                _synthesize_with_kokoro("A sentence.", DEFAULT_KOKORO_VOICE)
+        with self.assertRaisesRegex(VoiceNarrationError, "Unknown Kokoro"):
+            synthesize_speech("A sentence.", "kokoro/unknown")
+        with patch("src.voice._kokoro_installed", return_value=False), self.assertRaisesRegex(
+            VoiceNarrationError, "not installed"
+        ):
+            synthesize_speech("A sentence.", DEFAULT_KOKORO_VOICE)
+
+    def test_native_natural_install_and_automatic_voice_dispatch(self) -> None:
+        from src.native_backend import NativeBackend
+        backend = NativeBackend.__new__(NativeBackend)
+        with patch("src.voice.install_natural_voice") as install, patch(
+            "src.voice.local_voice_options", return_value=(DEFAULT_KOKORO_VOICE,)
+        ), patch("src.voice.neural_voice_setup_message", return_value=None):
+            options = backend.dispatch("voice.install_natural", {})
+        install.assert_called_once_with()
+        self.assertEqual(options["voices"], [DEFAULT_KOKORO_VOICE])
+        with patch("src.voice.synthesize_speech", return_value=_wav(3)) as synth:
+            backend.dispatch("voice.synthesize", {"text": "An automatic voice."})
+        synth.assert_called_once_with("An automatic voice.", None)
+
+    def test_kokoro_installer_publishes_only_a_complete_bundle(self) -> None:
+        archive_data = io.BytesIO()
+        with tarfile.open(fileobj=archive_data, mode="w:bz2") as archive:
+            for name in ("model.onnx", "voices.bin", "tokens.txt", "lexicon-us-en.txt",
+                         "lexicon-zh.txt", "espeak-ng-data/en_dict"):
+                member = tarfile.TarInfo(f"{KOKORO_BUNDLE}/{name}")
+                member.size = 4
+                archive.addfile(member, io.BytesIO(b"data"))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / KOKORO_BUNDLE
+            with patch.dict(sys.modules, {"sherpa_onnx": SimpleNamespace()}), patch(
+                "src.voice._kokoro_root", return_value=root
+            ), patch("src.voice.urlopen", return_value=io.BytesIO(archive_data.getvalue())) as download:
+                self.assertEqual(install_natural_voice(), root)
+                self.assertEqual(install_natural_voice(), root)
+                download.assert_called_once()
+                self.assertTrue((root / "model.onnx").is_file())
+                self.assertEqual(list(root.parent.iterdir()), [root])
+
+    def test_kokoro_installer_rejects_archive_paths_and_links(self) -> None:
+        for path, kind in (("../escape", tarfile.REGTYPE),
+                           (f"{KOKORO_BUNDLE}/link", tarfile.SYMTYPE)):
+            archive_data = io.BytesIO()
+            with tarfile.open(fileobj=archive_data, mode="w:bz2") as archive:
+                member = tarfile.TarInfo(path)
+                member.type = kind
+                archive.addfile(member)
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory) / KOKORO_BUNDLE
+                with patch.dict(sys.modules, {"sherpa_onnx": SimpleNamespace()}), patch(
+                    "src.voice._kokoro_root", return_value=root
+                ), patch("src.voice.urlopen", return_value=io.BytesIO(archive_data.getvalue())), self.assertRaisesRegex(
+                    VoiceNarrationError, "unexpected archive"
+                ):
+                    install_natural_voice()
+                self.assertFalse(root.exists())
+                self.assertEqual(list(root.parent.iterdir()), [])
+
+    def test_web_voice_control_offers_upgrade_with_piper_already_installed(self) -> None:
+        from streamlit.testing.v1 import AppTest
+        code = '''
+from src.ui.library_page import _render_voice_narration
+_render_voice_narration("Read this complete sentence.", key="voice-test")
+'''
+        with patch("src.ui.library_page.local_voice_options", return_value=(DEFAULT_PIPER_VOICE,)), patch(
+            "src.ui.library_page.neural_voice_setup_message", return_value=None
+        ), patch("src.ui.library_page.install_natural_voice") as install:
+            app = AppTest.from_string(code).run()
+            self.assertFalse(list(app.exception))
+            button = next(item for item in app.button if item.label == "Install natural voices (Kokoro)")
+            button.click().run()
+            self.assertFalse(list(app.exception))
+            install.assert_called_once_with()
+
+    def test_web_voice_control_generates_with_preferred_kokoro_voice(self) -> None:
+        from streamlit.testing.v1 import AppTest
+        code = '''
+from src.ui.library_page import _render_voice_narration
+_render_voice_narration("Read this complete sentence.", key="voice-test")
+'''
+        with patch("src.ui.library_page.local_voice_options", return_value=(DEFAULT_KOKORO_VOICE, DEFAULT_PIPER_VOICE)), patch(
+            "src.ui.library_page.neural_voice_setup_message", return_value=None
+        ), patch("src.ui.library_page.synthesize_speech", return_value=_wav(3)) as synth:
+            app = AppTest.from_string(code).run()
+            self.assertFalse(list(app.exception))
+            self.assertEqual(app.selectbox[0].value, DEFAULT_KOKORO_VOICE)
+            next(item for item in app.button if item.label == "Generate narration").click().run()
+            self.assertFalse(list(app.exception))
+            synth.assert_called_once_with("Read this complete sentence.", DEFAULT_KOKORO_VOICE)
 
 
 if __name__ == "__main__":

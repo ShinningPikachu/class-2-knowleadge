@@ -22,10 +22,12 @@ from ..library import LibraryDocument, LibraryError, LibraryFolder, LibraryStore
 from ..voice import (
     VoiceNarrationError,
     install_default_voice,
+    install_natural_voice,
     local_voice_options,
     neural_voice_setup_message,
     prepare_narration,
     synthesize_speech,
+    voice_label,
     wav_duration_seconds,
 )
 from .audio_transcript_component import render_audio_transcript
@@ -1178,7 +1180,18 @@ def _render_voice_narration(
         help=help_text,
         width="stretch",
     ):
-        st.caption("Narration uses a local Piper neural voice and is not uploaded or saved to your library.")
+        st.caption("Kokoro and Piper voices run locally. Narration is not uploaded or saved to your library.")
+        if not any(voice.startswith("kokoro/") for voice in voices):
+            st.caption("Try Kokoro for more natural English or Mandarin narration. One-time model download; about 400 MB on disk.")
+            if st.button("Install natural voices (Kokoro)", key=f"library_install_natural_{key}", width="stretch"):
+                try:
+                    with st.spinner("Downloading natural voices…"):
+                        install_natural_voice()
+                except VoiceNarrationError as exc:
+                    st.error(str(exc))
+                else:
+                    st.session_state.pop(f"library_voice_choice_{key}", None)
+                    st.rerun()
         setup_message = neural_voice_setup_message()
         if setup_message:
             st.info(setup_message)
@@ -1199,6 +1212,7 @@ def _render_voice_narration(
         voice = st.selectbox(
             "Neural voice",
             voices,
+            format_func=voice_label,
             key=f"library_voice_choice_{key}",
         )
         try:
@@ -1751,7 +1765,7 @@ def _render_slide_document(
             summary = html.escape(explanation)
             st.markdown(f'<div class="lecture-slide-summary">{summary}</div>', unsafe_allow_html=True)
         # Narrate the language currently shown to the reader.
-        # The user can select a Piper voice that matches that language.
+        # The user can select a local voice that matches that language.
         narration = "\n\n".join(part for part in (
             str(slide.get("title", "")).strip(), explanation or ""
         ) if part)

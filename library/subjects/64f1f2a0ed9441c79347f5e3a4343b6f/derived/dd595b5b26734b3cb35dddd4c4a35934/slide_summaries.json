@@ -1,0 +1,542 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 7: Rules and clustering (12 Nov)",
+    "section_label": "Slide",
+    "completed": 59,
+    "total": 59,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Lecture 7 :",
+      "summary": "Lecture 7 introduces two distinct topics: rule learners and clustering. Rule learners represent an alternative format for predictive models, complementing previously covered decision trees and ensembles. In contrast, clustering addresses a fundamentally different task known as unsupervised learning, shifting focus from the supervised learning methods that have dominated prior discussions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Learning if-then rules",
+      "summary": "This section introduces the concept of learning if-then rules, a fundamental approach in machine learning where systems derive conditional statements to map specific input conditions to corresponding outcomes. These rules serve as interpretable models that capture logical relationships within data, enabling decision-making based on explicit criteria. As no further details or examples were provided in the aligned sources, this topic stands as a foundational heading for subsequent discussions on rule-based learning algorithms.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "Rule sets",
+      "summary": "A rule set comprises \"if-then\" rules used to define concepts from data, such as determining leap years. These sets are either ordered, functioning as a decision list where the first matching rule applies (using \"if-then-else if\" semantics), or unordered, where every rule applies independently regardless of sequence. In ordered sets, evaluation stops at the first satisfied condition, whereas unordered sets require conflict resolution mechanisms when multiple rules produce contradictory predictions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Rules with exceptions :",
+      "summary": "Ordered decision lists often achieve greater compactness by handling exceptions implicitly through rule sequence, whereas unordered rule sets require explicit conditions to exclude exceptions within each rule. While the ordered format reduces the number of rules, individual statements are only correct within the context of preceding rules, making them harder to interpret in isolation. Conversely, unordered rules are more interpretable because each rule remains logically valid and self-contained without requiring knowledge of other rules' order or content.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Another illustration",
+      "summary": "To represent a complex concept defined by a gray area, unordered rules require four separate positive conditions to cover distinct rectangular regions. In contrast, ordered rules achieve the same result more efficiently using only two rules: a first rule classifying a larger red rectangle as negative, followed by a second rule classifying a blue rectangle as positive. This approach relies on an implicit \"else if\" logic inherent to ordered systems, where the sequence of evaluation allows a single positive rule to define the target area after excluding the negative region.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 6,
+      "title": "Learning rule sets",
+      "summary": "A decision tree can be converted into a set of rules by treating each path from the root to a leaf as an unordered rule, such as predicting \"yes\" if Outlook is sunny and humidity is normal. However, this approach yields a specific type of rule set where all rules share common initial conditions and exhibit significant overlap, limiting flexibility compared to general rule sets that can test any variable first. Consequently, while deriving rules from trees is one method, learning rule sets directly offers advantages by avoiding these structural…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 7,
+      "title": "Sequential covering",
+      "summary": "Sequential covering, or \"separate-and-conquer,\" learns one rule at a time where a rule covers an instance if its conditions are met, enabling a prediction. Unlike decision trees which always output an answer, rules only predict for covered instances; uncovered cases receive no prediction from that specific rule. The primary goal is high accuracy to avoid wrong predictions, while reasonable coverage is secondary but desirable to minimize the total number of rules needed. Once a rule is learned, its covered examples are marked as handled and excluded from subsequent rule learning…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Learning one rule",
+      "summary": "Learning a single rule typically employs a greedy search within a generality lattice, proceeding via either top-down or bottom-up strategies. The top-down approach starts with a maximally general rule (no conditions) that covers all instances but has low accuracy, then incrementally adds conditions to maximize accuracy while preserving coverage. Conversely, the bottom-up method begins with a maximally specific rule covering only one instance for high accuracy, gradually removing conditions to increase coverage without sacrificing accuracy, using heuristics to guide each step.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Illustration on “cocktails” dataset",
+      "summary": "The \"cocktails\" dataset illustrates classification using attributes like Shape (cylinder, coupe, trapezoid), Color, and Content volume to predict whether a drink causes sickness. While the Content attribute could theoretically be treated as continuous with threshold-based conditions (e.g., Content < c), this specific example treats it as a nominal variable with discrete values of 10cl, 15cl, and 25cl. The data demonstrates how combinations of these categorical conditions correlate with the target outcome.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Illustration on “cocktails” dataset",
+      "summary": "This illustration uses a \"cocktails\" dataset to evaluate candidate rule refinements for predicting sickness based on shape, color, and content. Starting with an initial accuracy of 3/8, the slide tests specific conditions like \"Shape=cylinder\" (0/2 correct) versus \"Color=orange\" (3/4 correct), calculating the proportion of positive outcomes for each attribute value to identify the most effective split.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Illustration on “cocktails” dataset",
+      "summary": "Using the \"cocktails\" dataset, this example demonstrates refining a rule learner by adding conditions to maximize accuracy. Starting with the initial rule \"IF Color=orange THEN Sick?=yes\" (75% accuracy), adding \"Shape=coupe\" creates a perfect rule covering two positive cases with 100% accuracy. Since this accurate rule does not cover all three positive instances, the covered examples are marked as resolved, and the algorithm proceeds to learn a new rule for the remaining uncovered positive case.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Illustration on “cocktails” dataset",
+      "summary": "This slide illustrates the generation of candidate refinements for a decision tree using a \"cocktails\" dataset, where attributes like Shape, Color, and Content predict whether a drink causes sickness. It evaluates potential rules by calculating the fraction of positive outcomes (Sick?=yes) for each attribute value; for instance, \"Shape=coupe\" yields 1/2 positive cases, while \"Content=15cl\" yields 1/3. These fractions quantify how well specific attribute splits separate the target class from the initial dataset baseline of 1/6.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Illustration on “cocktails” dataset",
+      "summary": "This illustration uses a \"cocktails\" dataset to demonstrate rule refinement, starting with the inaccurate generalization that any trapezoid shape causes sickness. By testing candidate refinements based on color and content attributes, the analysis identifies that combining \"Shape=trapezoid\" with \"Color=orange\" yields a 100% accurate rule covering all remaining positive cases. This specific conjunction successfully isolates the target instances while excluding false positives found in other trapezoid variations.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 14,
+      "title": "A simple algorithm",
+      "summary": "The LearnRuleSet algorithm iteratively constructs a rule set by repeatedly generating individual rules that cover positive instances while excluding negative ones, removing covered positives after each addition until the dataset is empty or acceptance criteria fail. Each rule begins as universally true and is refined by adding conditions that maximize a heuristic score to eliminate coverage of negative examples. This approach partitions the training data into target (Pos) and non-target (Neg) classes, aiming for 100% accuracy on the positive instances, though alternative stopping criteria are possible.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 15,
+      "title": "15",
+      "summary": "Selecting rules in a top-down approach requires a heuristic that prioritizes high accuracy while also considering reasonably high coverage. The professor illustrates this by choosing the best candidate rule (e.g., 1 out of 2) to add conditions until achieving 100% accuracy on remaining positive cases, rather than relying solely on accuracy or ignoring coverage entirely. This balance ensures the algorithm effectively covers all necessary instances without overfitting to a single case prematurely.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Heuristics for rule learners",
+      "summary": "Rule accuracy is calculated as the proportion of correct predictions (positives divided by total covered cases), but this metric alone can be misleading when comparing rules with identical ratios but different sample sizes. A rule covering more instances (e.g., 20/30) is statistically more reliable than one covering few (e.g., 2/3) because small samples are prone to random luck, while larger coverage reduces the total number of rules needed and offers greater potential for refinement into a high-accuracy rule. Consequently, heuristics like the m-estimate are used to balance raw accuracy with…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Heuristics for rule learners",
+      "summary": "The m-estimate provides a conservative accuracy measure for rules by blending observed performance with a prior belief $q$, weighted by parameter $m$. When coverage ($p+n$) is low, the estimate relies heavily on the prior to avoid overfitting small samples; as coverage increases, it converges toward the observed accuracy. Conceptually, this acts as if $m$ additional cases were seen beforehand with accuracy $q$, meaning larger $m$ values maintain stronger adherence to the prior while smaller values prioritize observed data even for limited rule coverage.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Example-driven top-down",
+      "summary": "Example-driven top-down rule induction, introduced in Michalski's AQ algorithms, optimizes search by selecting a single uncovered positive example and restricting the hypothesis space to only rules covering that instance. This significantly increases efficiency by eliminating candidate rules irrelevant to the specific example but reduces robustness to noise; if the chosen example is noisy, no good rule may be found, requiring the process to restart with a different instance rather than terminating immediately.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Cocktails: example-driven",
+      "summary": "The example-driven approach reduces computational effort by selecting a single positive instance, such as an orange trapezoid cocktail causing sickness, and filtering candidate conditions to include only those applicable to that specific case. This strategy eliminates irrelevant attributes like cylindrical shapes or black colors immediately, shrinking the search space from roughly ten candidates to just three. By iteratively refining these relevant conditions against the chosen example, the method efficiently identifies precise rules while requiring significantly less work than a general top-down approach.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 20,
+      "title": "RIPPER",
+      "summary": "RIPPER is a highly effective rule set learner using a separate-and-conquer approach with key modifications: it prunes each rule immediately after learning via reduced error pruning, learns rules for one class at a time starting with the smallest to create an ordered set, and optimizes the final set by re-learning rules in context. Developed in the 1990s, RIPPER is comparable in speed to decision tree learners but often produces smaller, more interpretable rule sets that are easier to understand than their tree counterparts.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Rule learning in Weka",
+      "summary": "Weka implements the Ripper rule learning algorithm as JRip, which generates a set of if-then rules rather than a decision tree. On the \"contact lenses\" dataset, JRip produces concise rules such as predicting \"hard\" lenses when tear production is normal and astigmatism is present, contrasting with J48's hierarchical tree structure. Users can apply this comparison to other datasets like Soybean to observe how rule-based models represent classification logic differently from tree-based approaches.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Link: Association rules",
+      "summary": "Association rules are descriptive patterns used to understand data behavior, such as supermarket purchases, rather than for predictive classification. Unlike classification rules which seek a minimal set with high accuracy, association rule discovery aims to find all rules where the confidence (accuracy) and support (coverage) indicate a positive correlation above the baseline. For example, if 50% of customers buying bread and butter also buy cheese compared to a general 10% rate, this increased confidence is valuable even without near-perfect accuracy, as there is no predefined target class to predict.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Clustering",
+      "summary": "Clustering is a fundamental unsupervised learning technique used to group data points based on their inherent similarities without predefined labels. As the source material provides only the title for this section, no specific algorithms, examples, or professor clarifications are available to elaborate further on its application or mechanics in this context.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Clustering: task",
+      "summary": "Clustering is an unsupervised machine learning task that identifies structure in data by grouping highly similar instances together. Unlike the supervised classification and regression methods previously covered, clustering does not rely on labeled outcomes. Although it shares a reliance on similarity measures with k-NN, clustering is fundamentally distinct as a task rather than a specific algorithmic approach to prediction.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 25,
+      "title": "What is clustering?",
+      "summary": "Clustering is an unsupervised learning task that discovers groups of similar instances where members within a group are alike and those in different groups differ, without predicting a known variable. Unlike classification, which separates predefined labels like positives and negatives, clustering \"invents\" classes by identifying inherent structures, such as grouping animals by appearance or customers by buying behavior. Although it relies on instance similarity like k-nearest neighbors, it functions as a distinct task for understanding data patterns rather than a predictive method.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Examples",
+      "summary": "Hierarchical clustering mirrors how humans construct taxonomies, such as classifying animals into groups. In machine learning and data mining, this technique is applied in marketing to identify typical customer segments, like car drivers, enabling the production of products tailored to specific groups. Additionally, it serves as an auxiliary method for constructing local models, where a distinct model is built for each cluster rather than using global approaches like local weighted regression or model trees.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Flat versus hierarchical clustering",
+      "summary": "Flat (partitional) clustering partitions data into disjoint subsets where each element belongs to exactly one cluster. In contrast, hierarchical clustering organizes data into a nested tree structure called a dendrogram, representing clusters of clusters at varying levels of granularity. While flat clustering defines a single level of subsets, a hierarchical result can be converted into a flat partition by cutting the dendrogram at a specific level to extract distinct groups.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Extensional vs. conceptual clustering",
+      "summary": "Extensional clustering defines groups by explicitly listing their elements, evaluating quality solely through high intra-cluster and low inter-cluster similarity. In contrast, conceptual (intensional) clustering characterizes groups using a description language based on shared properties, requiring both similarity coherence and a simple conceptual definition for optimality. Model-based clustering aligns with this conceptual approach by fitting probabilistic models, such as Gaussian distributions, to estimate cluster parameters rather than merely enumerating instances.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 29,
+      "title": "Flat, extensional clustering",
+      "summary": "Flat, extensional clustering groups unlabeled data into highly similar instances, often subject to constraints like a specified number of clusters ($k$). K-means exemplifies this by treating clustering as an optimization problem that minimizes the sum of mean squared distances within clusters to achieve maximal compactness. As a heuristic method, it seeks a solution close to optimal without guaranteeing provable optimality.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Example: k-means",
+      "summary": "K-means clustering partitions a dataset into $k$ clusters by iteratively assigning each instance to its nearest seed and then redefining those seeds as the cluster means until convergence. The algorithm begins by selecting $k$ random points as initial centers, deterministically grouping data based on proximity, and updating centers to the arithmetic mean of assigned points. Related methods include k-medoids, which uses the most central actual element instead of a calculated mean, and Expectation Maximization (EM), which probabilistically assigns points using Gaussian distributions rather than deterministic assignment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 31,
+      "title": "K-means: illustration",
+      "summary": "This section serves as a visual illustration of the K-means clustering algorithm, demonstrating how data points are iteratively assigned to clusters and how centroids are updated. As no specific textual details or spoken clarifications accompany this slide in the provided sources, it functions primarily as a graphical representation of the algorithm's mechanics rather than introducing new theoretical concepts or definitions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 32,
+      "title": "32",
+      "summary": "The process involves selecting two \"seeds\" at random. In the context of algorithms, a seed is an initial value used to start a sequence of operations, such as generating pseudo-random numbers or initializing iterative methods. The randomness of these two starting points is critical for ensuring the variability and unpredictability of the subsequent results.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 33,
+      "title": "33",
+      "summary": "Even with an unlucky initial seed placement where both seeds fall within the same cluster, points are assigned to their nearest seed, forming distinct \"red\" and \"blue\" groups based on proximity. The algorithm then recalculates the seeds by computing the mean (center) of each newly formed cluster, effectively moving them toward more representative locations. This iterative redefinition allows the seeds to shift from poor starting positions into reasonable centers for subsequent clustering steps.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 34,
+      "title": "34",
+      "summary": "The k-means clustering algorithm iteratively refines cluster assignments by reassigning each data point to the nearest current seed, or centroid. This step minimizes the distance between points and their assigned cluster centers, ensuring that every observation belongs to the group with the closest representative mean before the centroids are recalculated in the subsequent iteration.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 35,
+      "title": "35",
+      "summary": "The algorithm proceeds to recompute the seeds, which serve as the centers of the current clusters. This step updates the cluster centroids based on the data points assigned in the previous iteration, ensuring the representative center accurately reflects the group's distribution before the next assignment phase begins.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 36,
+      "title": "36",
+      "summary": "The K-means algorithm iteratively reassigns points to their nearest seed and then recomputes the seeds as the mean of the assigned points. This cycle repeats until convergence is reached, defined as the state where no points are reassigned to a different cluster in an iteration. Even if the initial seeds are poorly positioned, this simple process typically converges to form reasonable clusters.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 37,
+      "title": "Hierarchical extensional clustering",
+      "summary": "Hierarchical extensional clustering organizes data into a nested structure called a dendrogram, contrasting with flat partitioning methods like K-means. It operates via two primary strategies: top-down (divisive) approaches start with the entire dataset as one cluster and recursively split it into subsets, while bottom-up (agglomerative) approaches begin with individual singleton clusters and iteratively merge the closest pairs until a single cluster remains.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 38,
+      "title": "Bottom-up methods",
+      "summary": "Bottom-up agglomerative clustering begins by treating each instance as a separate cluster and iteratively merges the closest pairs until all points form a single hierarchy. Since distance is defined for individual examples but not inherently for clusters, variants arise based on how inter-cluster distance is calculated: single linkage uses the minimum distance between any two points in different clusters, complete linkage uses the maximum distance, and average linkage considers the mean distance. This process continues by repeatedly identifying and merging the nearest clusters according to the chosen metric until convergence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 39,
+      "title": "39",
+      "summary": "Single linkage clustering begins by identifying the pair of points with the smallest distance, such as $d$ and $e$, and merging them into a single cluster. The algorithm then iteratively finds the next closest pair or point to an existing cluster, exemplified by joining $f$ to the newly formed group, continuing this process until all points are connected. This method relies strictly on the nearest neighbor distance to determine the sequence of merges.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 40,
+      "title": "Conceptual clustering",
+      "summary": "Conceptual clustering combines grouping data with finding a conceptual description for each cluster using a specific description language, rather than relying solely on distance metrics. As illustrated by an example where scattered points form the letters \"R\" and \"S,\" context provided by the language allows points that are spatially close to belong to different clusters while distant points share the same group. This approach prioritizes semantic coherence over geometric proximity, enabling clustering based on recognizable patterns or shapes defined by the description language.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 41,
+      "title": "Cobweb (Fisher, 1987)",
+      "summary": "Cobweb (Fisher, 1987) is an incremental algorithm for conceptual hierarchical clustering that builds a top-down hierarchy by repeatedly merging and splitting clusters as data arrives. It represents clusters using probabilistic descriptions of attribute values and optimizes a heuristic combining predictability (inferring attributes from the cluster) and predictiveness (inferring the cluster from attributes). A coherent cluster exhibits high probability distributions for specific attribute values, ensuring instances within it are similar while remaining distinct from other clusters.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 42,
+      "title": "Cobweb: illustration",
+      "summary": "The cobweb model illustrates the dynamic adjustment process in a market where supply responds to current prices with a lag, while demand reacts immediately. This mechanism often generates oscillating price and quantity paths that may converge to equilibrium, diverge away from it, or cycle perpetually depending on the relative slopes of the supply and demand curves. The illustration visually demonstrates how these time-delayed reactions create a spiral pattern resembling a cobweb as the market attempts to clear over successive periods.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 43,
+      "title": "Illustration",
+      "summary": "No substantive content, definitions, or examples are provided for Illustration 43 in the available sources. The slide text consists solely of a title and ellipses, and no aligned professor transcript offers clarifications, rationale, or context to explain the intended illustration. Consequently, no study note can be generated without inventing information not present in the source material.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 44,
+      "title": "Illustration",
+      "summary": "Slide 44 is designated as an illustration page, but the provided source material contains no substantive content, definitions, examples, or professor commentary to summarize. As the slide text consists only of a title and ellipses, and no aligned transcript exists for this section, there are no concepts to explain or exam points to identify.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 45,
+      "title": "45",
+      "summary": "No substantive content is available for Slide 45, as the source material consists solely of a title and placeholder text with no aligned transcript or explanatory details. Consequently, no concepts, definitions, or examples can be summarized from the provided sources.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 46,
+      "title": "46",
+      "summary": "Slide 46 presents a dataset description defining two categorical attributes with specific probability distributions. The color attribute is predominantly blue at 90%, with red comprising the remaining 10%. Similarly, the size attribute is primarily small at 80%, followed by medium at 15% and large at 5%. These percentages establish the expected frequency of each category within the described population.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 47,
+      "title": "Decision tree learning, viewed as",
+      "summary": "Decision tree learning functions as a conceptual hierarchical clustering where each node represents a data subset defined by test outcomes. While standard trees optimize class predictability and attribute predictiveness for supervised prediction, they can be adapted for unsupervised clustering by modifying the heuristic to minimize variance in the input space rather than the output space. This adjustment maximizes intra-branch similarity akin to K-means, though the resulting clusters remain constrained by the tree's axis-aligned split structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 48,
+      "title": "Clustering trees",
+      "summary": "Clustering trees adapt regression heuristics by minimizing the average variance of input features $X$ within subsets rather than target values $Y$. Given a distance metric $d$ representing dissimilarity, the variance for a subset $S$ is calculated as the sum of squared distances between each point and the subset centroid $\\bar{x}$, normalized by the subset size. This approach replaces the standard regression error term with a measure of feature compactness to guide tree splits based on data similarity.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 49,
+      "title": "Main difference with",
+      "summary": "Unlike regular clustering methods, decision trees partition data into subclusters based on specific tests, meaning each cluster is defined by a conjunction of attributes rather than arbitrary groupings. This structural restriction imposes an inductive bias that limits flexibility but ensures clusters are simple and interpretable, relying on only a few attributes to determine membership. Consequently, this bias acts as both an advantage for conceptual clarity and a disadvantage when complex, non-attribute-based patterns exist.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 50,
+      "title": "Predictive clustering",
+      "summary": "Predictive clustering is a method for learning predictive functions by identifying instance clusters where membership is easily determined by known attributes and target values are readily predicted from cluster assignment. This approach requires that clusters be formed such that existing attributes strongly predict which cluster an instance belongs to, while the cluster identity itself strongly predicts unknown or target attributes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 51,
+      "title": "Predictive clustering",
+      "summary": "Predictive clustering constructs a model by first assigning an instance to a specific cluster based on its ability to support accurate prediction, rather than simple proximity. The overall prediction function $f(x) = p(c(x), x)$ operates in two steps: determining the correct cluster via function $c$, then applying a specialized predictive model $p$ (such as a linear model or neural network) within that cluster. This approach, exemplified by model trees where leaves contain distinct models, ensures high accuracy by optimizing both the predictiveness of the clustering assignment and the predictability of…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 52,
+      "title": "Applied to trees / rules…",
+      "summary": "Apply the previously discussed concepts of the cost function ($c$) and performance function ($p$) specifically to decision trees and rule learners. The core analytical task involves defining what these functions represent within these models and understanding the mechanisms learners employ to ensure high-quality outcomes for both $c$ and $p$.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 53,
+      "title": "Similarity measures",
+      "summary": "Similarity is often represented using a distance metric where a small distance indicates high similarity. Common examples include Euclidean distance, calculated as the square root of the sum of squared differences, and Manhattan distance, which sums absolute differences; valid distance metrics must satisfy symmetry and the triangle inequality. However, not all similarity measures can be expressed this way or mapped to such a distance measure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 54,
+      "title": "Learning the similarity measure",
+      "summary": "Clustering depends on an appropriate similarity measure, yet humans often recognize similarity intuitively without being able to define it formally through features or mathematical functions, such as when clustering images where irrelevant details like sunglasses might obscure true likeness. To address this difficulty, semi-supervised clustering allows a system to learn the similarity metric from user-provided examples of instance pairs labeled as \"must-link\" (same cluster) or \"cannot-link\" (different clusters). By analyzing these constraints, the algorithm constructs a similarity definition consistent with human judgment, making clustering feasible even when an explicit distance…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 55,
+      "title": "Learning preferred clusterings",
+      "summary": "Clustering algorithms possess distinct inductive biases that determine their ability to capture specific data structures; for instance, k-means favors spherical clusters and fails on irregular shapes like crescents, whereas density-based or single-linkage methods can identify concave or even disconnected groups. Because selecting the appropriate bias is critical yet often unclear, techniques like COBS (Van Craenendonck, 2017) automate this process by learning both the similarity measure and the optimal algorithm from examples. This approach frequently employs interactive clustering, where user feedback on instance pairs refines the model to handle the inherent…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 56,
+      "title": "Interactive clustering:",
+      "summary": "The COBRAS method for interactive clustering utilizes an intermediate level of \"super-instances\" to balance efficiency and flexibility. It constructs spherical super-instances via k-means, which are then combined into non-convex clusters using hierarchical clustering. The algorithm determines the appropriate granularity of these super-instances by incorporating must-link and cannot-link constraints provided by the user.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 57,
+      "title": "Evaluating clusterings",
+      "summary": "Evaluating clusterings requires distinct approaches since standard prediction metrics do not apply. Explicit objectives, such as minimizing intra-cluster variance in K-means, are meaningful only when the number of clusters is fixed; otherwise, they trivially favor assigning each instance to its own cluster. Internal criteria like the silhouette index assess inherent coherence by comparing a point's average similarity within its cluster against its similarity to the nearest different cluster. External criteria compare results to a known reference clustering, though this introduces complexity in matching discovered clusters to ground-truth labels.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 58,
+      "title": "Evaluating clusterings",
+      "summary": "External criteria evaluate clustering quality by comparing a result against a known reference using pair-wise agreement. The Rand Index measures the probability that two random instances are consistently grouped together or apart, functioning like accuracy applied to instance pairs rather than single points. However, because random clusterings can achieve non-zero scores by chance, the Adjusted Rand Index (ARI) is preferred; it rescales the metric so that zero represents performance equivalent to random guessing and one indicates perfect agreement.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 59,
+      "title": "More variants",
+      "summary": "Beyond standard methods, numerous clustering variants exist, including fitting statistical models like mixtures of Gaussians to the data. Spectral clustering operates on graphs derived from point relationships, specifically using ε-neighborhood graphs (connecting points within distance ε), k-nearest neighbor graphs, or fully connected weighted graphs where edge weights decay rapidly with distance. These advanced techniques are explored in greater depth within the Data Mining course.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}
