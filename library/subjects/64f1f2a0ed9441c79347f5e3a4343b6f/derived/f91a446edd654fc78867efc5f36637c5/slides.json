@@ -1,0 +1,388 @@
+{
+  "metadata": {
+    "source_file": "Lecture_08_Probabilistic_methods_19_Nov_Slides.pdf",
+    "created_at": "2026-11-21T16:09:58.972821+00:00",
+    "slide_count": 42,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Lecture 8 :",
+      "content": "Lecture 8 : Probabilistic approaches",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Probabilistic approaches",
+      "content": "Probabilistic approaches 2 Probability theory can be used on different levels: • We can view existing learning methods / processes from a probabilistic perspective • We can develop learning methods that are based on probabilistic reasoning • We can learn probabilistic models • We can include probabilistic reasoning in the prediction process Prediction algorithm Learner Data Instance x Model Label y Probabilistic Non-probabilistic Probabilistic or Non-probabilistic Probabilistic or Non-probabilistic",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Basics of probability theory",
+      "content": "Basics of probability theory 3 • This course assumes familiarity with the basics of probability theory • If the meaning of the following notation and equations is not obvious to you, study appendix A in course text before continuing Notation / equation Denotes the probability that A is true A is true, given that B is true (“conditional probability”) A is false A and B are true A or B is true P(A) P(A|B) P(¬A) = 1 −P(A) P(A ∧B) = P(A)P(B|A) P(A ∨B) = P(A) + P(B) −P(A ∧B)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Basics of probability theory",
+      "content": "Basics of probability theory 4 • A and B are independent if and only if • Rule of total probability: • Bayes’ rule: • Bayes’ rule is used a lot in machine learning • In the actual learning process : “Bayesian learning” • During prediction: e.g., Naive Bayes, Bayesian networks • For continuous variables, probabilities are replaced by probability densities; the same rules continue to hold (see Appendix A) P(A) = ∑ i P(A|Bi)P(Bi) (for Bi mutually exclusive & exhaustive) P(A ∧B) = P(A)P(B) P(A|B) = P(B|A)P(A) P(B)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Bayes’ rule: example",
+      "content": "Bayes’ rule: example 5 • Assume some lab test for a disease has a 98% chance of being positive if disease present, and 97% chance of negative if disease absent • Assume 1% of the population has this disease • A randomly chosen person tests positive. What is the probability that this person is ill? • Bayes’ rule is used to update a prior probability distribution to a posterior distribution (“update your beliefs about what is true”) P(D| + ) = P( + |D)P(D) P( + ) = 0.98 ⋅0.01 0.98 ⋅0.01 + 0.03 ⋅0.99 = 0.248",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Bayes’ rule in model learning",
+      "content": "Bayes’ rule in model learning 6 • In the previous example, we applied Bayes’ rule to a single prediction • We can also apply it to model learning • Basic idea: • We have prior beliefs about which models are more/less likely • After seeing the data, we update those beliefs • Note: we end up with a distribution over possible models • If we need to return one model, we can return the one with maximal a posteriori probability: this is called the MAP model",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "MAP model",
+      "content": "MAP model 7 • Concretely, in terms of probability: let D the observed data, H a hypothesis space, then (argmax = argument value that maximizes the function) • hMAP is the model that has the highest probability of being correct (starting out from prior probabilities) hMAP = arg max h∈H P(h|D) = arg max h∈H P(D|h)P(h) P(D) = arg max h∈H P(D|h)P(h) Bayes’ rule P(D) is constant over H",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Maximum likelihood (ML) model",
+      "content": "Maximum likelihood (ML) model 8 • What if we have no prior reason to prefer one model over the other (as expressed by the prior probability over H) ? • Let’s assume P(h) is the same for all h in H • Since it is constant, we can drop it from the formula • The model that maximizes this new formula is called the maximum likelihood model • Note: for MAP, we need a prior (which may be subjective); for ML, we do not need it (or rather: we assume a constant prior) hML = arg max h∈H P(D|h) hMAP = arg max h∈H P(D|h)P(h) compare:",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Using MAP / ML to describe existing",
+      "content": "Using MAP / ML to describe existing approaches: linear regression 9 • Consider least-squares linear regression • That is, we find the function f that minimizes • Consider and (In other words: if is the target function, the observed for equals ± some Gaussian-distributed noise; and the data are i.i.d.) • Then the least-squares model equals the maximum likelihood model • Proof sketch: write p(y|x;f) as Gaussian density, write p(D|f) as product of these densities, use f y x f(x) y = f(x) + ε with ε ∼N(0,σ2) p(D| f ) = ∏ (x,y)∈D p(y|x; f )p(x) ∑ (x,y)∈D (y −f(x))2 ∏exp( ⋅) = exp(∑( ⋅))",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Q&A: least squares regression",
+      "content": "Q&A: least squares regression 10 • Minimizing least squared error along the Y axis = find the function f for which is minimal • For linear regression in 1 variable (= we assume is of the form ): find such that is smallest • Minimal squared error is one possible (and often used) loss function ∑ (x,y)∈D (y −f(x))2 f ax + b a, b ∑ (x,y)∈D (y −(ax + b))2 Best fit = sum of squares of all distances is minimal",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Q&A: viewed as ML problem",
+      "content": "Q&A: viewed as ML problem 11 • We assume . That is, given a fixed x, the corresponding y follows a normal distribution centered around with standard deviation . (So, if we sampled multiple y for a given x, we would find that y varies around f(x).) • For a given , the likelihood of y given x is then (def. normal distrib.) • For the whole dataset, the joint likelihood of the values given the corresponding values is = . • A function maximizes this likelihood if and only if it minimizes (all the rest are constants) • This is exactly the “least squared error” criterion! y = f(x) + ε with ε ∼N(0,σ2) f(x) σ (x, y) ∈D 1 σ 2π exp(−(y −f(x))2 2σ2 ) y x ∏ (x,y)∈D 1 σ 2π exp(−(y −f(x))2 2σ2 ) ( 1 σ 2π ) |D| ⋅exp( −1 2σ2 ∑ (x,y)∈D (y −f(x))2) f ∑ (x,y)∈D (y −f(x))2",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Using MAP / ML to describe existing",
+      "content": "Using MAP / ML to describe existing approaches: version spaces 12 • Concept of version space assumes deterministic concepts and no noise in the data • This means: P(y|x,h) = 0 if y≠h(x) ; P(y|x,h)=1 if y=h(x) • Under these assumptions, P(h|D) = 0 if h∉VS, and P(h|D) = c P(h) if h∈VS (with c a constant) • This means: the version space gives us (up to a constant) the posterior probabilities of all hypotheses, given the prior probabilities and the data VS H H",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Minimum description length (MDL)",
+      "content": "Minimum description length (MDL) 13 • Occam’s razor: prefer simplest hypothesis • “simplest” = shortest description • Minimal description length principle: • hypothesis+corrections should have shortest description • This trades off complexity and correctness of hypothesis • given data D, hypothesis space H, and encodings CH and CD for hypotheses resp. data: • hMDL = argminh∈H LC1(h) + LCD(D|h) • LC(x) denotes description length of x under encoding C • LCD(D|h) is description length for encoding only the exceptions to h’s predictions (LCD(D|h) = 0 if h entirely correct)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "MDL and MAP",
+      "content": "MDL and MAP 14 • Interesting observation: • hMAP equals hMDL under optimal encoding (optimal encoding = encoding length of message is based on its probability) • But note: no link between optimal encoding and practical encoding mechanisms! (trees, …) • So this is not a reason for claiming that, e.g., shorter trees have higher probability of being correct! (which has been done sometimes in the past) ( ) ( ) ) ( log ) | ( log min arg ) ( log ) | ( log max arg ) ( ) | ( max arg 2 2 2 2 h P h D P h P h D P h P h D P h H h H h H h MAP − − = + = = ∈ ∈ ∈",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Bayes optimal classifier",
+      "content": "Bayes optimal classifier 15 • Until now, we considered the task of returning one model (hypothesis) • What if we focus on optimal prediction? Is the prediction by the optimal model also the optimal prediction? • Consider this example: P(h1|D)=0.4, P(h2|D)=P(h3|D)=0.3; and h1(x)=pos, h2(x)=h3(x)= neg • What is the most probable classification of x? • With hypothesis space H and set of classes C, the “Bayes optimal” classifier (BOC) returns cMAP = arg max c∈C ∑ h∈H P(c|h)P(h|D)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Gibbs classifier",
+      "content": "Gibbs classifier 16 • BOC is expensive: uses all hypotheses in H • What if we approximate it as follows: select one h at random, according to posterior probability, and predict h(x) • This method is called the Gibbs classifier • Surprisingly: E(err(Gibbs)) ≤ 2 E(err(BOC)) • Exercise: try to apply this to VS approach",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Bayesian learning",
+      "content": "Bayesian learning 17 • Bayesian learning generally refers to the following type of approach: • Consider as H a family of functions defined using parameters θ • Define a prior distribution over θ • Learn by updating the distribution based on the data • Predict by computing (BOC) p(x) = ∫ p(x, θ) dθ • Generally, we don’t know the real prior for θ. Therefore, a computationally convenient prior is chosen - often a prior in a format for which the posterior has the same format (only parameter values change)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "The Naive Bayes classifier",
+      "content": "The Naive Bayes classifier 18 • Naive Bayes is a concrete method for learning classifiers • It uses Bayes’ rule + an assumption of conditional independence (within each class, predictive attributes are independent of each other) • Fast and relatively accurate method used for, e.g., spam filtering",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Bayes’ rule for classification",
+      "content": "Bayes’ rule for classification 19 • Assume input attributes X1, X2, …, Xn and set of classes C • How can we estimate P(c) and P(x1…xn|c)? • E.g., if we have seen 100 cases, of which 20 were class c1, 50 c2, 30 c3 : P(c1) = 20/100 = 0.2 etc. - easy ! cMAP = arg max c∈C P(c|x1…xn) = arg max c∈C P(x1…xn|c)P(c) Bayes, P(x1…xn) constant But this does not work well for P(x1…xn|c) . Why not? To calculate P(x1…xn|c) in this way, for each combination x1…xn, huge amounts of data required!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "Naive Bayes assumption",
+      "content": "Naive Bayes assumption 20 • Naïve Bayes assumption: attributes are independent, given the class (a.k.a. “conditionally independent”) • That is, P(x1,…,xn|c) = P(x1|c) P(x2|c) … P(xn|c) • Under that assumption, cMAP becomes • What if NB assumption is violated? P(x1,…,xn|c) ≠ P(x1|c) P(x2|c) … P(xn|c) • Still predicts cMAP as long as the maximum is reached for the same value (which is a weaker condition) • However, probabilities may be unrealistically close to 0 or 1 cMAP = arg max c∈C P(x1|c)P(x2|c)⋯P(xn|c)P(c) = arg max c∈C P(c) n ∏ i=1 P(xi|c)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Naive Bayes learning algorithm",
+      "content": "Naive Bayes learning algorithm 21 • Algorithm: just estimate P(c) and P(xi|c) from data and predict • How to estimate? Most straightforward method: just count! • With N = total number of instances, #c = number of instances of class c, and #(xi,c) number of cases with class c, ̂P(c) = #c N ̂P(xi|c) = #(xi, c) #c cNB = arg max c∈C ̂P(c)∏ i ̂P(xi|c)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Estimating the probabilities",
+      "content": "Estimating the probabilities 22 • Problem: What if attribute value xi never observed for class c? • We estimate P(xi|c)=0, just because #(xi,c) = 0 • This makes the whole product 0! This is unreasonable. • “None of the swans I’ve seen were black, so anything black cannot possibly be a swan, no matter how strongly it resembles it” • Solution: use m-estimate (see also rule learning) with non-zero prior q ̂P(xi|c) = #(xi, c) + mq #c + m",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Application: classifying text",
+      "content": "Application: classifying text 23 • Naive Bayes turns out to work reasonably well for text classification, e.g., classify a text into one of several categories (e.g. email: spam/non-spam; scientific article: math / geography / history / medicine) • Typically, attributes = word positions, values = actual word occurring there; + we assume the probabilities are identical for all positions: P(word i = w | c) = P(word j = w | c) for all i, j • So we simply try to estimate P(w | c) : the probability that a random word in a text of class c is word w",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Algorithm",
+      "content": "Algorithm 24 procedure learn_naïve_bayes_text(E: set of articles, V: set of classes) Voc = all words and tokens occurring in E for all w in E and c in C: // estimate P(c) and P(w|v) Nc = number of articles of class c N = total number of articles P(c) = Nc / N nw = number of times word w occurs in text of class c n = total number of words in class c (counting doubles) P(w | c) = (nw+1)/(n+|Voc|) procedure classify_naïve_bayes_text(A: article) remove from A all words/tokens that are not in Voc return argmaxc∈C P(c) ∏i P(wi|c) with wi the i’th word in A",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Text classification",
+      "content": "Text classification 25 • NB is no longer state of the art for text classification in general • Better results have been reported with SVMs • Deep learning approaches move beyond the “bag of words” assumption • But NB is still useful when high speed / energy efficiency is required and accuracy is not a top priority (e.g., spam filters)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Bayesian Belief Networks",
+      "content": "Bayesian Belief Networks 26 • We saw that estimating the joint probability distribution over all attributes, was too difficult • Naive Bayes made a rather radical simplifying assumption (conditional independence of all attributes, given class) • Can we have something in between? That is: make some independence assumptions, but only where we believe they are correct • Probabilistic graphical models (PGMs) do exactly that • Perhaps the best known example of those: Bayesian networks",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "PGMs",
+      "content": "PGMs 27 • Consider a joint probability distribution (JPD) over many variables Xi : that is, a function P(X1, … Xn) • Probabilistic graphical models define a factorization of such a JPD: the (high-dimensional) JPD is written as a product of (lower-dimensional) functions • The lower the dimensionality of the functions, the easier they are to learn • Note that NB defines one particular factorization: • The structure of the factorization is typically indicated by a graph P(X1, …, Xn, C) = P(C) n ∏ i=1 P(Xi|C)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Bayesian network",
+      "content": "Bayesian network 28 • A Bayesian belief network consists of • 1: a graph that indicates “direct dependencies” between variables • A →B: A has direct effect on B • If a path V1→V2→…→Vk exists in the graph, Vi is a parent of Vi+1, and Vj is a descendant of Vi for all j ≥ i • Formal definition is rather complex: each node is conditionally independent of each of its non-descendants, given its parents • X cond. indep. of Y given Z ⇔ P(X|Y,Z) = P(X|Z) • 2: conditional probability distributions (CPDs) • for each node X, P(X|parents(X)) is given",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "Example: the “alarm” network",
+      "content": "Example: the “alarm” network 29 • Burglary or earthquake may cause alarm to go off • Alarm going off may cause neighbors (John / Mary) to call • The tables provide the probabilities Burglary Earthquake Alarm John calls Mary calls B,E B,-E -B,E -B,-E A 0.9 0.8 0.4 0.01 -A 0.1 0.2 0.6 0.99 E 0.01 -E 0.99 A -A M 0.9 0.2 -M 0.1 0.8 B 0.05 -B 0.95 A -A J 0.8 0.1 -J 0.2 0.9",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Network topology",
+      "content": "Network topology 30 • The network topology often reflects direct causal influences – but this is not guaranteed ! • For any order ≼ for the variables, a BN exists that is consistent with that order (meaning we can have A→B only if A ≼ B) • Some orders may lead to more complex networks Mary calls Earthquake Burglary John calls Alarm Burglary Earthquake Alarm John calls Mary calls",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "BN fully specifies a JPD",
+      "content": "BN fully specifies a JPD 31 • Graph + CPDs uniquely define the full JPD • More specifically, P(X1, …, Xn) = n ∏ i=1 P(X|parents(X)) E B A J M P(B, E, A, J, M) = P(J|A)P(M|A)P(A|B, E)P(B)P(E) P(B) P(E) P(A|B, E) P(M|A) P(J|A) P(B, E, A, J, M) = P(J, M|A, B, E) ⋅P(A, B, E) = P(J, M|A) ⋅P(A|B, E)P(B, E) = P(J|A)P(M|A) ⋅P(A|B, E) ⋅P(B)P(E) Underlined : because of conditional independence specified by the graph",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Inference in BNs",
+      "content": "Inference in BNs 32 • Task: derive P(Y|X) for any subsets X,Y of the nodes • Note: if we can do that, we can do any type of probabilistic reasoning • Whatever variables are given, we can derive the probability distribution for any other variables • E.g. “Mary calls, but John does not call - how likely is it that there is an earthquake?” • The general inference algorithm is quite complicated - see UAI course for details • We here illustrate reasoning on a very simple example",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Inference in 2-node BN",
+      "content": "Inference in 2-node BN 33 • Given: p(A), p(B|A) • 1) We know A=a. How probable is each value for B? • 2) We don’t know A. How probable is each value for B? • 3) We know B=b. How probable is each value for A? • 4) We don’t know B. How probable is each value for A? A B P(A) P(B|A) Look up P(B|a) in the P(B|A) table Rule of total probability: P(B) = ∑ i P(B|A = ai)P(A = ai) Bayes’ rule: P(A|b) = P(b|A) P(A) / P(b) P(A) tells us just that!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "Inference in 3-node BN",
+      "content": "Inference in 3-node BN 34 • Given: P(A), P(B|A), P(C|B) • E.g., given A=a and C=c, what are the probabilities for B? • Mixes “forward” and “backward” reasoning A B P(A) P(B|A) C P(C|B) P(B|a, c) = P(B, a, c) P(a, c) = P(B, a, c) ∑i P(a, bi, c) = P(a)P(B|a)P(c|B) ∑i P(a)P(bi|a)P(c|bi) = P(a)P(B|a)P(c|B) P(a)∑i P(bi|a)P(c|bi) = P(B|a)P(c|B) ∑i P(bi|a)P(c|bi)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "Inference: the general case",
+      "content": "Inference: the general case 35 • From P(X1,…,Xn), we can derive P(X) (“marginal distribution of X)” and P(Y|X) (“conditional distribution of Y given X”) for any subsets X, Y ⊆{X1,…,Xn} • To find P(X): “sum out” all variables not in X. P(Y|X) = P(X,Y) / P(X) A B C P(A,B,C) a T 1 0.1 a T 2 0.05 a T 3 0.01 a F 1 0 a F 2 0.1 a F 3 0.15 b T 1 0.2 b T 2 0.1 b T 3 0.04 b F 1 0.05 b F 2 0.15 b F 3 0.05 P(A,B,C) P(A) A P(A) a 0.41 b 0.59 A B P(A,B) a T 0.16 a F 0.25 b T 0.34 b F 0.25 P(A,B) P(B|A) B P(B|A=a) P(B|A=b) T 0.16/0.41 0.34/0.59 F 0.25/0.41 0.25/0.59",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "The general case",
+      "content": "The general case 36 • Theoretically, we can compute the probability distribution of anything, given anything • In practice, this can be computationally intractable (problem is NP- complete) • Approximate methods are used, e.g. Monte-Carlo simulations to be predicted evidence (observed) unobserved",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "Learning Bayesian networks",
+      "content": "Learning Bayesian networks 37 • Everything until now was about inference (making predictions) • How do we learn the Bayesian network? • Problem 1: given a fixed structure, learn the CPDs • When all variables observable, easy : use counts (as with Naive Bayes) • When not all variables observable: more difficult • Problem is somewhat similar to learning neural networks with hidden layers • Iterative methods exist (using gradient descent, EM, …)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "Learning Bayesian networks",
+      "content": "Learning Bayesian networks 38 • Problem 2: learning the structure of the BN • Much more difficult problem • Often solved using a discrete search: • Propose some candidate structures • For each candidate: learn the tables, evaluate how well the network now fits the data • Keep the structure that fits best, propose new structures starting from this one",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "Sample complexity",
+      "content": "Sample complexity 39 • Assume structure known, all variables observable, CPDs are in the form of tables (nominal variables) • How many examples are needed for learning? • We need accurate estimates of all conditional probabilities • For that, we need enough data to have a reasonable estimate for P(Y| x1,x2,…,xk) for each combination x1,…,xk (with X1…Xk the parents of Y) • The amount of data needed for that (sample complexity) is exponential in k • How many would we need when estimating the JPD in tabular form? • exponential in total number of variables • … and with Naive Bayes ? • Each node has only one “parent variable”, namely the class",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "Generative vs. discriminative models",
+      "content": "Generative vs. discriminative models 40 • Assume we want to predict Y from X • We can learn, from data, a model that defines • 1) P(X,Y) – joint distribution • 2) P(Y|X) – conditional distribution • 2 can be derived from 1, but not vice versa • P(Y|X) = P(X,Y) / P(X) = P(X,Y) / ∑i P(X,Y=yi) • Generative models are models that define P(X,Y) • Discriminative models define only P(Y|X)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 41,
+      "title": "Generative vs. discriminative models",
+      "content": "Generative vs. discriminative models 41 • Generative models allow us to generate datasets (simply sample from the joint distribution) • When the goal is to predict Y from X, discriminative models often work better ! • Empirically observed • To some extent theoretically explained • A generative model must fit both P(X) and P(Y|X), while a conditional model can focus on just fitting P(Y|X) Question: What kind of model is Naive Bayes? Generative or discriminative?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 42,
+      "title": "Many other types of graphical models",
+      "content": "Many other types of graphical models exist… 42 • Bayesian networks represent factorizations where each factor is a (conditional) probability distribution, using a directed graph • Many other types of factorizations exist • Markov networks (undirected graph) • Factor graphs (bipartite, two types of nodes: factors & variables) • For sequences: Hidden Markov models, dynamic bayesian networks, conditional random fields, … • Some models are hierarchical (represented using plates)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

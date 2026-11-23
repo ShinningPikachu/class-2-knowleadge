@@ -1,0 +1,568 @@
+{
+  "metadata": {
+    "source_file": "Lecture_06_POS_tagging_30_Oct_Slides.pdf",
+    "created_at": "2026-11-21T18:34:43.767912+00:00",
+    "slide_count": 62,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Natural Language Processing:",
+      "content": "Natural Language Processing: POS tagging H02B1A Miryam de Lhoneux Slides adapted from multiple sources Department of Computer Science KU Leuven",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "content": "Introduction Outline Introduction Hidden Markov Models Viterbi decoding CRF POS tagging with neural networks Summary and outlook 1 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Introduction",
+      "content": "Introduction Introduction POS tagging: mapping from input words x1, x2, ..., xn to output POS tags y1, y2, ..., yn (Jurafsky and Martin, 2025). 2 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Introduction",
+      "content": "Introduction Introduction 3 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Introduction",
+      "content": "Introduction I read a book PRON VERB DET NOUN I will book a ﬂight PRON AUX VERB DET NOUN Words are ambiguous and have more than one possible POS tag. 4 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Introduction",
+      "content": "Introduction Tag ambiguity in the Brown and WSJ corpora (Jurafsky and Martin, 2025) Tag ambiguity • Most word types are unambiguous • But ambiguous words are very frequent 5 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Introduction",
+      "content": "Introduction How hard is POS tagging? • Most word types are unambiguous • But ambiguous words are very frequent • Still, many words are easy to disambiguate because their diﬀerent tags are not equally likely: A book DET NOUN The letter A DET NOUN NOUN • Baseline: most frequent tag per word type. • Accuracy on the WSJ: 92% vs human performance: 97% • BUT • 55% whole sentence accuracy • Accuracy drop outside the news domain and for other languages 6 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Introduction",
+      "content": "Introduction Why is it useful? Can help with syntactic parsing Who developed the algorithm for the black hole image PRON VERB DET NOUN ADP DET ADJ NOUN NOUN nsubj root det obj case det compound compound obl 7 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Introduction",
+      "content": "Introduction Why is it useful? Machine translation: e.g. reordering of adjective and nouns French la pomme rouge DET NOUN ADJ →English the red apple DET ADJ NOUN 8 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Introduction",
+      "content": "Introduction Why is it useful? Sentiment analysis: identifying adjectives 9 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Introduction",
+      "content": "Introduction Why is it useful? Text-to-speech: pronouncing certain words • lead • resume • report 10 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Introduction",
+      "content": "Introduction Why is it useful? • Example of sequence tagging, a prevalent type of task in NLP • The models and algorithms apply also to these other tasks • Focus on POS tagging in this lecture, but see also Named Entity Recognition in Jurafsky and Martin (2025) 11 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Introduction",
+      "content": "Introduction Named Entity Recognition (NER) Example NER annotated text 12 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "Introduction",
+      "content": "Introduction Named Entity Recognition (NER) Example NER annotated sentence with BIO scheme • Treated as word-level tagging task • Tags represent • if a word is a named entity • if it is the ﬁrst word of the named entity • This is called the BIO scheme (Begin, Interior, End), see Jurafsky and Martin (2025) 13 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Introduction",
+      "content": "Introduction POS tagsets • Many diﬀerent tagsets • Diﬀerent levels of granularity (tagset size varies between 15 to 600) • This lecture uses Universal Dependencies (UD): • A cross-linguistic standard • Coarse-grained: 17 tags • More on UD in lecture 8 14 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models Outline Introduction Hidden Markov Models Viterbi decoding CRF POS tagging with neural networks Summary and outlook 15 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models Relevant knowledge for POS tagging • The word itself • Some words may only be nouns, e.g. arrow • Some words are ambiguous, e.g. book • Probabilities may help, if one tag is more likely than another • Tags of surrounding words • two determiners rarely follow each other • two base form verbs rarely follow each other • determiner is almost always followed by adjective or noun 16 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models Probabilistic generative POS tagging model To generate a sentence of length n: Let t0 = <s> For i to n: Choose a tag conditioned on previous tag: P(ti|ti−1) Choose a word conditioned on its tag: P(wi|ti) Model assumptions • Each tag depends only on previous tag: a bigram tag model. • Words are independent of each other 17 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models The probability of • a sentence W = w1, ..., wn • and its tags T = T1, ..., Tn is deﬁned as: P(T, W ) = n Y i=1 P(ti|ti−1)P(wi|ti) × P(< /s > |tn), where w0 = <s>, |W | = |T| = n. This can be thought of as a language model over words + tags 18 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models Markov chain • One way to view the model: sentences are generated by walking through states in a graph. Each state represents a tag. • Probability of moving from state s to s′ (transition probability): P(ti = s′|ti−1 = s) Markov chain illustration 19 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models ti−1\\ti PROPN AUX VERB ADJ NOUN ... <s> 0.2767 0.0006 0.0031 0.0453 0.0449 ... PROPN 0.3777 0.011 0.0009 0.0084 0.0584 ... AUX 0.0008 0.0002 0.7968 0.0005 0.0008 ... VERB 0.0322 0.0005 0.005 0.0837 0.0615 ... ADJ 0.0306 0.0004 0.0001 0.0733 0.4509 ... ... ... ... ... ... ... ... Probabilities estimated from the WSJ corpus (Jurafsky and Martin, 2025) • Proper nouns often begin sentences: P(PROPN|<s>) ≈0.28. • Modal verbs (AUX) are nearly always followed by bare verbs. • Adjectives are often followed by nouns. 20 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models ti−1\\ti PROPN AUX VERB ADJ NOUN ... <s> 0.2767 0.0006 0.0031 0.0453 0.0449 ... PROPN 0.3777 0.011 0.0009 0.0084 0.0584 ... AUX 0.0008 0.0002 0.7968 0.0005 0.0008 ... VERB 0.0322 0.0005 0.005 0.0837 0.0615 ... ADJ 0.0306 0.0004 0.0001 0.0733 0.4509 ... ... ... ... ... ... ... ... Probabilities estimated from the WSJ corpus Notes • This table is incomplete! • In the full table, every row must sum up to 1 because it is a distribution over the next state (given previous). 21 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models Markov model output • When passing through each state, emit a word • Probability of emitting w from state s (emission or output probability): P(wi = w|ti = s) Tagging markov model output illustration 22 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models ti\\wi Janet will back the ... PROPN 0.000032 0 0 0.000048 ... AUX 0 0.308431 0 0 ... VERB 0 0.000028 0.000672 0 ... DET 0 0 0 0.506099 ... ... ... ... ... ... ... Probabilities estimated from the WSJ corpus • 0.0032% of proper nouns are Janet: P(Janet|PROPN) = 0.000032. • About half of determiners are the • the can also be a proper noun. (Annotation error?) 23 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models MLE estimates P(ti|ti−1) = C(ti−1, ti) C(ti−1) P(wi|ti) = C(ti, wi) C(ti) 24 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models HMM tagger graphical model, adapted from Graphical model notation • Nodes: random variables • Shaded: observed (here words) • Non-shaded: hidden (here tags) • Arcs: causal dependency between variables Here: conditional probability 25 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models Using this model: example What is the probability of this tagged sentence? Unicorns/NOUN bring/VERB joy/NOUN P(NOUN|<s>) P(VERB|NOUN) P(NOUN|VERB) P(Unicorns|NOUN) P(bring|VERB) P(joy|NOUN) P(< /s > |NOUN) 26 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Hidden Markov Models",
+      "content": "Hidden Markov Models But normally, we want to use the model to ﬁnd the best tag sequence for an untagged sentence! Hidden Markov Model • hidden: at test time we only see the words/emissions; the tags/states are hidden (or latent) variables. • Markov: Markov independence assumption (each tag/state only depends on ﬁxed number of previous tags/states, here, just one). Now, given a sequence of words, what is the most probable state path that generated them? 27 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding Outline Introduction Hidden Markov Models Viterbi decoding CRF POS tagging with neural networks Summary and outlook 28 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding Tagging or decoding Find the best tag sequence T for an untagged sentence W : arg max T P(T|W ) Bayes rule: P(T|W ) = P(W |T)P(T) P(W ) Drop P(W) since we are only interested in arg maxT: arg max T P(T|W ) = arg max T P(W |T)P(T) 29 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding arg max T P(T|W ) = arg max T P(W |T)P(T) • P(T) is the state transition sequence: Y i P(ti|ti−1) • P(W|T) are the emission probabilities: Y i P(wi|ti) P(W |T)P(T) = Y i P(ti|ti−1)P(wi|ti) 30 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding How do we use this? • Goal: ﬁnd the best tag sequence T ∗ • Given: word sequence W • We can compute P(T|W ) for any T ⇒Can we just • enumerate all possible T, • compute their probabilites, • choose the best one? 31 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding • Suppose we have c possible tags for each of the n words in the sentence. • There are cn possible tag sequences: the number grows exponentially in the length n ⇒For all but small n, too many sequences to eﬃciently enumerate. 32 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding Greedy tagging For i = 1 to i = N: • Choose the tag that maximizes P(ti|ti−1)P(wi|ti) • Fast: O(TN) with T tags and sentence of length N • Problem: locally optimal solutions may lead to suboptimal global solutions. e.g. One bit me • Best tag for the word bit given only one as preceding context: NOUN • Taking the full sequence into account: VERB 33 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding Viterbi Viterbi decoding ﬁnds the globally optimal tag sequence using dynamic programming. Lattice of tags with possible and best paths (Jurafsky and Martin, 2025). 34 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding VERB PART NOUN PRON <s> .019 .0043 .041 .67 VERB .0038 .035 .047 .007 PART .83 0 .00047 0 NOUN .004 .016 .087 .0045 PRON .23 .00079 .001 .0014 I want to race VERB 0 .0093 0 .00012 PART 0 0 .99 0 NOUN 0 .000054 0 .00057 PRON .37 0 0 0 I want to race VERB .019 × 0 = 0 PART .0043 × 0 = 0 NOUN .041 × 0 = 0 PRON .67 × .37 = .025 Filling the ﬁrst column P(ti|wi) = P(ti|<s>)P(wi|ti) 35 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding VERB PART NOUN PRON <s> .019 .0043 .041 .67 VERB .0038 .035 .047 .007 PART .83 0 .00047 0 NOUN .004 .016 .087 .0045 PRON .23 .00079 .001 .0014 I want to race VERB 0 .0093 0 .00012 PART 0 0 .99 0 NOUN 0 .000054 0 .00057 PRON .37 0 0 0 I want to race VERB 0 .025 × .23 × .0093 = .000053 PART 0 .025 × .00079 × 0 = 0 NOUN 0 .025 × .001 × .00054 = 1.35e−8 PRON .025 .025 × .0014 × 0 = 0 Filling the second column P(ti|wi) = T max k=0 P(tk|w1:i−1)P(ti|tk)P(wi|ti) 35 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding VERB PART NOUN PRON <s> .019 .0043 .041 .67 VERB .0038 .035 .047 .007 PART .83 0 .00047 0 NOUN .004 .016 .087 .0045 PRON .23 .00079 .001 .0014 I want to race VERB 0 .0093 0 .00012 PART 0 0 .99 0 NOUN 0 .000054 0 .00057 PRON .37 0 0 0 I want to VERB 0 .000053 max{.000053 × .0038 × 0, 1.35e−8 × .004 × 0} = 0 PART 0 0 max{.000053 × .035 × .99, 1.35e−8 × .016 × .99} = .0000018 NOUN 0 1.35e−8 0 PRON .025 0 0 Filling the second column P(ti|wi) = T max k=0 P(tk|w1:i−1)P(ti|tk)P(wi|ti) 35 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding VERB PART NOUN PRON <s> .019 .0043 .041 .67 VERB .0038 .035 .047 .007 PART .83 0 .00047 0 NOUN .004 .016 .087 .0045 PRON .23 .00079 .001 .0014 I want to race VERB 0 .0093 0 .00012 PART 0 0 .99 0 NOUN 0 .000054 0 .00057 PRON .37 0 0 0 I want to race VERB 0 .000053 0 .0000018 × .83 × .00012 = 1.79e−10 PART 0 0 .0000018 .0000018 × 0 × 0 = 0 NOUN 0 1.35e−8 0 .0000018 × .00047 × .00057 = 4.82e−13 PRON .025 0 0 .0000018 × 0 × 0 = 0 Filling the second column P(ti|wi) = T max k=0 P(tk|w1:i−1)P(ti|tk)P(wi|ti) 35 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding VERB PART NOUN PRON <s> .019 .0043 .041 .67 VERB .0038 .035 .047 .007 PART .83 0 .00047 0 NOUN .004 .016 .087 .0045 PRON .23 .00079 .001 .0014 I want to race VERB 0 .0093 0 .00012 PART 0 0 .99 0 NOUN 0 .000054 0 .00057 PRON .37 0 0 0 I want to race VERB 0 .000053 0 1.79e−10 PART 0 0 .0000018 0 NOUN 0 0 4.82e−13 PRON .025 0 0 0 Follow the backtrace PRON VERB PART VERB 35 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 41,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding HMMs in practice • Bigram HMM model gives limited context • Extension to higher-order N-grams • But this is computationally expensive • Extensions to add arbitrary features e.g. capitalization (us=PRON, US=PROPN) • This is diﬃcult • These extensions are necessary to achieve high accuracy • Diﬃculty of combining arbitrary features in a principled way is a general property of generative models 36 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 42,
+      "title": "Viterbi decoding",
+      "content": "Viterbi decoding Generative vs discriminative • Diﬃculty of combining arbitrary features in a principled way is a general property of generative models • Discriminative models can do this! • Conditional Random Fields (CRF) are discriminative sequence models 37 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 43,
+      "title": "CRF",
+      "content": "CRF Outline Introduction Hidden Markov Models Viterbi decoding CRF POS tagging with neural networks Summary and outlook 38 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 44,
+      "title": "CRF",
+      "content": "CRF From HMM to CRF CRF tagger graphical model, adapted from Sequential multinomial logistic regression P(T|W ) = exp(PK k=1 wkFk(W , T)) exp(P T′∈T PK k=1 wkFk(W , T′)) 39 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 45,
+      "title": "CRF",
+      "content": "CRF From HMM to CRF CRF tagger graphical model, adapted from Using the same information as a bigram HMM Fk(W , T) = n X i=1 fk(ti−1, ti, wi) 39 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 46,
+      "title": "CRF",
+      "content": "CRF From HMM to CRF CRF tagger graphical model, adapted from Extending to arbitrary features Fk(W , T) = n X i=1 fk(ti−1, ti, W , i) 39 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 47,
+      "title": "CRF",
+      "content": "CRF Decoding We can still use viterbi. We calculate the cells diﬀerently: P(ti|wi) = T max k=0 P(tk|w1:i−1)P(ti|tk)P(wi|ti) HMM P(ti|wi) = T max k=0 P(tk|w1:i−1)wkfk(ti−1, ti, W , i) CRF 40 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 48,
+      "title": "POS tagging with neural networks",
+      "content": "POS tagging with neural networks Outline Introduction Hidden Markov Models Viterbi decoding CRF POS tagging with neural networks Summary and outlook 41 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 49,
+      "title": "POS tagging with neural networks",
+      "content": "POS tagging with neural networks Idea: use a neural network to obtain features fk(W , i) 42 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 50,
+      "title": "POS tagging with neural networks",
+      "content": "POS tagging with neural networks POS tagging with LSTMs Visual representation of an LSTM 43 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 51,
+      "title": "POS tagging with neural networks",
+      "content": "POS tagging with neural networks POS tagging with LSTMs Visualization of a BiLSTM (Huang et al., 2021) BiLSTM Run LSTMs forward and backward through the sequence and combine the hidden nodes (here by element-wise summation, alternative: concatenation). 44 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 52,
+      "title": "POS tagging with neural networks",
+      "content": "POS tagging with neural networks Visualization of a BiLSTM-CRF architecture 45 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 53,
+      "title": "POS tagging with neural networks",
+      "content": "POS tagging with neural networks BiLSTM-CRF • Output of BiLSTM is used as features for W , wi • CRF computes P(ti|wi) • Viterbi is used for decoding See Ma and Hovy (2016) for an example implementation. 46 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 54,
+      "title": "POS tagging with neural networks",
+      "content": "POS tagging with neural networks Transformer • Output of transformer is used as features for W , wi • CRF computes P(ti|wi). • Viterbi is used for decoding. • Alternatively, P(ti|wi) is computed with a softmax function (see lecture 4). • Take the argmax tag (greedy decoding). See Devlin et al. (2019) for an example implementation. 47 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 55,
+      "title": "POS tagging with neural networks",
+      "content": "POS tagging with neural networks Sequential tagging with a transformer Sequence labeling for named entity recognition with a bidirectional transformer encoder (Jurafsky and Martin, 2025) Argmax of softmax. 48 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 56,
+      "title": "POS tagging with neural networks",
+      "content": "POS tagging with neural networks Pretraining and ﬁne-tuning (Jurafsky and Martin, 2025) The transformer is a pretrained LM ﬁne-tuned for the tagging task. (See lecture 4). 49 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 57,
+      "title": "POS tagging with neural networks",
+      "content": "POS tagging with neural networks Evaluation and state-of-the-art • Evaluation metric: per word accuracy • SOTA: range between 80 to 99 depending on the language and data size • If enough data, match human performance • Otherwise, cross-lingual transfer may help, e.g. de Vries et al. (2022) • If not enough data and no related language, still diﬃcult 50 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 58,
+      "title": "Summary and outlook",
+      "content": "Summary and outlook Outline Introduction Hidden Markov Models Viterbi decoding CRF POS tagging with neural networks Summary and outlook 51 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 59,
+      "title": "Summary and outlook",
+      "content": "Summary and outlook Summary • POS tagging: a sequential tagging task • HMM: a generative model for POS tagging • Decoding with viterbi • CRF: a discriminative model for POS tagging • BiLSTM+CRF • Transformer with softmax and local decoding 52 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 60,
+      "title": "Summary and outlook",
+      "content": "Summary and outlook Outlook Evolution of tagging • From local to global decoding • From local to global features • Global features of transformers are so powerful we went back to local decoding • This is a general aspect of the evolution of NLP classiﬁcation tasks 53 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 61,
+      "title": "Summary and outlook",
+      "content": "Summary and outlook Acknowledgments These slides take inspiration from multiple sources. The introduction is mainly inspired by Jurafsky and Martin (2025). The HMM slides by Nathan Schneider (based on slides by Sharon Goldwater and Philipp Koehn) The viterbi slides by Nathan Schneider and Mirella Lapata . 54 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 62,
+      "title": "Summary and outlook",
+      "content": "Summary and outlook References Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. BERT: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers). Ping Huang, Luexing Zheng, Ying Wang, and Huijuan Zhu. 2021. Sentiment analysis of chinese text based on cnn-bilstm serial hybrid model. 2021 10th International Conference on Computing and Pattern Recognition. Daniel Jurafsky and James H. Martin. 2025. Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition, with Language Models, 3rd edition. Online manuscript released August 24, 2025. Xuezhe Ma and Eduard Hovy. 2016. End-to-end sequence labeling via bi-directional LSTM-CNNs-CRF. In Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). Wietse de Vries, Martijn Wieling, and Malvina Nissim. 2022. Make the best of cross-lingual transfer: Evidence from POS tagging with over 100 languages. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). 55 NLP: POS tagging",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

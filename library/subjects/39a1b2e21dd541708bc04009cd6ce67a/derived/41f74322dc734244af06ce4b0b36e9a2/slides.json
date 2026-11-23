@@ -1,0 +1,244 @@
+{
+  "metadata": {
+    "source_file": "Lecture_06_Object_oriented_programming_28_Oct_Slides.pdf",
+    "created_at": "2026-11-21T20:42:18.293186+00:00",
+    "slide_count": 26,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "faculty of arts",
+      "content": "faculty of arts Scripting languages Lecture 6: Object-oriented programming Tim Van de Cruys Wednesday 28 October 2026",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Object",
+      "content": "Object • We’ve talked about objects in Python before, e.g. • a list object • a str object • Actually, everything in Python is an object • What is an object? 2/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Object-oriented programming",
+      "content": "Object-oriented programming • An object is some self-contained data, together with some specific functionality • Data is known as the object’s attributes • Functionality is known as the object’s methods • Object-oriented programming: program is made up of many different co-operating objects • Each object performs its own role, intuitively structuring code and data that belongs together (encapsulation) • We don’t even need to know the internals of objects, if we just want to use their functionality (abstraction) 3/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Some definitions",
+      "content": "Some definitions class a template for an object method a predefined functionality of a class attribute some data defined in a class object a particular instance of the class 4/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Class",
+      "content": "Class • Defines the abstract characteristics of a thing (object) • the thing’s characteristics (its attributes, fields or properties) • the thing’s behaviors (the things it can do, or methods) • Example: the class Dog would consist of • traits shared by all dogs, e.g. breed, name (attributes) • the ability to bark and sit (methods) 5/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Instance",
+      "content": "Instance • Once we have defined a class (i.e. the general template), we can define an instance of that class, i.e. the actual object • Example: the lassie object is an instance of the class Dog • Set of values of the attributes for a particular object is called its state • The object consists of the state, as well as the behaviour that is defined in the object’s class 6/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Method",
+      "content": "Method • Functionality of an object • Example: lassie, as an instance of Dog can: • bark() • sit() • eat() • walk() • Method applies to an object (instance); all dogs can bark, but there is one particular dog that does the barking at a certain moment • Note: similarly, append is a method that applies to a list object 7/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Exploring some Python objects",
+      "content": "Exploring some Python objects • type() gives the class of an object, dir() lists its attributes and methods In: sentence = 'the quick brown fox' In: type(sentence) Out: str In: dir(sentence) Out: [..., 'capitalize', 'count', 'endswith', 'find', 'lower', 'replace', 'split', 'startswith', 'strip', 'upper', ...] In: sentence.upper() Out: 'THE QUICK BROWN FOX' • The names starting and ending with two underscores are special methods, used by Python itself 8/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Defining a class",
+      "content": "Defining a class • So Python has a number of built-in classes • How can we define our own classes? 9/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Dog class",
+      "content": "Dog class class Dog: def __init__(self, breed, name): self.breed = breed self.name = name self.stomach = [] def bark(self): print('Woof woof') def eat(self, foodstuff): self.stomach.append(foodstuff) lassie = Dog('collie', 'Lassie') lassie.bark() lassie.eat('sausage') • Note: self refers to the current instance 10/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Constructor",
+      "content": "Constructor • Constructor gets called when object is created • The name of the constructor is always __init__() • Constructors generally have additional parameters • Primary purpose: set up some instance variables to have the proper initial values when object is created • Counterpart is called destructor, but this is seldom used in Python 11/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "The parameter self",
+      "content": "The parameter self • Every method has self as its first parameter: the instance the method is called on • Python fills it in; you do not pass it yourself In: lassie.eat('sausage') # is the same as In: Dog.eat(lassie, 'sausage') • Inside the class, self.name is the name of this particular dog • Attributes are created by assigning to self.<name>, usually in the constructor 12/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Many instances",
+      "content": "Many instances • We can now create lots of objects, using the class we defined as a template for the object • We have multiple instances of the same object class • Each instance has its own copy of the instance variables In: lassie = Dog('collie', 'Lassie') In: rex = Dog('boxer', 'Rex') In: lassie.eat('sausage') In: lassie.stomach Out: ['sausage'] In: rex.stomach Out: [] 13/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "Instances are values",
+      "content": "Instances are values • An instance can be stored in a variable, a list or a dictionary, and passed to a function, like any other value In: dogs = [lassie, rex] In: for dog in dogs: ...: print(dog.name, len(dog.stomach)) Lassie 1 Rex 0 14/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Try it: extending the Dog class",
+      "content": "Try it: extending the Dog class • Add an attribute age that starts at 0 • Add a method birthday() that increases the age by one 15/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Try it: extending the Dog class",
+      "content": "Try it: extending the Dog class • Add an attribute age that starts at 0 • Add a method birthday() that increases the age by one class Dog: def __init__(self, breed, name): self.breed = breed self.name = name self.age = 0 self.stomach = [] def birthday(self): self.age = self.age + 1 lassie = Dog('collie', 'Lassie') lassie.birthday() lassie.age # 1 15/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Inheritance",
+      "content": "Inheritance • Subclasses are more specialized versions of a class • They inherit attributes and methods from their parent class, and can introduce their own • Note: multiple inheritance is also possible class K9(Dog): def search_explosives(self): print('Searching..') max_pd = K9('shepherd', 'Max') max_pd.bark() max_pd.eat('sausage') max_pd.search_explosives() 16/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Overriding a method",
+      "content": "Overriding a method • A subclass can define a method with the same name as the parent class; the new definition is used • super() gives access to the parent’s version, to extend it instead of replacing it class K9(Dog): def bark(self): super().bark() print('(in a police voice)') def search_explosives(self): print('Searching..') max_pd = K9('shepherd', 'Max') max_pd.bark() 17/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "An elaborate example (1)",
+      "content": "An elaborate example (1) • We make use of super() to access the method of the parent class class Artwork: def __init__(self, title, artist, year_created, style): self.title = title self.artist = artist self.year_created = year_created self.style = style def generate_caption(self): return ( f\"{self.title}, created by {self.artist} \" f\"in {self.year_created}, {self.style} style\" ) 18/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "An elaborate example (2)",
+      "content": "An elaborate example (2) class Painting(Artwork): def __init__(self, title, artist, year_created, style, canvas_type): super().__init__(title, artist, year_created, style) self.canvas_type = canvas_type def generate_caption(self): return ( f\"Painting: {super().generate_caption()}, \" f\"on {self.canvas_type}\" ) class Sculpture(Artwork): def __init__(self, title, artist, year_created, style, material): super().__init__(title, artist, year_created, style) self.material = material def generate_caption(self): return ( f\"Sculpture: {super().generate_caption()}, \" f\"made of {self.material}\" ) 19/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "An elaborate example (3)",
+      "content": "An elaborate example (3) mona_lisa = Painting(\"Mona Lisa\", \"Leonardo da Vinci\", 1503, \"Renaissance\", \"wooden panel\") david = Sculpture(\"David\", \"Michelangelo\", 1504, \"Renaissance\", \"marble\") print(mona_lisa.generate_caption()) print(david.generate_caption()) 20/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Composition: a Museum has Artworks",
+      "content": "Composition: a Museum has Artworks class Museum: def __init__(self, name): self.name = name self.collection = [] # list of Artwork (or subclasses) def add(self, artwork): self.collection.append(artwork) def captions(self): return [a.generate_caption() for a in self.collection] • Inheritance expresses is a (a Painting is an Artwork); composition expresses has a (a Museum has Artworks) 21/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Try it: a class for a text",
+      "content": "Try it: a class for a text • Write a class Text whose constructor takes a file name, reads the file and stores the words in an attribute • Add a method word_count() that returns the number of words 22/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Try it: a class for a text",
+      "content": "Try it: a class for a text • Write a class Text whose constructor takes a file name, reads the file and stores the words in an attribute • Add a method word_count() that returns the number of words class Text: def __init__(self, filename): self.filename = filename with open(filename) as in_file: self.words = in_file.read().split() def word_count(self): return len(self.words) emma = Text('data/emma.txt') emma.word_count() 22/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Summary",
+      "content": "Summary • Object-oriented programming: a very structured approach to code reuse • We can group attributes and functionality together, and create many independent instances of a class • Inheritance: a subclass extends a parent class; composition: an object contains other objects 23/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Practical session / reading",
+      "content": "Practical session / reading • Practical session 5 • Read chapter 14 of Python for Everybody on object-oriented programming • The code-along notebook of this lecture is on Toledo: re-run the examples at home 24/24 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

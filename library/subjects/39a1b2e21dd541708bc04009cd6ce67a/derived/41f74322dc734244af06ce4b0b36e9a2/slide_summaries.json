@@ -1,0 +1,245 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 6: Object-oriented programming (28 Oct)",
+    "section_label": "Slide",
+    "completed": 26,
+    "total": 26,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "faculty of arts",
+      "summary": "This lecture introduces object-oriented programming within the Faculty of Arts' scripting languages course, presented by Tim Van de Cruys on October 28, 2026. As Lecture 6 in the series, it focuses on the core principles of organizing code around objects and data rather than actions and logic.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Object",
+      "summary": "Object-oriented programming is a paradigm that structures code efficiently using objects, which are the fundamental building blocks in Python. In this language, every entity—including lists and strings—is an object, meaning \"everything in Python is an object.\" This universal nature of objects raises essential questions regarding their precise definition, internal structure, and the specific advantages they offer for organizing code effectively.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 3,
+      "title": "Object-oriented programming",
+      "summary": "Object-oriented programming structures programs as collections of cooperating objects, where each self-contained unit combines data (attributes) with specific functionality (methods). This approach relies on encapsulation to intuitively group related code and data within a single object performing a distinct role. Furthermore, abstraction allows developers to utilize an object's methods effectively without needing to understand its internal implementation, facilitating code reuse and simplifying interaction between different components.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Some definitions",
+      "summary": "A class serves as a general template describing the structure and behavior of objects, containing predefined functionality known as methods and data definitions called attributes. When this abstract class is instantiated, it creates specific instances referred to as objects. While these concepts can seem abstract initially, they establish the fundamental relationship where the class defines what an object should look like and be capable of doing in a general sense.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Class",
+      "summary": "A class serves as a general abstract template defining an object's characteristics and behaviors. It specifies shared attributes, such as breed or name, and methods representing actions like barking or sitting. Using the Dog example, the class establishes the common design for all instances, distinguishing these general properties from specific individual details.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 6,
+      "title": "Instance",
+      "summary": "An instance is a specific object created from a general class template, such as \"Lassie\" being a particular instance of the class \"Dog.\" The state of an instance refers to the specific values assigned to its attributes, like Lassie's name and breed. Consequently, an object comprises both this unique state and the general behavior defined in its class, where methods are applied specifically to that individual instance rather than the abstract template.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 7,
+      "title": "Method",
+      "summary": "A method defines the functionality of an object, representing actions a specific instance can perform at a given moment. While a class like `Dog` generally defines capabilities such as `bark()` or `sit()`, only a particular instance, like \"Lassie,\" executes these actions when called. This principle mirrors built-in operations like `append`, which is a general method defined for the list class but applies specifically to modify a single list instance.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Exploring some Python objects",
+      "summary": "The `type()` function identifies an object's class, while `dir()` lists its available attributes and methods, as demonstrated by inspecting a string instance. The resulting list includes standard methods like `upper()` for direct manipulation, alongside special methods enclosed in double underscores that Python uses internally under the hood and are typically not called directly by users.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Defining a class",
+      "summary": "While Python provides built-in classes like strings and lists, developers can define custom classes to serve as templates for creating structured objects. This is achieved using the `class` keyword followed by a name that conventionally starts with an uppercase letter, such as `Dog`, to clearly distinguish it from other code elements. Although this capitalization is not strictly required by the language, adhering to this convention helps identify class definitions and improves code readability.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Dog class",
+      "summary": "The `Dog` class defines a blueprint with an `__init__` method to initialize attributes like `breed`, `name`, and an empty `stomach` list, alongside methods for `bark()` and `eat()`. The keyword `self` explicitly refers to the current instance, allowing the object to store unique data and execute specific behaviors. For example, creating an instance `lassie = Dog('collie', 'Lassie')` enables calling `lassie.bark()` to print a sound or `lassie.eat('sausage')` to add food to that specific dog's stomach list.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Constructor",
+      "summary": "A constructor is a special method named `__init__` that executes automatically when an object is instantiated to set up its initial state. It typically accepts parameters, such as `breed` and `name`, alongside the mandatory first argument `self`, which refers to the specific instance being created. Using these arguments, the constructor initializes instance variables like `self.breed` and `self.stomach` with proper starting values, ensuring each object begins with a defined configuration.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 12,
+      "title": "The parameter self",
+      "summary": "The `self` parameter is the mandatory first argument in every Python method, representing the specific instance on which the method is called. While developers must define `self` within the class to access or assign attributes like `self.name`, they do not pass it explicitly when invoking methods; Python automatically supplies the instance reference behind the scenes. For example, calling `lassie.eat('sausage')` implicitly passes `lassie` as `self`, allowing the method to modify that specific dog's state without manual argument handling.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Many instances",
+      "summary": "A class serves as a template to instantiate multiple independent objects, such as the distinct `Dog` instances Lassie and Rex. Each instance maintains its own separate copy of instance variables; therefore, modifying Lassie's stomach by feeding her a sausage does not affect Rex's empty stomach. These individual objects can also be stored together within other data structures, like a list containing both dogs, while preserving their unique internal states.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 14,
+      "title": "Instances are values",
+      "summary": "Instances function as first-class values in scripting languages, meaning they can be stored in variables, lists, or dictionaries and passed to functions just like any other data type. For example, a list containing dog instances allows iteration where each object's attributes, such as `name` and the length of its `stomach`, are accessed directly within the loop. This capability treats objects as standard values that participate fully in data structures and function calls.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Try it: extending the Dog class",
+      "summary": "This exercise requires extending the Dog class by adding an `age` attribute initialized to 0 and a `birthday()` method that increments this value by one. This task demonstrates how to define instance variables and implement behavior within a class structure, reinforcing the concept of object state modification through methods.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Try it: extending the Dog class",
+      "summary": "To extend the `Dog` class, add an `age` attribute initialized to 0 within the `__init__` constructor without requiring it as a parameter. Implement a `birthday()` method that increments this instance variable by one using `self.age = self.age + 1`. When instantiating a dog like \"Lassie\" and calling `birthday()`, the age updates from its initial zero to one, demonstrating how objects maintain state through defined attributes and methods.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Inheritance",
+      "summary": "Inheritance allows subclasses to act as specialized versions of a parent class, automatically acquiring its attributes and methods while introducing new, specific functionality. As demonstrated by the `K9` subclass of `Dog`, this mechanism enables efficient code structure by avoiding duplication; a police dog inherits general behaviors like barking and eating but adds unique capabilities such as searching for explosives. Additionally, subclasses can override inherited methods to modify behavior, and multiple inheritance is also supported.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Overriding a method",
+      "summary": "Overriding allows a subclass to define a method with the same name as its parent class, replacing the inherited definition. To extend rather than replace functionality, `super()` accesses the parent's version, enabling the subclass to execute the original logic before adding specific behavior, such as printing additional text. This approach promotes efficient code structure by avoiding duplication and ensuring that changes to shared functionality need only be made in one place.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 19,
+      "title": "An elaborate example (1)",
+      "summary": "This section introduces the `Artwork` parent class, which utilizes `super()` to access inherited methods and defines a constructor initializing attributes for title, artist, year created, and style. It also implements the `generate_caption` method, which returns a formatted string combining these attributes using f-strings. The code employs implicit string concatenation within parentheses to split long strings across multiple lines, enhancing readability without altering functionality.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 20,
+      "title": "An elaborate example (2)",
+      "summary": "The `Painting` and `Sculpture` subclasses extend the `Artwork` parent class by defining new constructors that accept specific parameters like `canvas_type` or `material`. These constructors use `super().__init__()` to efficiently reuse the parent's initialization logic for shared attributes while assigning their unique properties. Additionally, both classes override the `generate_caption` method, utilizing f-strings to call the parent's caption generation and append subclass-specific details, ensuring code is structured without redundancy.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 21,
+      "title": "An elaborate example (3)",
+      "summary": "Instantiating `Painting` and `Sculpture` objects demonstrates polymorphic behavior where both subclasses inherit from `Artwork`. Calling `generate_caption()` on the Mona Lisa instance produces a string starting with \"Painting\" followed by \"on wooden panel,\" while the David instance outputs \"Sculpture\" followed by \"made of marble.\" Both methods invoke the parent class logic but append distinct material descriptors, returning strings that are subsequently displayed to the screen using `print` statements.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Composition: a Museum has Artworks",
+      "summary": "Composition models a \"has-a\" relationship where a `Museum` class contains a collection of `Artwork` objects (or subclasses like `Painting` and `Sculpture`), distinct from inheritance's \"is-a\" relationship. The `Museum` initializes an empty list, uses an `add` method to append artworks, and employs a `captions` method with list comprehension to call `generate_caption` on each item, leveraging polymorphism to produce type-specific results. While this example omits type checking for simplicity, adding invalid objects without the required method would cause runtime errors in a production environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Try it: a class for a text",
+      "summary": "This exercise requires creating a `Text` class where the constructor accepts a file name, reads the file contents, and stores the extracted words in an attribute. The class must also include a `word_count()` method that returns the total number of words stored. This task demonstrates how to encapsulate file I/O operations and data storage within a custom object structure for text processing.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Try it: a class for a text",
+      "summary": "The `Text` class demonstrates practical object-oriented design for text analysis by accepting a filename in its constructor to read and store words as an attribute list. This involves basic preprocessing where the file content is split on whitespace, preparing the data for efficient manipulation. A `word_count()` method then provides immediate analysis by returning the length of this stored word list, illustrating how encapsulating file I/O and logic within a class enables reusable and structured text processing.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Summary",
+      "summary": "Object-oriented programming provides a structured approach to code reuse by grouping attributes and functionality within classes, enabling the creation of multiple independent instances. This paradigm prevents inefficient code duplication, ensuring that logic is defined once in a single location for easier maintenance as codebases grow. Key mechanisms include inheritance, where subclasses extend parent classes, and composition, which allows objects to contain other objects to further structure complex problems efficiently.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Practical session / reading",
+      "summary": "Students are assigned Practical Session 5 and must read Chapter 14 of *Python for Everybody* to study object-oriented programming. The lecture's code-along notebook is available on Toledo, where students should re-run the examples at home to reinforce their understanding of scripting languages.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

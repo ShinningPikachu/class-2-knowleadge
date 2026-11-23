@@ -1,0 +1,641 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 3: Uninformed search (2025 replacement videos)",
+    "section_label": "Slide",
+    "completed": 70,
+    "total": 70,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Fundamentals of Artificial Intelligence",
+      "summary": "This lecture introduces the fundamentals of artificial intelligence, specifically focusing on search-based methods. Presented by Professor Tias Guns for Lecture 03 in the 2026-27 academic year, the material is adapted from the CS188 course at UC Berkeley. The session establishes the foundational concepts required to understand how AI systems utilize search algorithms to solve problems.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Content",
+      "summary": "This chapter covers search problems and uninformed search methods, specifically Depth-First Search, Breadth-First Search, and Uniform-Cost Search. Mastery of these concepts prepares students to complete questions 1 and 2 of Project P1 by the end of the unit.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "Search Problems",
+      "summary": "Search problems involve finding a sequence of actions that leads from an initial state to a goal state within a defined problem space. This framework requires specifying the initial conditions, available actions, transition model, and a method to recognize when the goal has been achieved. Solving these problems typically relies on systematic exploration strategies to navigate the state space efficiently without exhaustive enumeration.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Search Problems",
+      "summary": "A search problem comprises a state space, an initial state, available actions, a transition model, a goal test (such as having no dots left), and action costs. A solution is defined as any action sequence reaching a goal state, while an optimal solution specifically minimizes the total cost. In this context, costs are assigned per step (+1), for eating food (-10), winning (-500), dying (+500), or eating a ghost (-200).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Search Problems Are Models",
+      "summary": "Search problems are fundamentally models that abstract real-world scenarios into formal structures for algorithmic analysis. This modeling approach simplifies complex environments by defining specific states, actions, and goals, allowing search algorithms to systematically explore possible solutions without needing to simulate every physical detail of the actual problem domain.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 6,
+      "title": "What’s in a State Space?",
+      "summary": "A state space defines the essential components for planning, including states, actions, transitions, and goal tests. While a world state captures every environmental detail, a search state employs abstraction to retain only information necessary for solving the problem. For instance, simple pathing requires only (x,y) coordinates, whereas an \"Eat-All-Dots\" problem expands the state to include Boolean flags for each dot's status alongside location.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 7,
+      "title": "State Space Sizes",
+      "summary": "The total number of world states is calculated by multiplying the possibilities for agent positions (120), food configurations ($2^{30}$), ghost positions ($12^2$), and facing directions (4). However, the effective state space depends on the specific task: pathfinding requires only 120 states representing agent positions, while the goal of eating all dots expands the necessary states to $120 \\times 2^{30}$ by incorporating food count.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 8,
+      "title": "State Space Graphs and Search Trees",
+      "summary": "This section introduces the fundamental distinction between state space graphs and search trees, which are core representations in problem-solving. A state space graph models all possible states and transitions without duplication, whereas a search tree expands these paths from a root node, potentially revisiting the same states multiple times as different branches are explored.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 9,
+      "title": "State Space Graphs",
+      "summary": "A state space graph is a mathematical representation of a search problem where vertices denote abstracted world configurations and edges represent transitions labeled with actions. The goal test identifies a specific set of goal vertices, and crucially, each state appears only once in this structure. Although the full graph is often too large to construct in memory, it serves as a vital conceptual model for understanding search problems.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 10,
+      "title": "State Space Graphs",
+      "summary": "A state space graph is a mathematical representation of a search problem where vertices denote abstracted world configurations and edges represent action results leading to successors. The goal test identifies a specific set of goal nodes within this structure, with the critical constraint that each unique state appears only once as a vertex. Although constructing the complete graph in memory is often impossible due to its size, it remains a vital conceptual model for understanding search problems.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Search Trees",
+      "summary": "A search tree represents a \"what if\" exploration of plans and their outcomes, where the root node is the start state and children correspond to successors. Although nodes visually display states, they fundamentally represent specific plans defined as sequences of states leading to those points. Because the full tree is typically too large to construct for most problems, search algorithms explore only relevant portions of these possible futures rather than building the entire structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Search Trees through the State Space Graphs",
+      "summary": "Search trees are constructed on demand through the state space graph, generating only the minimal necessary structure. Crucially, a single node within the search tree represents an entire path from the start state to that specific point in the underlying state space graph, rather than just a solitary state. This distinction ensures that the search process efficiently explores potential solutions without redundantly reconstructing the full graph.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 13,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by expanding nodes only when they are selected from the frontier, rather than generating the entire graph upfront. The algorithm initializes with the start node and iteratively selects a node to check for the goal condition; if not met, it generates child nodes via neighbor states and inserts them into the frontier. This process continues until a solution is found or the frontier becomes empty, returning failure if no path exists.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 14,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by expanding nodes only when they are selected from the frontier, rather than generating the entire graph upfront. The algorithm initializes a frontier with the start node and iteratively selects a node to check for goal status; if not a goal, it generates child nodes via neighbor states and inserts them into the frontier. This process continues until a solution is found or the frontier becomes empty, returning failure if no path exists.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 15,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by maintaining a frontier of nodes to expand, starting with the initial state. The algorithm repeatedly selects and removes a node from the frontier; if it represents a goal state, the solution is returned. Otherwise, the algorithm generates child nodes for all neighboring states and inserts them into the frontier, continuing until the frontier is empty or a solution is found.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 16,
+      "title": "The expanding frontier",
+      "summary": "In a search tree, each node represents a specific path within the state-space graph. The frontier (or fringe) is defined as the collection of all nodes currently available for expansion. Node expansion occurs when an algorithm generates every possible successor node by applying the available actions to a selected node from this set.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 17,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by maintaining a frontier of nodes to expand, starting from the initial state. The algorithm repeatedly selects and removes a node from the frontier; if it represents a goal state, the solution is returned. Otherwise, the algorithm generates child nodes for all neighboring states and inserts them into the frontier, continuing until the frontier is empty or a solution is found.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 18,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by expanding nodes only when they are selected from the frontier, rather than generating the entire graph upfront. The algorithm initializes with the start node and iteratively selects a node to check for goal status; if not a goal, it generates child nodes via neighbor states and inserts them into the frontier. This process continues until a solution is found or the frontier becomes empty, returning failure if no path exists.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 19,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by maintaining a frontier of nodes to expand, starting from the initial state. The algorithm repeatedly selects and removes a node from the frontier; if it represents a goal state, the solution is returned, otherwise its neighbors are generated as child nodes and added to the frontier. This process continues until the frontier is empty, at which point the search fails, ensuring that states are only expanded when explicitly selected rather than pre-computed.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 20,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by maintaining a frontier of nodes to expand, starting from the initial state. The algorithm repeatedly selects and removes a node from the frontier; if it represents a goal state, the solution is returned. Otherwise, the algorithm generates child nodes for each neighbor state of the current node and inserts them into the frontier, continuing until the frontier is empty or a solution is found.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 21,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by expanding nodes only when they are selected from the frontier, rather than generating the entire graph upfront. The algorithm initializes with the start node and iteratively selects a node to check for goal status; if not a goal, it generates child nodes via neighbor states and inserts them into the frontier. This process continues until a solution is found or the frontier becomes empty, returning failure if no path exists.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 22,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by maintaining a frontier of nodes to expand, starting from the initial state. The algorithm repeatedly selects and removes a node from the frontier; if it represents a goal state, the solution is returned. Otherwise, the algorithm generates child nodes for each neighbor state of the current node and inserts them into the frontier, continuing until the frontier is empty or a solution is found.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 23,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by expanding nodes only when they are selected from the frontier, rather than generating the entire tree upfront. The algorithm initializes with the start node and iteratively selects a node to check for goal status; if not a goal, it generates child nodes via neighbor states and inserts them into the frontier. This process continues until a solution is found or the frontier becomes empty, returning failure if no path exists.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by expanding nodes only when they are selected from the frontier, rather than generating the entire tree upfront. The algorithm initializes with the start node and iteratively selects a node to check for goal status; if not a goal, it generates child nodes via neighbor states and inserts them into the frontier. This process continues until a solution is found or the frontier becomes empty, returning failure if no path exists.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 25,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by expanding nodes only when they are selected from the frontier, rather than generating the entire graph upfront. The algorithm initializes with the start node and iteratively selects a node to check for goal status; if not a goal, it generates child nodes via neighbor states and inserts them into the frontier. This process continues until a solution is found or the frontier becomes empty, ensuring memory efficiency by avoiding pre-computation of unvisited paths.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 26,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by expanding nodes only when they are selected from the frontier, rather than generating the entire tree upfront. The algorithm initializes with the start node and iteratively selects a node to check for goal status; if not a goal, it generates child nodes via neighbor states and inserts them into the frontier. This process continues until a solution is found or the frontier becomes empty, as illustrated by expanding the initial state S into successors <S,a> and <S,b>.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 27,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by expanding nodes only when they are selected from the frontier, rather than generating the entire graph upfront. The algorithm initializes with the start node and iteratively selects a node to check for goal status; if not a goal, it generates child nodes via neighbor states and inserts them into the frontier. This process continues until a solution is found or the frontier becomes empty, effectively navigating structures like the provided 4-state graph without pre-computing all paths.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 28,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by maintaining a frontier of nodes to be expanded, starting from the initial state. The algorithm repeatedly selects and removes a node from the frontier; if its state satisfies the goal condition, it returns that node as a solution. Otherwise, it generates child nodes for all neighboring states and inserts them into the frontier, continuing until the frontier is empty or a solution is found.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 29,
+      "title": "On-demand tree search",
+      "summary": "On-demand tree search explores a state space by expanding nodes only when they are selected from the frontier, rather than generating the entire graph upfront. The algorithm initializes with the start node and iteratively selects a node to check for the goal condition; if not met, it generates child nodes via neighbor states and inserts them into the frontier. This process continues until a solution is found or the frontier becomes empty, returning failure if no path exists.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Quiz: State Space Graphs vs. Search Trees",
+      "summary": "In on-demand tree search, the frontier data structure drives exploration of a state space graph. For the specific four-state graph shown (S, G, b, a), the resulting search tree can grow significantly larger than the original graph because it represents distinct paths rather than unique states. While the graph contains only four nodes, the search tree expands to include redundant paths like S-A-G and S-B-G, potentially reaching a depth of 2 or more depending on the algorithm's handling of repeated states.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 31,
+      "title": "Quiz: State Space Graphs vs. Search Trees",
+      "summary": "In a state space graph containing loops, the corresponding search tree is infinite because the algorithm repeatedly expands nodes like A without detecting cycles. While an early goal check can terminate the search upon finding the target, it fails to prevent infinite expansion in general cyclic graphs. The robust solution requires maintaining a record of visited states to detect and avoid revisiting them, thereby preventing the search from getting trapped in loops.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 32,
+      "title": "function GENERIC-SEARCH(problem) # return a solution or failure",
+      "summary": "The `GENERIC-SEARCH` algorithm implements on-demand tree search with loop detection by introducing a `closed-states` set to track already expanded nodes. Before expanding a selected node from the frontier, the algorithm checks if its state exists in `closed-states`; if so, it skips expansion to prevent redundant processing and infinite loops, adding the state only upon first expansion. This mechanism, also termed graph search with late goal checking, ensures correctness by guaranteeing no state is generated twice, though the specific search strategy depends on how nodes are selected from the frontier.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Generic Search",
+      "summary": "Generic search refers to a broad, non-specialized approach to information retrieval that does not rely on domain-specific constraints or structured schemas. As no specific algorithmic details, examples, or clarifications were provided in the aligned lecture materials for this section, the concept serves as a high-level category distinguishing general-purpose search methods from specialized techniques discussed elsewhere.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 34,
+      "title": "Example: route-finding in Romania",
+      "summary": "This section introduces the classic route-finding problem in Romania as a standard example for illustrating search algorithms. The scenario involves finding an optimal path between cities within the country's road network, serving as a foundational case study for understanding state spaces and goal-directed search strategies in artificial intelligence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 35,
+      "title": "Example: Traveling in Romania",
+      "summary": "The Romania route-finding problem formalizes search by defining cities as states, with Arad as the initial state and Bucharest as the target verified by a goal test. Actions involve moving to adjacent cities, where the transition model determines reachable neighbors and action costs correspond to road distances, such as 140 from Arad to Sibiu. Crucially, a solution is not a single state but a sequence of states representing a path through the graph, which search algorithms explore by expanding nodes into a tree structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 36,
+      "title": "Creating the search tree",
+      "summary": "Creating the search tree involves managing the frontier, which is the set of nodes currently being explored or waiting to be expanded. This frontier acts as the boundary between visited states and unexplored possibilities within the search space. As the algorithm progresses, nodes are selected from this frontier for expansion, generating new child nodes that are subsequently added back to the frontier until a goal state is found or no further paths remain.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 37,
+      "title": "Creating the search tree",
+      "summary": "Creating the search tree involves systematically generating nodes that represent potential states or solutions, organized into a structure where the \"frontier\" denotes the set of unexplored nodes awaiting expansion. As the algorithm progresses, nodes are moved from the frontier to the \"explored\" set once their successors have been generated and added to the tree. This distinction between the frontier and explored nodes is fundamental for managing memory and ensuring that the search process efficiently navigates the problem space without redundant computation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 38,
+      "title": "Creating the search tree",
+      "summary": "Creating the search tree involves systematically expanding nodes to form a structure where the frontier represents the set of unexplored paths and the explored region contains visited states. This process distinguishes between nodes that have been generated but not yet examined and those already processed, establishing the fundamental boundary for search algorithms to determine which branches to investigate next.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 39,
+      "title": "Key concepts",
+      "summary": "The frontier (or fringe) comprises all nodes available for expansion, representing those yet to be explored. Node expansion involves removing a selected node from the frontier and generating its successor nodes by applying available actions. The search strategy determines which specific node is expanded next; this selection criterion is the central question in search algorithms, as different choices lead to distinct algorithmic behaviors.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 40,
+      "title": "Content",
+      "summary": "This lecture covers three uninformed search methods: Depth-First Search (DFS), Breadth-First Search, and Uniform-Cost Search, the latter being closely related to Dijkstra's algorithm. All three derive from a single underlying search algorithm where varying the node selection mechanism produces different behaviors; students will implement this core structure in their project. DFS specifically prioritizes exploring as deeply as possible along a path before considering alternative options.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 41,
+      "title": "Depth-First Search",
+      "summary": "Depth-First Search is a fundamental graph traversal algorithm that explores as far as possible along each branch before backtracking. As the source material provides only the title without specific definitions, examples, or procedural details, this note identifies the concept's name and its standard role in computer science while acknowledging the absence of further elaboration in the provided lecture segment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 42,
+      "title": "Depth-First Search",
+      "summary": "Depth-First Search (DFS) is a graph traversal strategy that prioritizes expanding the deepest node currently on the frontier, meaning the node with the longest path from the start state. When multiple nodes share the same maximum depth, such as the initial children of the start node, the selection order is arbitrary and can be determined by secondary criteria like alphabetical order. The algorithm proceeds by removing a selected deepest node from the frontier and adding its children to the search tree, continuing this process to explore branches to their fullest…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 43,
+      "title": "Depth-First Search",
+      "summary": "Depth-First Search (DFS) utilizes a Last-In-First-Out (LIFO) frontier, where the most recently added path is selected for expansion while its children are appended to the list's end. This mechanism ensures that deeper paths are explored first, meaning earlier neighbors like AB are only visited after all extensions of subsequent paths such as AC and AD are fully exhausted. Crucially, loop breaking remains a standard and essential requirement when implementing DFS as a graph search to prevent infinite cycles.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 44,
+      "title": "Search Algorithm Properties",
+      "summary": "Search algorithm properties are the fundamental criteria used to evaluate and compare different search strategies in artificial intelligence. These properties typically include completeness (whether a solution is guaranteed), optimality (whether the best solution is found), time complexity, and space complexity. Understanding these metrics allows for the selection of the most appropriate algorithm based on the specific constraints and requirements of a given problem domain.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 45,
+      "title": "Search Algorithm Properties",
+      "summary": "Search algorithms are evaluated by completeness, optimality, time complexity, and space complexity. To analyze the latter two, we model a search tree using the branching factor $b$ (maximum children per node) and maximum depth $m$. The total number of nodes in the worst case is the sum $1 + b + \\dots + b^m$, which simplifies to $O(b^m)$ because the largest term dominates. Consequently, time complexity is $O(b^m)$ as the algorithm may visit every node, while space complexity depends on how many nodes must be stored in memory simultaneously.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 46,
+      "title": "Depth-First Search (DFS) Properties",
+      "summary": "Depth-First Search expands a left prefix of the tree down to depth $m$, requiring $O(b^m)$ time if $m$ is finite. Its space complexity is linear, $O(bm)$, because the frontier stores only the siblings of nodes along the current path from the root. DFS is not complete if the search space contains infinite paths or cycles without loop detection, and it is not optimal as it returns the leftmost solution regardless of depth or cost.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 47,
+      "title": "Breadth-First Search",
+      "summary": "Breadth-First Search (BFS) is a fundamental graph traversal algorithm that explores nodes level by level, starting from a designated source node. It systematically visits all immediate neighbors before proceeding to the next tier of nodes, ensuring the shortest path in unweighted graphs. This method relies on a queue data structure to manage the order of exploration, guaranteeing that nodes are processed in the sequence they were discovered.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 48,
+      "title": "Breadth-First Search",
+      "summary": "Breadth-First Search (BFS) explores a search space \"wide\" before going \"deep\" by expanding the shallowest node first, meaning the node with the fewest states in its path. This strategy ensures the algorithm processes nodes tier-by-tier, completing all elements at one depth level before advancing to the next. Implementation relies on a First-In-First-Out (FIFO) queue where new child paths are added to the end while the next node to expand is always selected from the front, guaranteeing that siblings are explored before their descendants.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 49,
+      "title": "Breadth-First Search",
+      "summary": "Breadth-First Search utilizes a First-In-First-Out (FIFO) queue for its frontier, ensuring that paths are explored level by level. When the frontier contains [AB, AC, AD], the algorithm removes AB first and appends its extensions to the back, immediately selecting AC next. An alternative implementation achieves this same FIFO behavior by inserting new nodes at the beginning of a list (`insert(0, item)`) while removing them from the end (`pop()`).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 50,
+      "title": "Breadth-First Search (BFS) Properties",
+      "summary": "Breadth-First Search (BFS) expands all nodes up to the shallowest solution depth $s$, resulting in time and space complexities of $O(b^s)$, where $b$ is the branching factor. The algorithm is complete because a solution at finite depth $s$ guarantees termination, even within infinite search trees. Furthermore, BFS is optimal for finding the cost-optimal solution when all step costs are equal (e.g., 1), as it systematically explores tier by tier to ensure the shallowest path is found first.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 51,
+      "title": "Quiz: DFS vs BFS",
+      "summary": "This section presents a quiz comparing Depth-First Search (DFS) and Breadth-First Search (BFS), two fundamental graph traversal algorithms. As no specific questions, distinctions, or clarifications were provided in the aligned transcript or slide text, this serves as an administrative prompt for students to recall the core differences between these methods, such as their traversal order and data structure usage.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 52,
+      "title": "Example: Maze Water DFS/BFS (part 1)",
+      "summary": "This example illustrates the application of Depth-First Search (DFS) and Breadth-First Search (BFS) algorithms on a maze using a \"water\" visualization metaphor. The diagram defines three key states: green represents the starting node, red indicates the goal, and white dots mark nodes that have been expanded during the search process. This visual setup establishes the baseline for comparing how different traversal strategies explore the graph to reach the target.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 53,
+      "title": "Example: Maze Water DFS/BFS (part 2)",
+      "summary": "This example illustrates the progression of Depth-First Search (DFS) and Breadth-First Search (BFS) algorithms within a maze environment. The visualization uses specific color coding to track the search process: green marks the starting position, red indicates the goal, and white dots represent nodes that have been expanded or visited by the algorithm.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 54,
+      "title": "Question: DFS vs BFS",
+      "summary": "The core comparison between Depth-First Search (DFS) and Breadth-First Search (BFS) centers on identifying the specific conditions under which each algorithm achieves superior performance. Students must determine when BFS is more efficient than DFS, typically related to finding the shortest path in unweighted graphs, and conversely, when DFS outperforms BFS, often due to lower memory usage or deeper target locations.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 55,
+      "title": "BFS vs DFS",
+      "summary": "Breadth-first search (BFS) is optimal when memory constraints are not an issue and the goal is to find a solution with the fewest arcs, guaranteeing the shortest path in unweighted graphs. However, BFS often faces memory bottlenecks because it must store all nodes at each tier, causing space requirements to grow exponentially as $b^m$ where $b$ is the branching factor and $m$ is the depth.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 56,
+      "title": "BFS vs DFS",
+      "summary": "Breadth-first search (BFS) guarantees the solution with the fewest arcs but is often limited by exponential space complexity ($O(b^d)$), which can reach petabytes at moderate depths even with small branching factors. Consequently, BFS is optimal only when memory is abundant or solutions are known to be shallow. In contrast, depth-first search (DFS) uses significantly less memory, making it suitable for restricted hardware, scenarios with many existing solutions, or problems where solutions are expected to be long.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 57,
+      "title": "Best of both?",
+      "summary": "Iterative deepening combines Depth-First Search's low memory usage with Breadth-First Search's ability to find shallow solutions by repeatedly running DFS with incrementally increasing depth limits. Although this approach appears wasteful due to revisiting nodes, it remains efficient because the computational cost is dominated by the deepest level searched ($b^s$), meaning the redundant work in shallower layers is negligible compared to the final expansion.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 58,
+      "title": "Iterative Deepening Properties",
+      "summary": "Iterative deepening finds the same shallowest solution as breadth-first search (BFS) while maintaining BFS's completeness and optimality when step costs are uniform. Crucially, it achieves this with the linear space complexity of depth-first search, O(bs), because memory usage is dominated by the deepest level reached. Although re-expanding nodes seems wasteful, the algorithm's time complexity remains asymptotically equivalent to BFS, effectively combining the memory efficiency of DFS with the solution quality of BFS.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 59,
+      "title": "Iterative Deepening Properties",
+      "summary": "Iterative Deepening (ID) possesses the same asymptotic time complexity as Breadth-First Search (BFS), $O(b^s)$, though it is slightly slower by a constant factor in practice. ID uniquely combines the memory efficiency of Depth-First Search with the completeness and optimality of BFS. For instance, with a branching factor of 10 and depth of 5, ID requires approximately 11% more time than BFS while maintaining significantly lower space requirements.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 60,
+      "title": "Uniform Cost Search",
+      "summary": "Uniform Cost Search is a graph traversal algorithm that expands the node with the lowest path cost from the start node, ensuring an optimal solution if edge costs are non-negative. It systematically explores paths in order of increasing total cost, effectively functioning as Dijkstra's algorithm adapted for finding the least expensive route to a goal state in weighted graphs.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 61,
+      "title": "Costs?",
+      "summary": "In the Romania map problem, action costs are defined as the road distances between cities rather than a uniform unit cost. While Breadth-First Search (BFS) guarantees finding the shortest path in terms of the number of actions taken, it fails to identify the least-cost path when edge weights vary. Consequently, BFS is insufficient for minimizing total travel distance in this state space, necessitating algorithms that explicitly account for cumulative action costs.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 62,
+      "title": "Uniform Cost Search",
+      "summary": "Uniform Cost Search finds the optimal path by expanding the node with the lowest cumulative cost from the root, $g(n)$, using a priority queue as its frontier. Unlike Breadth-First Search, which explores level-by-level based on action count, this algorithm expands nodes in order of increasing total cost, creating \"cost contours\" that ensure the least expensive path is discovered first regardless of graph depth. This approach generalizes search strategies by modifying only the frontier data structure to prioritize cost over simple depth.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 63,
+      "title": "The One Queue",
+      "summary": "Search algorithms like DFS, BFS, and UCS share identical core logic, differing only in their frontier management strategies. Specifically, DFS utilizes a stack, BFS employs a standard queue, and Uniform Cost Search relies on a priority queue. This structural similarity allows for a single unified implementation that accepts a variable queuing object to dynamically switch between these distinct search behaviors.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 64,
+      "title": "Uniform Cost Search (UCS) Properties",
+      "summary": "Uniform Cost Search expands all nodes with a path cost less than the optimal solution cost $C^*$, effectively exploring \"cost contours\" rather than depth layers. Its time and space complexity are both $O(b^{C^*/\\epsilon})$, where $\\epsilon$ is the minimum arc cost, making it exponential in the effective depth $C^*/\\epsilon$. The algorithm is complete provided $C^*$ is finite and $\\epsilon > 0$, ensuring progress without infinite loops of zero-cost actions, and it is guaranteed to be optimal.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 65,
+      "title": "Video of Demo Maze with Deep/Shallow Water --- BFS or UCS? (part 1)",
+      "summary": "This demonstration introduces a maze environment where movement costs vary by terrain type to compare Breadth-First Search (BFS) and Uniform-Cost Search (UCS). Shallow water, represented by light blue tiles, incurs a cost of 1 per step, while deep water, shown in dark blue, has a higher cost of 2. This setup illustrates how algorithms must account for non-uniform edge weights to find the optimal path, distinguishing scenarios where simple node expansion differs from cost-based optimization.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 66,
+      "title": "Video of Demo Maze with Deep/Shallow Water --- BFS or UCS? (part 2)",
+      "summary": "This section presents the second part of a video demonstration comparing Breadth-First Search (BFS) and Uniform Cost Search (UCS) within a maze environment featuring deep and shallow water. The visual example illustrates how these algorithms navigate differently when path costs vary based on terrain depth, highlighting the distinction between unweighted traversal and cost-optimal search in weighted graphs.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 67,
+      "title": "Relationships UCS – Dijkstra?",
+      "summary": "Dijkstra's algorithm and Uniform Cost Search (UCS) are conceptually similar but differ in three key aspects regarding graph assumptions, goals, and data structures. Unlike UCS, which discovers nodes on the fly to handle infinite state spaces with a specific goal test, Dijkstra assumes a finite graph where all nodes are known upfront and computes shortest paths to every node without a stopping criterion. Furthermore, while UCS stores entire paths in its queue to return solutions immediately, standard Dijkstra implementations store only vertices, requiring post-processing to reconstruct the actual path.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 68,
+      "title": "Summary",
+      "summary": "Search problems assume a known, discrete, observable, deterministic, and static environment, formally defined by states, actions, results, goal tests, and transition costs. While a general algorithm explores any state space, the specific strategy depends on which frontier node is selected next, making the choice of state representation critical. These algorithms are evaluated based on completeness, optimality, time complexity, and space complexity, providing the necessary foundation for Project P1.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 69,
+      "title": "Bonus Search Algo Summary",
+      "summary": "This section serves as a title-only administrative page introducing a summary of bonus search algorithms. As no specific content, definitions, or examples were provided in the aligned transcript or slide text for this particular segment, no substantive concepts can be detailed here. The material functions solely as a heading to precede the upcoming review of additional search strategies.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 70,
+      "title": "Up next: Informed Search",
+      "summary": "The lecture transitions from uninformed search strategies, which include Depth-First Search (DFS), Breadth-First Search (BFS), and Uniform Cost Search (UCS), to informed search methods. These upcoming techniques utilize heuristics to guide the search process more efficiently, specifically covering Greedy Search and A* Search algorithms.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

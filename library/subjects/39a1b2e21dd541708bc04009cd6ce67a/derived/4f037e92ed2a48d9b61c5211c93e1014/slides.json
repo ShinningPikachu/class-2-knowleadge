@@ -1,0 +1,325 @@
+{
+  "metadata": {
+    "source_file": "Lecture_08_Regular_expressions_18_Nov_Slides.pdf",
+    "created_at": "2026-11-21T09:41:14.040249+00:00",
+    "slide_count": 35,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "faculty of arts",
+      "content": "faculty of arts Scripting languages Lecture 8: Regular expressions Tim Van de Cruys Wednesday 18 November 2026",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "content": "Introduction • We know how to manipulate strings using basic Python machinery • split, join • lower, strip • isalpha, isnumeric • We know how to preprocess strings in order to extract properly tokenized words and sentences (nltk, spacy) • What if we want to search for more complex patterns in text? • We’ll make use of regular expressions 2/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "The problem",
+      "content": "The problem A text file with dates in different formats, mixed in with other numbers: The battle took place on 14/03/1865. Entry dated 14-03-1865 found in archive. Another record lists 14.03.1865 as the date. Also mentioned: 7/4/1776 and 1.12.1918. The student scored 17/20 on the exam. Bank ref: 378/4355525/32235. • We want all the dates, but not the score or the bank reference • We need a way to describe patterns, not exact strings 3/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Regular expressions",
+      "content": "Regular expressions • A regular expression is a compact way of specifying a (potentially large) set of strings • Powerful tool, but can be fairly cryptic at first • Regular expressions are like ‘a language within a language’ • Note: regular expressions are a general formalism →particular implementations may differ • We will consider regular expressions as they are implemented in Python 4/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Typical uses",
+      "content": "Typical uses • Extract all email addresses and URLs from a web page • Extract all usernames and hashtags from a collection of social media posts • Normalize variant date formats in a historical corpus • Find all words ending in -tion or -sion • Replace inconsistent spelling variants in a text • Split text on complex delimiters (not just spaces) 5/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "The re module",
+      "content": "The re module • In order to use regular expressions in Python, we need to import the re module import re • We can then use re.search to see whether a particular string is present within a larger string long_string = 'This is a longer string of characters' re.search('char', long_string) Out: <re.Match object; span=(27, 31), match='char'> • The real power comes from patterns 6/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Defining patterns",
+      "content": "Defining patterns • Within a regular expression, we can define more global patterns using special characters • Special, reserved characters in a regular expression: . ^ $ * + ? { } [ ] \\ | ( ) • If you want to use these characters literally, you need to ‘escape’ the character using a backslash (\\) 7/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Regular expressions vs. command line matching",
+      "content": "Regular expressions vs. command line matching • Remember glob: *.txt • In command line filename matching, * stands for any number of characters • Regular expressions work differently • In regex, * means: repeat the previous character zero or more times 8/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Repetition: *, +, ?",
+      "content": "Repetition: *, +, ? • *: repeat previous character zero or more times • ab*c matches ac, abc, abbc, abbbc, ... • +: repeat previous character one or more times • ab+c matches abc, abbc, abbbc, abbbbc, ... • ?: previous character is optional (zero or one time) • ab?c matches ac, abc • When using parentheses, the entire group is repeated: • a(bcd)*e matches ae, abcde, abcdbcde 9/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Curly brackets",
+      "content": "Curly brackets • {n,m} to match a predefined number of repetitions • a{3} matches aaa • a{2,4} matches aa, aaa, aaaa • {0,} is the same as * • {1,} is the same as + • {0,1} is the same as ? • Missing lower limit treated as 0, missing upper limit as infinity 10/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Character classes",
+      "content": "Character classes • . matches any single character • .* therefore matches any string • [abc] matches a, b, or c • or simply [a-c] (ranges allowed) • equivalent to (a|b|c) • [abc]+ matches a, b, c, aa, ab, ac, ba, ... • [^b] matches any character except b • [^0-9] matches any character except a digit • a[bcd]* matches a lot more strings than a(bcd)* 11/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Greedy matching",
+      "content": "Greedy matching • Note: matching is ‘greedy’ • Regular expression will match as much of the string as possible • a(bc)+ matches the bold part in abcbcd • a(bcd)*b matches the bold part in abcdb, abcdbcd, abcd 12/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Anchors and escaping",
+      "content": "Anchors and escaping • ^ matches the beginning of a line or string • Different from the ^ inside character classes, i.e. [^ab] • $ matches the end of a line or string • a[bcd]*b$ does not match abcbd • \\ is used to escape characters with special meaning • \\(ab\\) matches the literal string (ab) • \\\\ matches a literal backslash 13/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "Special character classes",
+      "content": "Special character classes Shortcuts for common patterns: \\d matches any digit (same as [0-9]) \\D matches any non-digit (same as [^0-9]) \\s matches any whitespace \\S matches any non-whitespace \\w matches any alphanumeric (same as [a-zA-Z0-9_]) \\W matches any non-alphanumeric \\b matches a word boundary 14/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Overview of re functions",
+      "content": "Overview of re functions Method Purpose match Check if pattern matches at the beginning of the string search Find first position where the pattern matches findall Return a list of all matching substrings finditer Return an iterator of match objects split Split the string wherever the pattern matches sub Find all matches, replace with a different string • Good practice: always define regex patterns as a raw string by prepending r • Prevents Python from interpreting backslashes before the regex engine sees them 15/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "match() and search()",
+      "content": "match() and search() • match() checks if the pattern matches at the beginning of the string • search() scans through the string for the first match p = re.compile(r'[a-z]+') print(p.match('::: message')) None m = p.search('::: message') print(m) <re.Match object; span=(4, 11), match='message'> m.group() Out: 'message' 16/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Methods for match objects",
+      "content": "Methods for match objects When match() or search() succeed, they return a match object: Method Purpose group() Return the string matched by the RE start() Return the starting position of the match end() Return the ending position of the match span() Return a tuple containing the (start, end) of the match When they fail, they return None. 17/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Compiling patterns",
+      "content": "Compiling patterns • A regular expression can be compiled into a pattern object • Useful when you reuse the same pattern many times (e.g. in a loop) p = re.compile(r'[a-z]+') print(p.match('')) None m = p.match('tempo') print(m) <re.Match object; span=(0, 5), match='tempo'> 18/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Matching a word boundary",
+      "content": "Matching a word boundary • \\b matches an empty string at the beginning or end of a word • Useful for basic tokenization p = re.compile(r'\\bclass\\b') print(p.search('no class at all')) <re.Match object; span=(3, 8), match='class'> print(p.search('the declassified problem')) None print(p.search('one subclass is')) None • Note: always use raw strings (r'...') for patterns with backslashes 19/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "findall() and finditer()",
+      "content": "findall() and finditer() • findall() returns a list of all substrings that match • finditer() returns an iterator of match objects p = re.compile(r'\\d+') s = '12 drummers, 11 pianists, 4 violinists' p.findall(s) Out: ['12', '11', '4'] for match in p.finditer(s): print(match.span()) (0, 2) (13, 15) (26, 27) 20/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "split()",
+      "content": "split() split() splits a string wherever the pattern matches: # split on one or more whitespace characters re.split(r'\\s+', 'hello world foo') Out: ['hello', 'world', 'foo'] # split on punctuation followed by optional whitespace re.split(r'[;,]\\s*', 'one, two;three, four') Out: ['one', 'two', 'three', 'four'] 21/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "sub()",
+      "content": "sub() sub() replaces all matches with a different string: # replace all digits with # re.sub(r'\\d', '#', 'My phone: 0478-123456') Out: 'My phone: ####-######' # normalize whitespace re.sub(r'\\s+', ' ', 'too many spaces') Out: 'too many spaces' 22/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Groups",
+      "content": "Groups • Parentheses define groups: parts of the match you want to extract separately • findall() returns tuples of matched groups p = re.compile(r'(\\w+)\\s+(\\d+)') s = 'I teach cse 101 and cix 102.' p.findall(s) Out: [('cse', '101'), ('cix', '102')] m = p.search(s) m.group() # entire match Out: 'cse 101' m.group(1) # first group Out: 'cse' m.group(2) # second group Out: '101' 23/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Extracting dates",
+      "content": "Extracting dates Back to the problem: extracting dates, but not scores or bank references. text = \"\"\"The battle took place on 14/03/1865. Entry dated 14-03-1865 found in archive. Another record lists 14.03.1865 as the date. Also mentioned: 7/4/1776 and 1.12.1918. The student scored 17/20 on the exam. Bank ref: 378/4355525/32235.\"\"\" dates = re.findall( r'\\d{1,2}[/.\\-]\\d{1,2}[/.\\-]\\d{4}', text) print(dates) Out: ['14/03/1865', '14-03-1865', '14.03.1865', '7/4/1776', '1.12.1918'] • 17/20 doesn’t match: the year part requires exactly 4 digits • Bank ref doesn’t match: too many digits per segment 24/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Extracting email addresses",
+      "content": "Extracting email addresses text = \"\"\"Contact us at info@example.com or john.doe@university.ac.uk for more info. Invalid: @broken or user@\"\"\" pattern = r'[\\w.+-]+@[\\w.-]+\\.\\w+' emails = re.findall(pattern, text) print(emails) Out: ['info@example.com', 'john.doe@university.ac.uk'] • [\\w.+-]+ matches the username part • @ matches the literal @ • [\\w.-]+ followed by \\.\\w+ matches the domain 25/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Try it: finding words",
+      "content": "Try it: finding words s = 'To be or not to be, that is the question' 1 Use re.findall to find all words that start with t or T 2 Use re.findall to find all two-letter words 3 Use re.sub to replace all vowels with * 26/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Try it: numbers and groups",
+      "content": "Try it: numbers and groups s = 'Jan has 3 cats, Marie has 12 dogs' 1 Use re.findall to extract all numbers 2 Use re.findall with groups to extract tuples of (name, number, animal) 3 Use re.split to split on commas followed by optional whitespace 27/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Cheat sheet",
+      "content": "Cheat sheet . Any character * + ? Zero or more, one or more, optional {n,m} Between n and m repetitions *? +? Non-greedy versions [abc] [a-z] Character class / range [^abc] Negated character class ^ $ Start / end of string (...) Group | Or \\d \\w \\s Digit, word character, whitespace \\D \\W \\S Negated versions \\b Word boundary \\ Escape special character 28/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "More information",
+      "content": "More information • Python documentation has an extensive and clear explanation of regular expressions in Python: https://docs.python.org/3/library/re.html 29/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Project: next steps",
+      "content": "Project: next steps • 6 ECTS only: exploratory analysis of the word-rating datasets, of your own data, or of your own research question • One submission: a notebook (.ipynb, run from top to bottom, outputs included) plus the data or a link to it, with a one-paragraph statement on your use of AI tools • Deadline: first week of January (exact date on Toledo); no submission means NA • The tools for tabular data and visualization follow in the next two lectures 30/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Project: evaluation",
+      "content": "Project: evaluation /20 Goal and data 2 Data preparation 3 Programming 7 Results and presentation 4 Depth and ambition 4 • Programming: functions, files, classes, regular expressions, errors anticipated • A complete, correct, tidy project: 13 to 14 • The remaining points: results checked, own or self-collected data, techniques beyond the practicals • Full criteria on Toledo 31/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Practical session / reading",
+      "content": "Practical session / reading • Practical session 7 • Read chapter 11 of Python for Everybody on regular expressions • The code-along notebook of this lecture is on Toledo: re-run the examples at home 32/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Appendix: advanced material",
+      "content": "Appendix: advanced material The next two slides cover more advanced regular expression features. They are not required for the practical session, but they are useful to recognize when you encounter them. 33/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "Backreferences",
+      "content": "Backreferences • You can refer to previous groups using \\1, \\2, etc. • Useful for finding repeated elements within a string q = re.compile(r'(\\b\\w+)\\s+\\1') s = 'this is the the course' q.findall(s) Out: ['the'] q.search(s).group() Out: 'the the' 34/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "Non-greedy matching",
+      "content": "Non-greedy matching By default, matching is greedy: the regex matches as much as possible. Appending ? to * or + makes it non-greedy. s = '<html><head><title>Title</title>' # greedy: .* matches as much as possible re.match(r'<.*>', s).group() Out: '<html><head><title>Title</title>' # non-greedy: .*? matches as little as possible re.match(r'<.*?>', s).group() Out: '<html>' 35/35 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 8: Regular expressions (18 Nov)",
+    "section_label": "Slide",
+    "completed": 35,
+    "total": 35,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "faculty of arts",
+      "summary": "This lecture introduces regular expressions within the context of scripting languages, presented by Tim Van de Cruys for the Faculty of Arts. As the eighth session in the series, it establishes the foundational topic of pattern matching techniques used in programming. The material is dated Wednesday, 18 November 2026, marking the specific timeframe for this academic module.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "summary": "This lecture introduces regular expressions as a solution for searching complex text patterns beyond the capabilities of basic Python string methods like `split`, `join`, `lower`, `strip`, `isalpha`, and `isnumeric`. While existing tools such as NLTK and spaCy effectively handle standard preprocessing tasks like tokenizing words and sentences, they are insufficient when more intricate pattern matching is required. Regular expressions fill this gap by enabling the identification of sophisticated structures within text that simple string manipulation cannot address.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 3,
+      "title": "The problem",
+      "summary": "The challenge involves extracting dates from text files where they appear in varying formats using slashes, hyphens, or dots, while excluding superficially similar numbers like exam scores or bank references. Since exact string matching fails due to these format variations and the presence of non-date numeric patterns, a method is needed to describe general patterns rather than specific strings. This approach ensures that only valid dates containing day, month, and year components are captured, ignoring other multi-part numerical sequences.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Regular expressions",
+      "summary": "Regular expressions are a compact pattern language used to specify potentially large sets of strings, functioning as a \"language within a language.\" While powerful for extracting data like email addresses, URLs, and date variants from text, they can appear cryptic initially because they require learning new syntax. Although regular expressions are a general formalism with varying implementations across applications, this course focuses specifically on their implementation within the standard Python library.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Typical uses",
+      "summary": "Typical applications of scripting languages involve advanced text processing tasks such as extracting specific patterns like email addresses, URLs, usernames, and hashtags from web pages or social media posts. These tools are also used to normalize inconsistent date formats in historical corpora, identify words with specific suffixes like \"-tion\" or \"-sion,\" and replace spelling variants. Additionally, they enable splitting text using complex delimiters beyond simple spaces, facilitating robust data cleaning and analysis.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 6,
+      "title": "The re module",
+      "summary": "To utilize regular expressions in Python, the `re` module must be imported, providing access to methods like `search` for locating patterns within strings. When a match is found, `re.search` returns a `Match` object containing the matched text and its span indices, such as `(27, 31)` indicating the substring's position. While this basic character search mimics standard string functionality, the module's true power lies in defining complex patterns beyond simple literal strings.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 7,
+      "title": "Defining patterns",
+      "summary": "Regular expressions define complex patterns using special reserved characters like `*`, `+`, and `?` that possess specific operator meanings rather than representing their literal symbols. To match these characters as actual text instead of operators, they must be escaped by prefixing them with a backslash (`\\`). This mechanism allows for flexible pattern matching, such as using an asterisk to represent zero or more characters, similar to the wildcard functionality found in Python's `glob` module for filename matching.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Regular expressions vs. command line matching",
+      "summary": "While command-line glob patterns use an asterisk to match any number of characters (e.g., `*.txt`), regular expressions interpret the asterisk differently as a quantifier for the immediately preceding character. In regex, `*` means repeating that specific previous character zero or more times. For instance, the pattern `ab*c` matches strings like \"ac\", \"abc\", and \"abbc\" because it allows the letter 'b' to appear any number of times between 'a' and 'c', rather than matching arbitrary characters.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Repetition: *, +, ?",
+      "summary": "The repetition operators `*`, `+`, and `?` control how many times the preceding character or group appears in a regular expression. The asterisk (`*`) matches zero or more occurrences, the plus (`+`) requires at least one occurrence, and the question mark (`?`) makes the element optional (zero or one time). When parentheses enclose a sequence, these operators apply to the entire group rather than a single character, allowing patterns like `a(bcd)*e` to match strings where \"bcd\" repeats zero, one, or multiple times.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Curly brackets",
+      "summary": "Curly brackets `{n,m}` specify repetition counts in regular expressions, where `n` is the minimum and `m` is the maximum number of occurrences; a single number like `{3}` matches exactly that many repetitions. Omitting limits defaults the lower bound to 0 or the upper bound to infinity, making `{0,}` equivalent to `*`, `{1,}` to `+`, and `{0,1}` to `?`. For instance, `a{2,4}` matches \"aa\", \"aaa\", or \"aaaa\", while `a{3}` matches only \"aaa\".",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Character classes",
+      "summary": "Character classes in regular expressions allow matching specific sets of characters: the dot (`.`) matches any single character, so `.*` matches any string, while square brackets like `[abc]` or ranges `[a-c]` match one character from that set, equivalent to `(a|b|c)`. Quantifiers apply to these sets; for instance, `[abc]+` matches sequences like \"aa\" or \"ab\". Negation using a caret (`[^b]`) matches any character except the specified ones, such as `[^0-9]` for non-digits. Crucially, `a[bcd]*` matches far more strings than `a(bcd)*` because the brackets define a set of individual choices rather than…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Greedy matching",
+      "summary": "Regular expressions employ greedy matching, meaning they attempt to consume the maximum possible length of the input string that satisfies the pattern. For instance, `a(bc)+` matches \"abcbc\" in \"abcbcd\", while `a(bcd)*b` matches \"abcdb\" in \"abcdbcd\". However, if a greedy match prevents satisfying subsequent mandatory characters, the engine backtracks; thus, `a(bcd)*b` matches only \"ab\" in \"abcd\" because matching \"bcd\" would leave no character for the final required \"b\".",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Anchors and escaping",
+      "summary": "Anchors `^` and `$` match the beginning and end of a line or string, respectively, distinguishing them from `^` inside character classes which denotes negation. For instance, `a[bcd]*b$` fails to match \"abcbd\" because the string does not end with `b`. The backslash `\\` escapes special characters like parentheses to treat them as literals; thus `\\(ab\\)` matches the literal text \"(ab)\", while `\\\\` matches a single literal backslash.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 14,
+      "title": "Special character classes",
+      "summary": "Special character classes provide shorthand syntax for common regular expression patterns, replacing verbose bracket expressions. The `\\d` and `\\D` shortcuts match any digit or non-digit respectively, while `\\s` includes standard spaces and tabs alongside `\\S` for non-whitespace. Alphanumeric characters are captured by `\\w`, which encompasses letters, digits, and underscores, with `\\W` representing its complement. Finally, `\\b` denotes a word boundary, a concept detailed further in subsequent material.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Overview of re functions",
+      "summary": "Python's `re` module provides functions like `match` (checks the start), `search` (finds any position), `findall`, `finditer`, `split`, and `sub` to locate, iterate, divide, or replace patterns. Crucially, regex patterns must be defined as raw strings by prepending `r` to prevent Python from interpreting backslashes as escape sequences before the regex engine processes them. This ensures characters like `\\n` are treated literally within the pattern rather than as special Python syntax.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 16,
+      "title": "match() and search()",
+      "summary": "The `match()` function checks if a regular expression pattern matches only at the very beginning of a string, returning `None` if the initial characters do not align with the pattern. In contrast, `search()` scans through the entire string to locate the first occurrence of the pattern anywhere within it. For example, when searching for lowercase letters in \"::: message\", `match()` fails because the string starts with colons, whereas `search()` successfully identifies \"message\" starting at index 4.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Methods for match objects",
+      "summary": "When `match()` or `search()` succeed, they return a match object containing details about the found pattern; if no match exists, they return `None`. This object provides methods to query specific information: `group()` retrieves the actual matched string (e.g., \"message\"), while `start()`, `end()`, and `span()` identify the match's position within the original text. The `span()` method specifically returns a tuple of the start and end indices, defining the exact range where the pattern occurs.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Compiling patterns",
+      "summary": "Compiling a regular expression creates a reusable pattern object, which is particularly efficient when the same pattern is applied repeatedly, such as within a loop. Once compiled, this object can be used to match strings; if no match occurs, it returns `None`, whereas a successful match yields a `Match` object containing details like the matched substring and its span (start and end positions). This approach streamlines the matching process by preparing the pattern for immediate use without recompiling it for every operation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Matching a word boundary",
+      "summary": "The `\\b` metacharacter matches an empty string specifically at the beginning or end of a word, where a word consists of alphanumeric characters (`\\w`). This ensures that a pattern like `\\bclass\\b` matches \"class\" as a standalone token in \"no class at all,\" but fails to match within \"declassified\" or \"subclass\" because the required word boundaries are absent. To prevent Python from misinterpreting the backslash, patterns containing `\\b` must always be defined using raw strings (prefixed with `r`).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 20,
+      "title": "findall() and finditer()",
+      "summary": "`findall()` immediately returns a list of all matching substrings, whereas `finditer()` returns an iterator yielding match objects one by one as you loop through them. Using the pattern `\\d+` (any digit repeated one or more times) on \"12 drummers, 11 pianists, 4 violinists\", `findall()` produces `['12', '11', '4']`. In contrast, iterating over `finditer()` allows access to match object details like `span()`, which returns the start and end indices of each match (e.g., `(0, 2)` for \"12\").",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 21,
+      "title": "split()",
+      "summary": "The `re.split()` function divides a string into a list wherever a specified regular expression pattern matches, extending the standard Python split by allowing complex delimiters. For instance, `\\s+` splits on one or more whitespace characters, while `[;,]\\s*` splits on commas or semicolons followed by optional zero or more spaces. Patterns must be defined as raw strings using the `r` prefix to correctly interpret escape sequences like backslashes for whitespace or digits.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 22,
+      "title": "sub()",
+      "summary": "The `sub()` function replaces all occurrences of a matched pattern with a specified replacement string. For instance, using the regex `\\d` to match digits transforms \"0478-123456\" into \"####-######\", while the pattern `\\s+` normalizes multiple consecutive whitespace characters into a single space. This method effectively handles global substitutions within a target string based on defined regular expressions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Groups",
+      "summary": "Parentheses in regular expressions define groups to extract specific parts of a match separately. When using `findall()`, the function returns a list of tuples containing these captured subgroups instead of full strings, whereas `search()` locates only the first match and allows accessing individual groups via indices (e.g., `group(1)`). This mechanism enables precise data extraction, such as isolating \"cse\" and \"101\" from the string \"cse 101\" into distinct tuple elements.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Extracting dates",
+      "summary": "To extract dates while excluding scores or bank references, use a regular expression pattern matching one or two digits, a separator (slash, dot, or hyphen), another one or two digits, the same separator, and exactly four digits for the year. This structure successfully captures varied date formats like \"14/03/1865\" but rejects \"17/20\" because it lacks a four-digit year, and excludes bank references where digit segments exceed the specified limits of one or two digits.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Extracting email addresses",
+      "summary": "Extracting email addresses involves defining a regular expression pattern, such as `[\\w.+-]+@[\\w.-]+\\.\\w+`, to identify valid strings like \"info@example.com\" while excluding malformed entries like \"@broken\". The pattern matches the username (alphanumeric characters plus dots, hyphens, or plus signs), the literal \"@\" symbol, and the domain structure ending with a dot and extension. Because constructing these patterns can be complex and prone to unforeseen interpretation issues, developing effective expressions often requires experience and iterative trial-and-error experimentation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Try it: finding words",
+      "summary": "Using the string \"To be or not to be, that is the question,\" students practice three regular expression tasks: finding words starting with 't' or 'T', identifying two-letter words, and replacing vowels with asterisks. To match word boundaries, `\\b` anchors patterns for words beginning with `t` followed by zero or more word characters, or exactly two alphanumeric characters. When using `re.sub` to replace vowels (A, E, I, O, U), the pattern must be a raw string while the replacement remains an ordinary Python string without escaping.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Try it: numbers and groups",
+      "summary": "Using the string \"Jan has 3 cats, Marie has 12 dogs,\" `re.findall` with `\\d+` extracts all numbers. To capture structured data, `re.findall` with groups defines a pattern starting with a capital letter followed by alphanumerics, the word \"has,\" digits, and another alphanumeric sequence; parentheses around these components return tuples like `('Jan', '3', 'cats')`. Finally, `re.split` separates the sentence into parts by matching commas followed by optional whitespace.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Cheat sheet",
+      "summary": "This cheat sheet summarizes essential regular expression syntax, defining quantifiers like `*` (zero or more), `+` (one or more), and `{n,m}` (specific repetition ranges), alongside their non-greedy variants. It details character matching through classes (`[abc]`, `[a-z]`), negated classes (`[^abc]`), and shorthand codes for digits (`\\d`), word characters (`\\w`), and whitespace (`\\s`). The guide also covers anchors for string boundaries (`^`, `$`), grouping with parentheses, alternation with `|`, word boundaries (`\\b`), and the backslash `\\` for escaping special characters.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 29,
+      "title": "More information",
+      "summary": "Regular expressions are powerful tools for extracting specific patterns from text, though mastering them requires practical experimentation as matches often need iterative refinement. While this lecture covers essential special characters, the official Python documentation provides an extensive explanation of additional options and capabilities beyond what was discussed. Students should consult these resources to gain a deeper understanding of the full range of possibilities available in Python's `re` library.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Project: next steps",
+      "summary": "The project requires an exploratory analysis of word-rating datasets, personal data, or a specific research question for the 6 ECTS track. Students must submit a single Jupyter notebook (.ipynb) executed from top to bottom with all outputs included, accompanied by the dataset (or a link) and a one-paragraph statement detailing AI tool usage. The deadline falls in the first week of January as specified on Toledo; failure to submit results in a grade of NA, while upcoming lectures will cover the necessary tools for tabular data and visualization.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 31,
+      "title": "Project: evaluation",
+      "summary": "The project evaluation allocates 20 points across goal and data (2), data preparation (3), programming (7), results and presentation (4), and depth and ambition (4). Programming scores require the use of functions, files, classes, regular expressions, and anticipated error handling. A complete, correct, and tidy project typically earns 13 to 14 points, while the remaining points are awarded for verified results, self-collected data, or techniques exceeding practical exercises; full criteria are available on Toledo.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 32,
+      "title": "Practical session / reading",
+      "summary": "Students should complete Practical Session 7 by reading Chapter 11 of *Python for Everybody* to study regular expressions. The lecture's code-along notebook is available on Toledo, where learners are expected to re-run the examples at home to reinforce their understanding of scripting language concepts.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Appendix: advanced material",
+      "summary": "This appendix introduces advanced regular expression features covered in the subsequent slides. While these concepts are not required for the practical session, students should be able to recognize them when encountered in real-world scripting contexts.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 34,
+      "title": "Backreferences",
+      "summary": "Backreferences allow a regular expression to refer to previously captured groups using syntax like `\\1` or `\\2`, which is essential for identifying repeated elements within a string. In the provided example, the pattern `(\\b\\w+)\\s+\\1` captures a word and matches it again immediately after whitespace; applied to \"this is the the course,\" this finds the duplicate \"the\" as the captured group while returning the full match \"the the\".",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 35,
+      "title": "Non-greedy matching",
+      "summary": "By default, regular expression matching is greedy, meaning the engine matches as much text as possible. Appending a question mark to quantifiers like `*` or `+` converts them to non-greedy mode, causing the engine to match the minimum amount of text required. For instance, while `<.*>` captures an entire HTML string from the first opening tag to the last closing tag, `<.*?>` stops immediately after finding the first valid closing tag, returning only the initial element.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

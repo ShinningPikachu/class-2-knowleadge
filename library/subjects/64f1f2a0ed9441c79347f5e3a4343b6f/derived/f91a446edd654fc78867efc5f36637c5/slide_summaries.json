@@ -1,0 +1,389 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 8: Probabilistic methods (19 Nov)",
+    "section_label": "Slide",
+    "completed": 42,
+    "total": 42,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Lecture 8 :",
+      "summary": "Lecture 8 introduces probabilistic approaches, a framework for handling uncertainty in reasoning and decision-making. Unlike deterministic methods that yield single definite outcomes, these approaches utilize probability theory to model events with varying likelihoods, allowing systems to make informed predictions even when information is incomplete or noisy.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Probabilistic approaches",
+      "summary": "Probabilistic approaches apply probability theory at various stages of the machine learning pipeline, including viewing existing methods through a probabilistic lens, developing learners based on probabilistic reasoning, learning probabilistic models, and incorporating probabilistic inference during prediction. While standard decision trees are typically deterministic in both training and output, probability can be introduced at any level; for instance, bagging uses random data resampling during learning, and a decision tree can make stochastic predictions by sampling from class distributions within leaf nodes rather than selecting the majority class.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 3,
+      "title": "Basics of probability theory",
+      "summary": "This course assumes familiarity with core probability notation, where $P(A)$ denotes the likelihood of event $A$ and $P(A|B)$ represents conditional probability, which adjusts $A$'s likelihood based on known condition $B$. For instance, rolling a six is 1/6 generally, but becomes 1/5 if a one is excluded. Key rules include negation ($P(\\neg A) = 1 - P(A)$), the product rule for simultaneous events ($P(A \\land B) = P(A)P(B|A)$), and the sum rule for unions ($P(A \\lor B) = P(A) + P(B) - P(A \\land B)$).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Basics of probability theory",
+      "summary": "Two events are independent if their joint probability equals the product of their individual probabilities, meaning one event's occurrence does not affect the other. The rule of total probability calculates a global probability by summing conditional probabilities across mutually exclusive and exhaustive conditions, effectively acting as a weighted mean. Bayes' rule is fundamental in machine learning for both Bayesian learning and prediction methods like Naive Bayes, allowing the calculation of $P(A|B)$ using the reverse probability $P(B|A)$. While these rules are intuitive for discrete events, they apply to continuous variables by…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Bayes’ rule: example",
+      "summary": "Bayes' rule updates a prior probability to a posterior distribution using new evidence, illustrated by a lab test with 98% sensitivity and 97% specificity for a disease affecting 1% of the population. Although a positive test seems indicative, the calculated probability of actually being ill is only approximately 25%. This counterintuitive result occurs because the low prior prevalence means false positives from the large healthy majority outweigh true positives from the small diseased minority in the denominator.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 6,
+      "title": "Bayes’ rule in model learning",
+      "summary": "Bayes' rule extends from single predictions to model learning by updating prior beliefs about which models are likely after observing data, resulting in a distribution over possible models. When a single output is required, the Maximum A Posteriori (MAP) model is selected as the most probable hypothesis given the evidence. Mathematically, finding the MAP model involves maximizing the product of the prior probability and the likelihood of the data, effectively ignoring the constant denominator since it does not vary across hypotheses.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 7,
+      "title": "MAP model",
+      "summary": "The Maximum A Posteriori (MAP) model, denoted as $h_{MAP}$, identifies the hypothesis within a space $H$ that has the highest probability of being correct given observed data $D$. By applying Bayes' rule, this is calculated by maximizing the product of the likelihood $P(D|h)$ and the prior probability $P(h)$, since the evidence term $P(D)$ remains constant across all hypotheses. Consequently, finding the MAP estimate simplifies to determining which hypothesis maximizes $P(D|h)P(h)$.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Maximum likelihood (ML) model",
+      "summary": "The Maximum Likelihood (ML) model selects the hypothesis that makes the observed data most probable, assuming no prior reason to prefer one model over another. By treating the prior probability as constant across all hypotheses, it is dropped from the calculation, simplifying the formula to maximize only the likelihood $P(D|h)$. Unlike the MAP approach, which requires potentially subjective priors, ML ignores prior opinions and focuses solely on how well a model explains the data, making it computationally easier to calculate.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Using MAP / ML to describe existing",
+      "summary": "Least-squares linear regression, which minimizes the sum of squared vertical differences between predictions and observations, is mathematically equivalent to finding the maximum likelihood model under specific probabilistic assumptions. This equivalence holds when data are independent and identically distributed (i.i.d.) and the observed target $y$ equals the true function $f(x)$ plus Gaussian-distributed noise $\\epsilon \\sim N(0, \\sigma^2)$. Consequently, minimizing squared error directly answers the theoretical question of identifying the most likely model given that the noise follows a normal distribution.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Q&A: least squares regression",
+      "summary": "Least squares regression determines the best-fit function by minimizing the sum of squared vertical distances between observed values and predicted values along the Y-axis. For linear regression with one variable, this involves finding parameters $a$ and $b$ for the form $f(x) = ax + b$ that minimize $\\sum (y - (ax + b))^2$. This minimization criterion corresponds to maximizing the likelihood of the data under the assumption that errors follow a normal distribution.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Q&A: viewed as ML problem",
+      "summary": "Viewing Q&A as a machine learning problem assumes observations follow $y = f(x) + \\epsilon$ with Gaussian noise $\\epsilon \\sim N(0, \\sigma^2)$, meaning $y$ is normally distributed around $f(x)$. Maximizing the joint likelihood of the dataset requires minimizing the sum of squared differences between predictions and actual values because the exponential term in the normal distribution contains a negative sign. This derivation proves that the least-squares error criterion is mathematically equivalent to maximum likelihood estimation specifically under the condition of Gaussian noise.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Using MAP / ML to describe existing",
+      "summary": "The version space approach assumes deterministic concepts with no data noise, meaning a hypothesis either perfectly predicts an outcome or fails completely. Under these conditions, any hypothesis contradicting the data is assigned zero posterior probability, while hypotheses within the version space retain their original prior probabilities relative to one another. Consequently, the version space effectively represents the posterior distribution of all consistent hypotheses, scaled by a constant, without introducing new biases regarding which specific hypothesis is more likely.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Minimum description length (MDL)",
+      "summary": "Minimum Description Length (MDL) extends Occam's razor by defining the simplest hypothesis as the one with the shortest total description length, which combines the encoding of the hypothesis itself and the encoding of its exceptions or errors. This principle trades off model complexity against correctness: a simple model may require a long list of corrections for its mistakes, while a complex model has a longer initial description but fewer exceptions to encode. The optimal hypothesis minimizes the sum of these two lengths, ensuring the most efficient complete description of the…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 14,
+      "title": "MDL and MAP",
+      "summary": "Under an optimal encoding where message length derives from probability, minimizing description length (MDL) is mathematically equivalent to finding the Maximum A Posteriori (MAP) hypothesis. However, this equivalence relies on circular reasoning and does not justify practical claims that simpler models, like shorter decision trees, are inherently more probable. Practical encoding mechanisms for structures such as trees or neural networks differ significantly from optimal theoretical encodings, meaning a shorter practical description does not guarantee a higher probability of correctness.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Bayes optimal classifier",
+      "summary": "The Bayes optimal classifier (BOC) determines the most probable class for an instance by aggregating predictions across all hypotheses weighted by their posterior probabilities, rather than relying solely on the single most likely hypothesis. For example, if the most probable hypothesis predicts \"positive\" but less probable hypotheses collectively predict \"negative,\" the BOC correctly identifies \"negative\" as the optimal prediction. This method maximizes accuracy by summing $P(c|h)P(h|D)$ over all hypotheses to find the class with the highest total probability, though it is computationally expensive compared to simpler alternatives like the Gibbs…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Gibbs classifier",
+      "summary": "The Gibbs classifier approximates the computationally expensive Bayes Optimal Classifier (BOC) by randomly selecting a single hypothesis $h$ from the hypothesis space according to its posterior probability, rather than aggregating all hypotheses. Despite this simplification, the expected error of the Gibbs classifier is surprisingly bounded by twice the expected error of the BOC ($E[\\text{err}(\\text{Gibbs})] \\leq 2 E[\\text{err}(\\text{BOC})]$). This method offers a practical trade-off between computational cost and predictive performance.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Bayesian learning",
+      "summary": "Bayesian learning treats hypotheses as a family of functions with parameters θ, assigning a prior distribution over them and updating this distribution based on observed data. Predictions are made by integrating over all possible parameters, combining each hypothesis weighted by its probability, which mirrors the principle of Bayes optimal classification. Since the true prior is often unknown, practitioners typically select a computationally convenient \"conjugate prior,\" ensuring the posterior retains the same functional form (e.g., Gaussian) as the prior to simplify calculations.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 18,
+      "title": "The Naive Bayes classifier",
+      "summary": "The Naive Bayes classifier is a concrete, efficient probabilistic learning method that applies Bayes' rule under the simplifying assumption of conditional independence among predictive attributes within each class. This \"naive\" assumption enables the algorithm to run very fast, making it suitable for scenarios requiring rapid calculation despite limited computational time. Historically significant and still widely used today, its primary application includes email spam filtering, where it effectively handles standard classification tasks involving multiple attributes and classes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Bayes’ rule for classification",
+      "summary": "Bayes' rule for classification identifies the maximum a posteriori (MAP) class by maximizing the product of the prior probability $P(c)$ and the likelihood $P(x_1 \\dots x_n|c)$. While estimating the prior is straightforward via simple counting, calculating the joint likelihood for all attribute combinations fails in practice because the number of possible combinations grows exponentially. Consequently, training data is typically insufficient to observe every specific combination, leading to zero probability estimates that render the direct application of this rule ineffective without further assumptions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 20,
+      "title": "Naive Bayes assumption",
+      "summary": "The Naive Bayes assumption posits that attributes are conditionally independent given the class, allowing the joint probability to decompose into a product of individual attribute probabilities. This simplification makes estimating probabilities feasible, as illustrated by assuming an animal's color and weight are independent within a specific species like dogs. Although this assumption is often violated in reality, the classifier can still correctly identify the maximum a posteriori (MAP) class if the ranking of classes remains unchanged, even though the resulting probability estimates may become unrealistically extreme.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Naive Bayes learning algorithm",
+      "summary": "The Naive Bayes learning algorithm classifies instances by estimating the prior probability $P(c)$ and conditional probabilities $P(x_i|c)$ through simple frequency counts from the training data. While this approach yields relatively accurate classifications despite strong independence assumptions, it produces unreliable certainty estimates because predicted probabilities often cluster unrealistically near 0 or 1. The final prediction selects the class that maximizes the product of these estimated probabilities.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Estimating the probabilities",
+      "summary": "In Naive Bayes, if an attribute value never appears for a class, the estimated conditional probability becomes zero, which incorrectly forces the entire product of probabilities to zero regardless of other evidence. To prevent this overconfident conclusion that unseen events are impossible, the m-estimate is applied by incorporating a non-zero prior $q$ into the count-based calculation. This adjustment ensures that even unobserved attribute-class combinations retain a small, non-zero probability, allowing the classifier to function correctly despite sparse data.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Application: classifying text",
+      "summary": "Naive Bayes effectively classifies text into categories like spam or scientific topics by treating word occurrences as attributes while assuming position independence, meaning $P(\\text{word}_i = w \\mid c) = P(\\text{word}_j = w \\mid c)$ for all positions. Instead of tracking specific word locations, the method estimates $P(w \\mid c)$ by counting how often a word appears within a class relative to the total words in that class, often applying smoothing (m-estimate) to handle unseen vocabulary. Prediction involves multiplying these conditional probabilities for all words in a document to find the…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Algorithm",
+      "summary": "The Naïve Bayes text algorithm consists of a learning phase that builds a vocabulary and estimates class priors $P(c)$ alongside Laplace-smoothed conditional probabilities $P(w|c)$ to handle unseen words. During classification, the procedure filters an article to its known vocabulary and assigns it to the class maximizing the product of the prior and the individual word likelihoods. This approach relies on the assumption that word occurrences are conditionally independent given the class label.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Text classification",
+      "summary": "While Naive Bayes (NB) is no longer the state-of-the-art for general text classification, Support Vector Machines (SVMs) and deep learning approaches now achieve better results by moving beyond the \"bag of words\" assumption. However, NB remains a valuable tool in scenarios prioritizing high speed and energy efficiency over maximum accuracy, such as spam filtering.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Bayesian Belief Networks",
+      "summary": "Bayesian belief networks (or Bayesian networks) offer a middle ground between the intractable estimation of full joint probability distributions and the overly strong conditional independence assumptions of Naive Bayes. As a specific type of probabilistic graphical model, they allow for selective independence assumptions only where justified, rather than enforcing them universally. These models achieve this by factorizing high-dimensional joint distributions into products of lower-dimensional functions, which are significantly easier to learn while retaining more complex relationships than Naive Bayes permits.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 27,
+      "title": "PGMs",
+      "summary": "Probabilistic graphical models (PGMs) represent a joint probability distribution over many variables by factorizing it into a product of lower-dimensional functions, which simplifies learning compared to high-dimensional distributions. While Naive Bayes represents one specific factorization where all features depend only on the class, PGMs allow for more general structures indicated by graphs where nodes are variables and edges denote direct dependencies. In these directed graphs, an arrow from $v_1$ to $v_2$ identifies $v_1$ as a parent of $v_2$, with further downstream nodes considered descendants.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Bayesian network",
+      "summary": "A Bayesian network comprises a directed graph representing direct dependencies and conditional probability distributions (CPDs) for each node given its parents. The graph structure enforces that every node is conditionally independent of its non-descendants once its parents are known; specifically, fixing the parent variables renders other non-descendant variables irrelevant to the node's probability. This framework is illustrated by the alarm network, where an alarm's activation depends on burglary and earthquake events, which in turn may cause a neighbor to call.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 29,
+      "title": "Example: the “alarm” network",
+      "summary": "The \"alarm\" network models how burglaries (5% probability) and earthquakes (1%) cause an alarm, which in turn influences whether neighbors John and Mary call. While the alarm's activation depends on these causes, John and Mary are conditionally independent: knowing the alarm status means one neighbor's call does not affect the other's likelihood of calling. However, without fixing the alarm state, their calls become dependent because observing one call increases the probability of an alarm, thereby raising the chance the other also calls.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Network topology",
+      "summary": "Network topology often reflects direct causal influences, such as a burglary triggering an alarm, but this is not guaranteed. For any variable ordering, a valid Bayesian Network exists consistent with that order, though non-causal orderings can produce complex, unintuitive graphs where arrows do not represent causation. While the simplest structures typically align with causal models for easier interpretation, the graph's arrows fundamentally encode conditional independence relationships rather than implying specific causal mechanisms.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 31,
+      "title": "BN fully specifies a JPD",
+      "summary": "A Bayesian network fully specifies a joint probability distribution because its graph structure and conditional probability distributions uniquely define the factorization of any variable combination. By applying the standard product rule and leveraging conditional independence—where variables depend only on their parents rather than non-descendants—the complex joint probability decomposes into a product of local terms, such as $P(J|A)P(M|A)$ for conditionally independent nodes. This factorization allows calculating the probability of any specific state by simply multiplying these smaller, manageable conditional probabilities derived directly from the network.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 32,
+      "title": "Inference in BNs",
+      "summary": "Inference in Bayesian Networks involves deriving the conditional probability distribution $P(Y|X)$ for any subsets of nodes, where $X$ represents observed evidence and $Y$ represents query variables. This capability enables comprehensive probabilistic reasoning, allowing one to calculate the likelihood of any unobserved events given specific observations, such as determining the probability of an earthquake when Mary calls but John does not. While general inference algorithms are complex, this concept is foundational for updating beliefs across the network based on available data.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Inference in 2-node BN",
+      "summary": "Inference in a two-node Bayesian network with prior $P(A)$ and conditional $P(B|A)$ addresses four scenarios: looking up $P(B|a)$ when $A$ is known, applying the rule of total probability to find $P(B)$ when $A$ is unknown, using Bayes' rule for backward inference $P(A|b)$ when $B$ is observed, and retrieving $P(A)$ directly when $B$ is unknown. This simple structure allows calculating any probabilistic query between the two variables by reasoning forward or backward, serving as a foundation before complexity increases with additional nodes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 34,
+      "title": "Inference in 3-node BN",
+      "summary": "Inference in a 3-node Bayesian network (A → B → C) determines the posterior probability of the middle node B given evidence on both its parent A and child C. This process combines \"forward\" reasoning from A to B with \"backward\" reasoning from C to B, utilizing the chain rule to express P(B|a, c) as proportional to P(B|a)P(c|B). The final probability is obtained by normalizing this product over all possible states of B, effectively summing the joint probabilities in the denominator.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 35,
+      "title": "Inference: the general case",
+      "summary": "From a joint distribution $P(X_1, \\dots, X_n)$, one can derive any marginal distribution $P(X)$ or conditional distribution $P(Y|X)$ for subsets of variables. To find a marginal $P(X)$, \"sum out\" all variables not in $X$ by aggregating probabilities across their possible values; for example, calculating $P(A)$ involves summing over all combinations of $B$ and $C$. Conditional probabilities are then computed using the definition $P(Y|X) = P(X,Y) / P(X)$, allowing the calculation of any subset's probability given another by marginalizing irrelevant variables first.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 36,
+      "title": "The general case",
+      "summary": "Theoretically, it is possible to compute the probability distribution of any variable given any other, but in practice, this task is often computationally intractable because the problem is NP-complete. Consequently, exact calculation is frequently impossible for complex systems, necessitating the use of approximate methods such as Monte-Carlo simulations to estimate distributions based on observed evidence and unobserved variables.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 37,
+      "title": "Learning Bayesian networks",
+      "summary": "Learning Bayesian networks shifts focus from inference to estimating network parameters or structure. When the structure is fixed and all variables are observable, learning Conditional Probability Distributions (CPDs) is straightforward: simply count occurrences in the training data, analogous to Naive Bayes. However, if some variables are unobserved (hidden), the problem becomes significantly harder, resembling the training of neural networks with hidden layers; this requires iterative optimization methods like gradient descent or Expectation-Maximization (EM).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 38,
+      "title": "Learning Bayesian networks",
+      "summary": "Learning the structure of a Bayesian network is a significantly more difficult problem than learning its parameters. It is typically addressed through discrete search, where candidate structures are proposed and evaluated by learning their conditional probability tables to assess how well they fit the data. The process iteratively retains the best-fitting structure and generates new candidates based on it to optimize the network's overall performance.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 39,
+      "title": "Sample complexity",
+      "summary": "Sample complexity refers to the number of examples required to accurately estimate conditional probabilities in tabular forms, which grows exponentially with the number of parent variables $k$. While estimating a full joint probability distribution demands data exponential in the total number of variables, Bayesian networks reduce this requirement by factorizing the distribution based on local dependencies. Consequently, Naive Bayes requires significantly less data because its strong independence assumptions limit each node to only one parent variable, whereas general Bayesian networks depend on the largest number of parents in any single…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 40,
+      "title": "Generative vs. discriminative models",
+      "summary": "Generative models define the joint distribution $P(X,Y)$, capturing the likelihood of any combination of inputs $X$ and outputs $Y$, whereas discriminative models define only the conditional distribution $P(Y|X)$ to predict $Y$ given $X$. While the conditional distribution can be derived from the joint by dividing $P(X,Y)$ by the marginal probability $P(X)$, the reverse is not possible. Consequently, generative models contain more information about the data structure than discriminative models, which focus solely on the decision boundary between classes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 41,
+      "title": "Generative vs. discriminative models",
+      "summary": "Generative models learn the full joint distribution $P(X, Y)$, enabling data generation and derivation of any conditional probability, whereas discriminative models focus solely on fitting $P(Y|X)$ for prediction. Although discriminative models often perform better empirically when predicting $Y$ from $X$, Naive Bayes remains a generative model because its underlying formula defines the complete joint distribution, regardless of its use in classification tasks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 42,
+      "title": "Many other types of graphical models",
+      "summary": "Beyond Bayesian networks, which use directed graphs to represent factorizations into conditional probability distributions, several other graphical model types exist. These include Markov networks based on undirected graphs and factor graphs, which utilize a bipartite structure with distinct nodes for factors and variables. For sequential data, models such as Hidden Markov models, dynamic Bayesian networks, and conditional random fields are employed, while hierarchical structures can be efficiently represented using plates.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

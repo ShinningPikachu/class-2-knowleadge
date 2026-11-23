@@ -1,0 +1,640 @@
+{
+  "metadata": {
+    "source_file": "Lecture_03_Uninformed_search_2025_replacement_videos_Slides.pdf",
+    "created_at": "2026-11-21T23:22:04.637129+00:00",
+    "slide_count": 70,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Fundamentals of Artificial Intelligence",
+      "content": "Fundamentals of Artificial Intelligence Fundamentals of Artificial Intelligence Prof. Tias Guns Lecture 03, 2026-27 Search Based on the slides of CS188 @ Berkeley",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Content",
+      "content": "Content Search Problems Uninformed Search Methods Depth-First Search Breadth-First Search Uniform-Cost Search At the end of this chapter, you are ready to solve project P1’s Q1 and Q2!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Search Problems",
+      "content": "Search Problems",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Search Problems",
+      "content": "Search Problems A search problem consists of: A state space S An initial state s0 Actions A(s) in each state Transition model Result(s,a) A goal test G(s) s has no dots left Action cost c(s,a,s’) +1 per step; -10 food; -500 win; +500 die; -200 eat ghost A solution is an action sequence that reaches a goal state An optimal solution is a solution with minimal cost N E - 9 - 9",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Search Problems Are Models",
+      "content": "Search Problems Are Models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "What’s in a State Space?",
+      "content": "What’s in a State Space? Problem: Pathing States: (x,y) location Actions: NSEW Transition: update x,y value Goal test: is (x,y)=destination Problem: Eat-All-Dots States: {(x,y), dot Booleans} Actions: NSEW Transition: update x,y and possibly a dot Boolean Goal test: dots all false The world state includes every last detail of the environment A search state keeps only the details needed for planning (abstraction)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "State Space Sizes",
+      "content": "State Space Sizes World state: Agent positions: 120 Food count: 30 Ghost positions: 12 Agent facing: NSEW How many World states? 120x(230)x(122)x4 States for pathing? 120 States for eat-all-dots? 120x(230)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "State Space Graphs and Search Trees",
+      "content": "State Space Graphs and Search Trees",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "State Space Graphs",
+      "content": "State Space Graphs State space graph: A mathematical representation of a search problem Vertices are (abstracted) world configurations Edges represent transitions (labeled with actions) The goal test is a set of goal vertices (maybe only one) In a state space graph, each state occurs only once! We can rarely build this full graph in memory (it’s too big), but it’s a useful idea S E N N N N E N S E W N S E W E E S N N E E W E W E",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "State Space Graphs",
+      "content": "State Space Graphs State space graph: A mathematical representation of a search problem Vertices are (abstracted) world configurations Edges represent successors (action results) The goal test is a set of goal nodes (maybe only one) In a state space graph, each state occurs only once! We can rarely build this full graph in memory (it’s too big), but it’s a useful idea S G d b p q c e h a f r Tiny state space graph for a tiny search problem",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Search Trees",
+      "content": "Search Trees A search tree: A “what if” tree of plans and their outcomes The start state is the root node Children correspond to successors Nodes show states, but correspond to PLANS (=sequence of states) that achieve those states For most problems, we can never actually build the whole tree “E”, 1.0 “N”, 1.0 This is now / start Possible futures",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Search Trees through the State Space Graphs",
+      "content": "Search Trees through the State Space Graphs S a b d p a c e p h f r q q c G a q e p h f r q q c G a S G d b p q c e h a f r We construct the tree on demand – and we construct as little as possible. Pay attention: A search tree NODE (the red G →) will represent an entire PATH in the state space graph (← the red path) Search Tree State Space Graph",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> (sequence with one element: S) function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {<S>} (set with one element: the sequence <S>) function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "The expanding frontier",
+      "content": "The expanding frontier Node in search tree is path in state-space graph frontier / fringe: set of all nodes available for expansion node expansion: generating all successor nodes considering the available actions",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {<S>} function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {} node = <S> function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {} node = <S> node.STATE = S function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {} node = <S> node.STATE = S child-state = a function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {} node = <S> node.STATE = S child-state = a child-node = <S,a> function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {<S,a>} node = <S> node.STATE = S child-state = a child-node = <S,a> function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {<S,a>} node = <S> node.STATE = S child-state = b function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {<S,a>} node = <S> node.STATE = S child-state = b child-node = <S,b> function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {<S,a>,<S,b>} node = <S> node.STATE = S child-state = b child-node = <S,b> function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {<S,a>,<S,b>} function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {<S,b>} node = <S,a> function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: start-node = <S> frontier = {<S,b>} node = <S,a> node.STATE = a function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "On-demand tree search",
+      "content": "On-demand tree search S G b a Consider this 4-state graph: ... start-node = <S> frontier = {<S,b>} node = <S,a> node.STATE = a function TREE-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Quiz: State Space Graphs vs. Search Trees",
+      "content": "Quiz: State Space Graphs vs. Search Trees S G b a Consider this 4-state graph: How big is its search tree (from S)?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Quiz: State Space Graphs vs. Search Trees",
+      "content": "Quiz: State Space Graphs vs. Search Trees S G b a Consider this 4-state graph: Important: Those who don’t know history are doomed to repeat it! How big is its search tree (from S)? s b b G a a G a G b G … …",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "function GENERIC-SEARCH(problem) # return a solution or failure",
+      "content": "function GENERIC-SEARCH(problem) # return a solution or failure start-node := MAKE-NODE(problem.INITIAL-STATE()) frontier := set consisting of start-node closed-states := an empty set while not IS-EMPTY(frontier) do: node := select and remove an element from frontier if problem.IS-GOAL-STATE(node.STATE) then return node if node.STATE not in closed-states then add node.STATE to closed-states for child-state in problem.NEIGHBOR-STATES(node.STATE) do: child-node := MAKE-NODE(child-state, node) frontier := INSERT(child-node, frontier) return FAILURE On-demand tree search, with loop detection* * in the CS188 course (and project), they call this graph search because it works on any graph, while tree search only works on trees in earlier versions of this course (and Prof. De Raedt’s), this would be called ‘graph search with late goal checking and closed set loop breaking’ S G b a Verify its correctness on this case at home! start-node = <S>",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Generic Search",
+      "content": "Generic Search",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "Example: route-finding in Romania",
+      "content": "Example: route-finding in Romania",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "Example: Traveling in Romania",
+      "content": "Example: Traveling in Romania State space: Cities Initial state: Arad Actions: Go to adjacent city Transition model: Reach adjacent city Goal test: s = Bucharest? Action cost: Road distance from s to s’ Solution?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "Creating the search tree",
+      "content": "Creating the search tree frontier",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "Creating the search tree",
+      "content": "Creating the search tree frontier explored",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "Creating the search tree",
+      "content": "Creating the search tree frontier explored",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "Key concepts",
+      "content": "Key concepts frontier / fringe: set of all nodes available for expansion node expansion: generating all successor nodes considering the available actions search strategy: defines which node is expanded next ^^ main question!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "Content",
+      "content": "Content Search Problems Uninformed Search Methods Depth-First Search Breadth-First Search Uniform-Cost Search",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 41,
+      "title": "Depth-First Search",
+      "content": "Depth-First Search",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 42,
+      "title": "Depth-First Search",
+      "content": "Depth-First Search S a b d p a c e p h f r q q c G a q e p h f r q q c G a S G d b p q c e h a f r q p h f d b a c e r Strategy: expand a deepest node first",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 43,
+      "title": "Depth-First Search",
+      "content": "Depth-First Search FRONTIER with LIFO = Last-in-first-out: If the list of paths on the frontier is [AB,AC,AD] then pop the last: AD Paths that extend AD are added at the end of the list (after AC). Hence AB is only selected when all paths from AC have been explored. Loop breaking (generic/graph search) standard and very important!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 44,
+      "title": "Search Algorithm Properties",
+      "content": "Search Algorithm Properties",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 45,
+      "title": "Search Algorithm Properties",
+      "content": "Search Algorithm Properties Complete: Guaranteed to find a solution if one exists? Optimal: Guaranteed to find the least cost path? Time complexity? Space complexity? Cartoon of search tree: b is the branching factor m is the maximum depth solutions at various depths Number of nodes in entire tree? 1 + b + b2 + … + bm = O(bm) … b 1 node b nodes b2 nodes bm nodes m tiers New to Big-Oh notation? Check out the Background Material on toledo!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 46,
+      "title": "Depth-First Search (DFS) Properties",
+      "content": "Depth-First Search (DFS) Properties … b 1 node b nodes b2 nodes bm nodes m tiers What nodes does DFS expand? Some left prefix of the tree down to depth m. Could process the whole tree! If m is finite, takes time O(bm) How much space does the frontier take? Only has siblings on path to root, so O(bm) Is it complete? m could be infinite preventing cycles may help Is it optimal? No, it finds the “leftmost” solution, regardless of depth or cost",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 47,
+      "title": "Breadth-First Search",
+      "content": "Breadth-First Search",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 48,
+      "title": "Breadth-First Search",
+      "content": "Breadth-First Search S a b d p a c e p h f r q q c G a q e p h f r q q c G a S G d b p q c e h a f r Search Tiers Strategy: expand a shallowest node first",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 49,
+      "title": "Breadth-First Search",
+      "content": "Breadth-First Search FRONTIER with FIFO = First-in-first-out, we work with a queue: IF the list of paths on the frontier is [AB,AC,AD] then pop the first: AB. Paths that extend AB are added to the back of the frontier (behind AD). Hence AC is immediately selected afterwards. Alternative implementation (P1 Project): Always select the node at the end of the list (`pop()`) Insert by adding node at the beginning of the list (`insert(0, item)`)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 50,
+      "title": "Breadth-First Search (BFS) Properties",
+      "content": "Breadth-First Search (BFS) Properties What nodes does BFS expand? Processes all nodes above shallowest solution Let depth of shallowest solution be s Search takes time O(bs) How much space does the frontier take? Has roughly the last tier, so O(bs) Is it complete? s must be finite if a solution exists, so yes! Is it optimal? If costs are equal (e.g., 1) … b 1 node b nodes b2 nodes bm nodes s tiers bs nodes",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 51,
+      "title": "Quiz: DFS vs BFS",
+      "content": "Quiz: DFS vs BFS",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 52,
+      "title": "Example: Maze Water DFS/BFS (part 1)",
+      "content": "Example: Maze Water DFS/BFS (part 1) Green = start Red = goal White dot = expanded",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 53,
+      "title": "Example: Maze Water DFS/BFS (part 2)",
+      "content": "Example: Maze Water DFS/BFS (part 2) Green = start Red = goal White dot = expanded",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 54,
+      "title": "Question: DFS vs BFS",
+      "content": "Question: DFS vs BFS When will BFS outperform DFS? When will DFS outperform BFS?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 55,
+      "title": "BFS vs DFS",
+      "content": "BFS vs DFS Breadth-first search is useful when space is not a problem you want a solution containing the fewest arcs. Memory is usually the bottleneck for BFS. … b 1 node b nodes b2 nodes bm nodes m tiers",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 56,
+      "title": "BFS vs DFS",
+      "content": "BFS vs DFS Breadth-first search is useful when space is not a problem you want a solution containing the fewest arcs. Depth-first search is useful when space is restricted many solutions exist, solutions are long … b 1 node b nodes b2 nodes bm nodes m tiers",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 57,
+      "title": "Best of both?",
+      "content": "Best of both? … b Iterative Deepening Idea: get DFS’s space advantage with BFS’s time / shallow-solution advantages Run a DFS with depth limit 1. If no solution… Run a DFS with depth limit 2. If no solution… Run a DFS with depth limit 3. ….. Isn’t that wastefully redundant? Generally most work happens in the lowest level searched, so not so bad!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 58,
+      "title": "Iterative Deepening Properties",
+      "content": "Iterative Deepening Properties Which solutions will ID find ? The same as breadth first. Space complexity - how much space does the frontier take? The same as DFS (but only to the level of the first solution), thus O(bs) Is it complete? s must be finite if a solution exists, so yes! just like BFS Is it optimal? Only if costs are all 1 (more on costs later) just like BFS s tiers … b",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 59,
+      "title": "Iterative Deepening Properties",
+      "content": "Iterative Deepening Properties Time complexity - how much time does ID take? ID: O(bs) BFS: O(bs) Asymptotically the same complexity as BFS, one can show that it is a factor worse ID combines the advantages of BFS with those of DFS memory efficient (DFS) complete, optimal, and time complexity of BFS Often good in practice … b b=10, s=5 -> 11% more time",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 60,
+      "title": "Uniform Cost Search",
+      "content": "Uniform Cost Search",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 61,
+      "title": "Costs?",
+      "content": "Costs? State space: Cities Initial state: Arad Actions: Go to adjacent city Transition model: Reach adjacent city Goal test: s = Bucharest? Action cost: Road distance from s to s’ Solution? BFS finds the shortest path in terms of number of actions. It does not find the least-cost path.",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 62,
+      "title": "Uniform Cost Search",
+      "content": "Uniform Cost Search S a b d p a c e p h f r q q c G a q e p h f r q q c G a g(n) = cost from root to n Strategy: expand lowest g(n) Frontier is a priority queue sorted by g(n) S G d b p q c e h a f r 3 9 1 16 4 11 5 7 13 8 10 11 17 11 0 6 3 9 1 1 2 8 8 2 15 1 2 Cost contours 2",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 63,
+      "title": "The One Queue",
+      "content": "The One Queue All these search algorithms are the same except for frontier strategies DFS: Frontier is a Stack BFS: Frontier is a Queue UCS: Frontier is a PriorityQueue Can even code one implementation that takes a variable queuing object",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 64,
+      "title": "Uniform Cost Search (UCS) Properties",
+      "content": "… Uniform Cost Search (UCS) Properties What nodes does UCS expand? Processes all nodes with cost less than cheapest solution! If that solution costs C* and arcs cost at least e , then the “effective depth” is roughly C*/e Takes time O(bC*/e) (exponential in effective depth) How much space does the frontier take? Has roughly the last tier, so O(bC*/e) Is it complete? Assuming C* is finite and e > 0, yes! Is it optimal? Yes! (Proof next lecture via A*) b C*/e “tiers” g <= 3 g <= 2 g <= 1",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 65,
+      "title": "Video of Demo Maze with Deep/Shallow Water --- BFS or UCS? (part 1)",
+      "content": "Video of Demo Maze with Deep/Shallow Water --- BFS or UCS? (part 1) Light blue (shallow water) = cost 1 Dark blue (deep water) = cost 2",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 66,
+      "title": "Video of Demo Maze with Deep/Shallow Water --- BFS or UCS? (part 2)",
+      "content": "Video of Demo Maze with Deep/Shallow Water --- BFS or UCS? (part 2)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 67,
+      "title": "Relationships UCS – Dijkstra?",
+      "content": "Relationships UCS – Dijkstra? Dijkstra is a fundamental CS algorithm for computing the shortest path from a source node to all other nodes Conceptually very similar, with subtle differences: 1) Dijkstra implementations often assume a finite graph where all nodes are known up front. UCS discovers and adds nodes on the fly, and can handle infinite state-spaces (=graphs). 3) Textbook Dijkstra implementations only add a graph vertex to the queue (Q), while UCS adds the path to the queue. This means UCS can return the path when found (Dijkstra requires postprocessing for this), but it also means UCS must do loop breaking with a separate ‘closed’ set. 2) Generic Dijkstra does not have a ‘goal’. It does not compute shortest path to a goal node like UCS, but to all nodes in the finite graph.",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 68,
+      "title": "Summary",
+      "content": "Summary Assume known, discrete, observable, deterministic, static environment Search problems defined by S, s0, A(s), Result(s,a), G(s), c(s,a,s’) Choosing the right state representation is key A general search algorithm can be used to explore any state-space The difference is which node on the frontier to explore next! You now know everything to get started on project P1! Search algorithms are judged on the basis of: Completeness, optimality, time complexity and space complexity",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 69,
+      "title": "Bonus Search Algo Summary",
+      "content": "Bonus Search Algo Summary",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 70,
+      "title": "Up next: Informed Search",
+      "content": "Up next: Informed Search Uninformed Search DFS BFS UCS ▪Informed Search (Heuristics) ▪Greedy Search ▪A* Search",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

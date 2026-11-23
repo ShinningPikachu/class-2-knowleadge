@@ -1,0 +1,3545 @@
+{
+  "metadata": {
+    "paragraph_count": 64,
+    "method_counts": {
+      "semantic": 64
+    },
+    "semantic_threshold": 0.2,
+    "alignment_version": 2,
+    "strategy": "monotonic_semantic_with_spoken_anchors"
+  },
+  "paragraph_alignment": [
+    {
+      "paragraph_id": 1,
+      "slide": 30,
+      "start": 0.59,
+      "end": 30.03,
+      "start_time": "00:00:01",
+      "end_time": "00:00:30",
+      "confidence": 0.7738,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 2,
+      "slide": 30,
+      "start": 34.3,
+      "end": 43.72,
+      "start_time": "00:00:34",
+      "end_time": "00:00:44",
+      "confidence": 0.622,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 3,
+      "slide": 31,
+      "start": 48.91,
+      "end": 108.49,
+      "start_time": "00:00:49",
+      "end_time": "00:01:48",
+      "confidence": 0.6499,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 6,
+      "slide": 31,
+      "start": 122.59,
+      "end": 142.63,
+      "start_time": "00:02:03",
+      "end_time": "00:02:23",
+      "confidence": 0.5952,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 7,
+      "slide": 31,
+      "start": 149.5,
+      "end": 163.78,
+      "start_time": "00:02:30",
+      "end_time": "00:02:44",
+      "confidence": 0.5117,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 8,
+      "slide": 31,
+      "start": 168.8,
+      "end": 193.04,
+      "start_time": "00:02:49",
+      "end_time": "00:03:13",
+      "confidence": 0.6015,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 9,
+      "slide": 32,
+      "start": 199.49,
+      "end": 257.39,
+      "start_time": "00:03:19",
+      "end_time": "00:04:17",
+      "confidence": 0.7498,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 10,
+      "slide": 32,
+      "start": 257.65,
+      "end": 280.61,
+      "start_time": "00:04:18",
+      "end_time": "00:04:41",
+      "confidence": 0.7274,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 11,
+      "slide": 32,
+      "start": 283.86,
+      "end": 343.26,
+      "start_time": "00:04:44",
+      "end_time": "00:05:43",
+      "confidence": 0.6206,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 12,
+      "slide": 32,
+      "start": 343.26,
+      "end": 406.63,
+      "start_time": "00:05:43",
+      "end_time": "00:06:47",
+      "confidence": 0.748,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 13,
+      "slide": 35,
+      "start": 406.63,
+      "end": 483.94,
+      "start_time": "00:06:47",
+      "end_time": "00:08:04",
+      "confidence": 0.7321,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 14,
+      "slide": 35,
+      "start": 483.94,
+      "end": 551.83,
+      "start_time": "00:08:04",
+      "end_time": "00:09:12",
+      "confidence": 0.7627,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 15,
+      "slide": 35,
+      "start": 551.83,
+      "end": 618.11,
+      "start_time": "00:09:12",
+      "end_time": "00:10:18",
+      "confidence": 0.8005,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 16,
+      "slide": 39,
+      "start": 618.11,
+      "end": 670.31,
+      "start_time": "00:10:18",
+      "end_time": "00:11:10",
+      "confidence": 0.7559,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 17,
+      "slide": 40,
+      "start": 670.31,
+      "end": 723.81,
+      "start_time": "00:11:10",
+      "end_time": "00:12:04",
+      "confidence": 0.762,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 18,
+      "slide": 42,
+      "start": 723.81,
+      "end": 787.72,
+      "start_time": "00:12:04",
+      "end_time": "00:13:08",
+      "confidence": 0.7877,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 19,
+      "slide": 43,
+      "start": 787.72,
+      "end": 855.55,
+      "start_time": "00:13:08",
+      "end_time": "00:14:16",
+      "confidence": 0.7303,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 20,
+      "slide": 43,
+      "start": 855.55,
+      "end": 925.5,
+      "start_time": "00:14:16",
+      "end_time": "00:15:26",
+      "confidence": 0.7522,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 21,
+      "slide": 43,
+      "start": 925.5,
+      "end": 989.34,
+      "start_time": "00:15:26",
+      "end_time": "00:16:29",
+      "confidence": 0.7747,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 22,
+      "slide": 45,
+      "start": 989.34,
+      "end": 1044.2,
+      "start_time": "00:16:29",
+      "end_time": "00:17:24",
+      "confidence": 0.7664,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 23,
+      "slide": 45,
+      "start": 1044.2,
+      "end": 1115.57,
+      "start_time": "00:17:24",
+      "end_time": "00:18:36",
+      "confidence": 0.7934,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 24,
+      "slide": 45,
+      "start": 1115.57,
+      "end": 1190.47,
+      "start_time": "00:18:36",
+      "end_time": "00:19:50",
+      "confidence": 0.7088,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 25,
+      "slide": 45,
+      "start": 1190.47,
+      "end": 1249.47,
+      "start_time": "00:19:50",
+      "end_time": "00:20:49",
+      "confidence": 0.772,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 26,
+      "slide": 45,
+      "start": 1249.47,
+      "end": 1317.39,
+      "start_time": "00:20:49",
+      "end_time": "00:21:57",
+      "confidence": 0.7946,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 27,
+      "slide": 45,
+      "start": 1317.39,
+      "end": 1381.24,
+      "start_time": "00:21:57",
+      "end_time": "00:23:01",
+      "confidence": 0.7467,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 29,
+      "slide": 45,
+      "start": 1464.4,
+      "end": 1536.02,
+      "start_time": "00:24:24",
+      "end_time": "00:25:36",
+      "confidence": 0.7693,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 30,
+      "slide": 46,
+      "start": 1536.02,
+      "end": 1607.46,
+      "start_time": "00:25:36",
+      "end_time": "00:26:47",
+      "confidence": 0.773,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 31,
+      "slide": 46,
+      "start": 1607.46,
+      "end": 1674.83,
+      "start_time": "00:26:47",
+      "end_time": "00:27:55",
+      "confidence": 0.785,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 32,
+      "slide": 46,
+      "start": 1674.83,
+      "end": 1776.52,
+      "start_time": "00:27:55",
+      "end_time": "00:29:37",
+      "confidence": 0.7645,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 35,
+      "slide": 46,
+      "start": 1851.35,
+      "end": 1921.07,
+      "start_time": "00:30:51",
+      "end_time": "00:32:01",
+      "confidence": 0.7409,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 36,
+      "slide": 46,
+      "start": 1921.37,
+      "end": 1982.94,
+      "start_time": "00:32:01",
+      "end_time": "00:33:03",
+      "confidence": 0.7095,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 37,
+      "slide": 46,
+      "start": 1983.36,
+      "end": 1986.76,
+      "start_time": "00:33:03",
+      "end_time": "00:33:07",
+      "confidence": 0.4155,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 38,
+      "slide": 48,
+      "start": 1999.48,
+      "end": 2072.77,
+      "start_time": "00:33:19",
+      "end_time": "00:34:33",
+      "confidence": 0.823,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 39,
+      "slide": 48,
+      "start": 2072.91,
+      "end": 2142.82,
+      "start_time": "00:34:33",
+      "end_time": "00:35:43",
+      "confidence": 0.7316,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 41,
+      "slide": 50,
+      "start": 2206.95,
+      "end": 2273.95,
+      "start_time": "00:36:47",
+      "end_time": "00:37:54",
+      "confidence": 0.7488,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 42,
+      "slide": 50,
+      "start": 2273.95,
+      "end": 2343.44,
+      "start_time": "00:37:54",
+      "end_time": "00:39:03",
+      "confidence": 0.7551,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 43,
+      "slide": 50,
+      "start": 2343.44,
+      "end": 2415.74,
+      "start_time": "00:39:03",
+      "end_time": "00:40:16",
+      "confidence": 0.7973,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 44,
+      "slide": 50,
+      "start": 2415.74,
+      "end": 2480.41,
+      "start_time": "00:40:16",
+      "end_time": "00:41:20",
+      "confidence": 0.7799,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 45,
+      "slide": 56,
+      "start": 2480.41,
+      "end": 2545.99,
+      "start_time": "00:41:20",
+      "end_time": "00:42:26",
+      "confidence": 0.7743,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 46,
+      "slide": 56,
+      "start": 2545.99,
+      "end": 2607.9,
+      "start_time": "00:42:26",
+      "end_time": "00:43:28",
+      "confidence": 0.7601,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 47,
+      "slide": 57,
+      "start": 2607.9,
+      "end": 2665.9,
+      "start_time": "00:43:28",
+      "end_time": "00:44:26",
+      "confidence": 0.7839,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 48,
+      "slide": 57,
+      "start": 2665.9,
+      "end": 2726.5,
+      "start_time": "00:44:26",
+      "end_time": "00:45:26",
+      "confidence": 0.7756,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 49,
+      "slide": 57,
+      "start": 2726.5,
+      "end": 2788.2,
+      "start_time": "00:45:26",
+      "end_time": "00:46:28",
+      "confidence": 0.7936,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 50,
+      "slide": 58,
+      "start": 2788.2,
+      "end": 2847.96,
+      "start_time": "00:46:28",
+      "end_time": "00:47:28",
+      "confidence": 0.8583,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 51,
+      "slide": 58,
+      "start": 2847.96,
+      "end": 2915.72,
+      "start_time": "00:47:28",
+      "end_time": "00:48:36",
+      "confidence": 0.799,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 54,
+      "slide": 62,
+      "start": 3054.55,
+      "end": 3116.87,
+      "start_time": "00:50:55",
+      "end_time": "00:51:57",
+      "confidence": 0.728,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 55,
+      "slide": 62,
+      "start": 3116.87,
+      "end": 3183.01,
+      "start_time": "00:51:57",
+      "end_time": "00:53:03",
+      "confidence": 0.7364,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 56,
+      "slide": 62,
+      "start": 3183.01,
+      "end": 3250.42,
+      "start_time": "00:53:03",
+      "end_time": "00:54:10",
+      "confidence": 0.7874,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 57,
+      "slide": 64,
+      "start": 3250.42,
+      "end": 3308.0,
+      "start_time": "00:54:10",
+      "end_time": "00:55:08",
+      "confidence": 0.7164,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 58,
+      "slide": 64,
+      "start": 3308.0,
+      "end": 3366.25,
+      "start_time": "00:55:08",
+      "end_time": "00:56:06",
+      "confidence": 0.7443,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 59,
+      "slide": 64,
+      "start": 3367.13,
+      "end": 3427.32,
+      "start_time": "00:56:07",
+      "end_time": "00:57:07",
+      "confidence": 0.7792,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 60,
+      "slide": 64,
+      "start": 3427.32,
+      "end": 3440.58,
+      "start_time": "00:57:07",
+      "end_time": "00:57:21",
+      "confidence": 0.752,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 62,
+      "slide": 64,
+      "start": 3453.64,
+      "end": 3509.18,
+      "start_time": "00:57:34",
+      "end_time": "00:58:29",
+      "confidence": 0.6556,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 64,
+      "slide": 64,
+      "start": 3519.39,
+      "end": 3549.72,
+      "start_time": "00:58:39",
+      "end_time": "00:59:10",
+      "confidence": 0.6474,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 65,
+      "slide": 64,
+      "start": 3555.06,
+      "end": 3573.34,
+      "start_time": "00:59:15",
+      "end_time": "00:59:33",
+      "confidence": 0.6479,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 67,
+      "slide": 64,
+      "start": 3605.92,
+      "end": 3681.94,
+      "start_time": "01:00:06",
+      "end_time": "01:01:22",
+      "confidence": 0.6277,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 68,
+      "slide": 64,
+      "start": 3681.94,
+      "end": 3760.58,
+      "start_time": "01:01:22",
+      "end_time": "01:02:41",
+      "confidence": 0.7968,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 69,
+      "slide": 64,
+      "start": 3760.58,
+      "end": 3817.76,
+      "start_time": "01:02:41",
+      "end_time": "01:03:38",
+      "confidence": 0.8018,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 70,
+      "slide": 64,
+      "start": 3817.76,
+      "end": 3887.46,
+      "start_time": "01:03:38",
+      "end_time": "01:04:47",
+      "confidence": 0.808,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 71,
+      "slide": 67,
+      "start": 3887.46,
+      "end": 3949.96,
+      "start_time": "01:04:47",
+      "end_time": "01:05:50",
+      "confidence": 0.815,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 72,
+      "slide": 67,
+      "start": 3949.96,
+      "end": 4004.64,
+      "start_time": "01:05:50",
+      "end_time": "01:06:45",
+      "confidence": 0.7662,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 73,
+      "slide": 67,
+      "start": 4004.64,
+      "end": 4067.52,
+      "start_time": "01:06:45",
+      "end_time": "01:07:48",
+      "confidence": 0.7372,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 74,
+      "slide": 67,
+      "start": 4067.52,
+      "end": 4127.36,
+      "start_time": "01:07:48",
+      "end_time": "01:08:47",
+      "confidence": 0.8025,
+      "method": "semantic"
+    },
+    {
+      "paragraph_id": 75,
+      "slide": 68,
+      "start": 4127.36,
+      "end": 4189.7,
+      "start_time": "01:08:47",
+      "end_time": "01:09:50",
+      "confidence": 0.8169,
+      "method": "semantic"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 2,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 3,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 4,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 5,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 6,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 7,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 8,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 9,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 10,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 11,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 12,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 13,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 14,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 15,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 16,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 17,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 18,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 19,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 20,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 21,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 22,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 23,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 24,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 25,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 26,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 27,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 28,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 29,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 30,
+      "slide_time": "00:00:01",
+      "paragraph_ids": [
+        1,
+        2
+      ],
+      "paragraphs": [
+        {
+          "id": 1,
+          "start": 0.59,
+          "end": 30.03,
+          "start_time": "00:00:01",
+          "end_time": "00:00:30",
+          "text": "Alright, so that's on-demand tree search. The key principle is to have this frontier data structure. Now, consider the four-state graph that the example was exemplified on. If you would continue doing this search algorithm, how big would the search tree become? So there are four states. What's the depth of this search tree, or how big would it become? Anybody has any idea?",
+          "segment_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "alignment": {
+            "paragraph_id": 1,
+            "slide": 30,
+            "start": 0.59,
+            "end": 30.03,
+            "start_time": "00:00:01",
+            "end_time": "00:00:30",
+            "confidence": 0.7738,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 2,
+          "start": 34.3,
+          "end": 43.72,
+          "start_time": "00:00:34",
+          "end_time": "00:00:44",
+          "text": "Yes? Depth 2, you mean? So that would be, for example, S-A-G or S-B-G, I guess.",
+          "segment_ids": [
+            8,
+            9,
+            10
+          ],
+          "alignment": {
+            "paragraph_id": 2,
+            "slide": 30,
+            "start": 34.3,
+            "end": 43.72,
+            "start_time": "00:00:34",
+            "end_time": "00:00:44",
+            "confidence": 0.622,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "slide_time": "00:00:49",
+      "paragraph_ids": [
+        3,
+        6,
+        7,
+        8
+      ],
+      "paragraphs": [
+        {
+          "id": 3,
+          "start": 48.91,
+          "end": 108.49,
+          "start_time": "00:00:49",
+          "end_time": "00:01:48",
+          "text": "Yes, there is a loop. And so what would actually happen? The answer is infinite because of the loop. So we would start in S, and this one would have two children, right? A and B. We've seen that in the example. And then we would take A, and we would expand its two children. And imagine that the order would be that it first adds B, and then it adds G, right? Then it would take... okay, I didn't explain how it would take it. But if it would take this one, then it would add A here and G here. And then it would continue expanding B, adding A-G, A, adding B-G. And so it could get trapped; the search tree itself. If you would want to exhaustively enumerate it, it would actually be infinitely long because you can keep expanding this one and this one, and this one will generate A again.",
+          "segment_ids": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "alignment": {
+            "paragraph_id": 3,
+            "slide": 31,
+            "start": 48.91,
+            "end": 108.49,
+            "start_time": "00:00:49",
+            "end_time": "00:01:48",
+            "confidence": 0.6499,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 6,
+          "start": 122.59,
+          "end": 142.63,
+          "start_time": "00:02:03",
+          "end_time": "00:02:23",
+          "text": "Whether the goal is there? Yes. So in this case, it could be sufficient to check whether the other one. So that's called an early goal check. There are some intricacies with that. And it would not solve; it would not work for any infinite tree. So we want to fix this, right? So that's already a good direction to think in. You also had a comment?",
+          "segment_ids": [
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "alignment": {
+            "paragraph_id": 6,
+            "slide": 31,
+            "start": 122.59,
+            "end": 142.63,
+            "start_time": "00:02:03",
+            "end_time": "00:02:23",
+            "confidence": 0.5952,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 7,
+          "start": 149.5,
+          "end": 163.78,
+          "start_time": "00:02:30",
+          "end_time": "00:02:44",
+          "text": "Yes. So in this case, if we would check that on our frontier, one of them has the goal, then perhaps we could jump to it. And so that's the early goal check. When we go to optimality, that becomes tricky. Is there another thing that we could do to avoid? Yes.",
+          "segment_ids": [
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "alignment": {
+            "paragraph_id": 7,
+            "slide": 31,
+            "start": 149.5,
+            "end": 163.78,
+            "start_time": "00:02:30",
+            "end_time": "00:02:44",
+            "confidence": 0.5117,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 8,
+          "start": 168.8,
+          "end": 193.04,
+          "start_time": "00:02:49",
+          "end_time": "00:03:13",
+          "text": "Yes, indeed. And so there is a loop. And the loop actually becomes a problem if you look at this one. It only becomes a problem here because we're revisiting A. So if we could somehow keep track of the states that we visited and at this point not keep expanding it and detect that we're in the loop, then that could be a solution. Was there another comment? Another remark? No. Okay. So that's exactly. Yes.",
+          "segment_ids": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "alignment": {
+            "paragraph_id": 8,
+            "slide": 31,
+            "start": 168.8,
+            "end": 193.04,
+            "start_time": "00:02:49",
+            "end_time": "00:03:13",
+            "confidence": 0.6015,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "slide_time": "00:03:19",
+      "paragraph_ids": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "paragraphs": [
+        {
+          "id": 9,
+          "start": 199.49,
+          "end": 257.39,
+          "start_time": "00:03:19",
+          "end_time": "00:04:17",
+          "text": "If you would use a queue, if you would do breadth-first search, then you would explore depth by depth, right? And then if there is a solution, then you would not have this problem. Yes. But if there is no solution, then you would not be able to find it. So even in breadth-first search, it's a good thing, and we'll come back to this, but even in breadth-first search, there's actually, to prove that there is no solution, you want to do loop breaking. Yeah. Okay. So how do we do the loop breaking? And with loop detection, loop breaking, it has many names. Graph search with late goal checking and closed set loop breaking is one of them. Okay. But so the... okay, so what are we going to add? We're going to add a new data structure called closed states, and this is a set of states that we have already expanded once, right? And then we know that if we're there again...",
+          "segment_ids": [
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ],
+          "alignment": {
+            "paragraph_id": 9,
+            "slide": 32,
+            "start": 199.49,
+            "end": 257.39,
+            "start_time": "00:03:19",
+            "end_time": "00:04:17",
+            "confidence": 0.7498,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 10,
+          "start": 257.65,
+          "end": 280.61,
+          "start_time": "00:04:18",
+          "end_time": "00:04:41",
+          "text": "...we don't have to expand it anymore because we've already expanded it once, so we know that somewhere on the frontier, its children are. Okay. So closed set, a set of states that we have expanded before. Okay, so this is the generic search algorithm. I guess I had some reason to... why am I not showing the search algorithm?",
+          "segment_ids": [
+            82,
+            83,
+            84,
+            85,
+            86,
+            87
+          ],
+          "alignment": {
+            "paragraph_id": 10,
+            "slide": 32,
+            "start": 257.65,
+            "end": 280.61,
+            "start_time": "00:04:18",
+            "end_time": "00:04:41",
+            "confidence": 0.7274,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 11,
+          "start": 283.86,
+          "end": 343.26,
+          "start_time": "00:04:44",
+          "end_time": "00:05:43",
+          "text": "Ah, okay, this is it. I don't step through it step by step. Yes, sorry for that confusion for a minute. So this is an excellent exercise for you to do at home. And so given this algorithm, verify that it is now actually correct and that it will not generate one of the states twice. I'll quickly run this. Okay. I'll quickly walk you over through it, but it's something... okay, I wrote it here. It's something that I very much invite you to do. And so the closed set states will be this set. We will still start with our frontier. This is all the same. This is all the same as well. But here is where the first change happens. So if our node is not... the final state in that node is not a goal state, then we will first check: have I expanded? Have I expanded that state before, right? And only if I have not expanded that state before, if node state is not in closed states...",
+          "segment_ids": [
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108
+          ],
+          "alignment": {
+            "paragraph_id": 11,
+            "slide": 32,
+            "start": 283.86,
+            "end": 343.26,
+            "start_time": "00:04:44",
+            "end_time": "00:05:43",
+            "confidence": 0.6206,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 12,
+          "start": 343.26,
+          "end": 406.63,
+          "start_time": "00:05:43",
+          "end_time": "00:06:47",
+          "text": "...only in that case will I expand it. If I would have expanded before, we would just go to the next element on the frontier. We're just going to step through. If it's not in the closed states yet, we will first add it to this set of expanded states, of closed states, and then this one is again the same as before. All right. So please verify this on the example at home. All right. So that's okay. So this is a generic search algorithm, right? And what we haven't decided yet is which nodes we're going to choose, right? And depending on which nodes we choose, we actually get different fundamental algorithms in computer science. Okay, so here's another slightly larger example instead of the four-node graph. So this is a city. This is a city in Romania. Our start node is Arad, and we want to go to Bucharest, right? So we would have to... and these are, for example, train lines or whatever.",
+          "segment_ids": [
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129
+          ],
+          "alignment": {
+            "paragraph_id": 12,
+            "slide": 32,
+            "start": 343.26,
+            "end": 406.63,
+            "start_time": "00:05:43",
+            "end_time": "00:06:47",
+            "confidence": 0.748,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 34,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 35,
+      "slide_time": "00:06:47",
+      "paragraph_ids": [
+        13,
+        14,
+        15
+      ],
+      "paragraphs": [
+        {
+          "id": 13,
+          "start": 406.63,
+          "end": 483.94,
+          "start_time": "00:06:47",
+          "end_time": "00:08:04",
+          "text": "And so you would have to search this graph to find a path from Arad to Bucharest. So how would we represent this route-finding problem as a search problem in the formalism that we've seen? That means that we have to define each of these things. The first thing is the state space. What is the information that we need to represent the state of the world of our agent in its what-if analysis? Any suggestions? Any thoughts? And so our agent is going to reason about finding that path. What does it need to know? Yes? Yeah, the distances, those are actually the costs. So just the representation of the world. And so I said that this is this. This is the start state. So how do we represent the start state? And especially, this is the goal state. So our goal test will receive a state, some information as input, and then it will need to be able to verify: am I in the goal state, yes or no?",
+          "segment_ids": [
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148
+          ],
+          "alignment": {
+            "paragraph_id": 13,
+            "slide": 35,
+            "start": 406.63,
+            "end": 483.94,
+            "start_time": "00:06:47",
+            "end_time": "00:08:04",
+            "confidence": 0.7321,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 14,
+          "start": 483.94,
+          "end": 551.83,
+          "start_time": "00:08:04",
+          "end_time": "00:09:12",
+          "text": "So what kind of information do we need in this state? Yes? The nodes and the edges, actually. Just the city name itself is enough. So each of the nodes, that will be the state. That will be our agent is now in Arad, for example, or our agent is in Sibiu or our agent is in Bucharest. That will be the state, the minimal state representation that we need to know. The initial state will be Arad. And then what are the actions? Well, the actions actually are that you can go to a connected city to an adjacent, well, immediately connected. So to an adjacent city. So somewhere, the graph connections will need to be there. But this will be actually in the action, in the transition model, in the action space. Okay. So the action is go to that adjacent city. The transition model will tell you if you're in a certain state, so in a certain city, which are the cities that are adjacent.",
+          "segment_ids": [
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167
+          ],
+          "alignment": {
+            "paragraph_id": 14,
+            "slide": 35,
+            "start": 483.94,
+            "end": 551.83,
+            "start_time": "00:08:04",
+            "end_time": "00:09:12",
+            "confidence": 0.7627,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 15,
+          "start": 551.83,
+          "end": 618.11,
+          "start_time": "00:09:12",
+          "end_time": "00:10:18",
+          "text": "The goal test will simply test whether the city that you're currently in is Bucharest. Okay. And the action costs, as indeed, if you want to take costs into account, will be the distance to go from your current state to your adjacent state. So the action cost from going from Arad to Sibiu will be 140. Okay. And now what's the solution? A solution is not just a single state. A solution is really a path through the graph, right? So it's a sequence. It's a sequence of states. All right. So also for this problem, we will want to create a search tree. So here is a visualization of this concept of the frontier on a search tree for this problem. So initially, we start at the start node. Start state, which is a sequence of size one, is our start node. And then we will expand each of its children. And we will add these to the frontier.",
+          "segment_ids": [
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186
+          ],
+          "alignment": {
+            "paragraph_id": 15,
+            "slide": 35,
+            "start": 551.83,
+            "end": 618.11,
+            "start_time": "00:09:12",
+            "end_time": "00:10:18",
+            "confidence": 0.8005,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 37,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 38,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 39,
+      "slide_time": "00:10:18",
+      "paragraph_ids": [
+        16
+      ],
+      "paragraphs": [
+        {
+          "id": 16,
+          "start": 618.11,
+          "end": 670.31,
+          "start_time": "00:10:18",
+          "end_time": "00:11:10",
+          "text": "And before expanding, we will have removed the one that we're expanding from the frontier. All right. So Arad is now explored. It's no longer in the frontier. And these three are in the frontier. Okay. And then we, again, take one. We remove it from the frontier. And we add all of its children to the frontier. And we continue like that and so forth and so forth. All right. So this is, again, that key concept of the frontier. The frontier is the set of all nodes that have yet to be expanded. That we still need to expand. Expanding means removing it from the frontier and adding its children, its successors. And then the question is, which one are we going to select? Here we have one, two, three, four, five, six, seven, eight elements in our frontier. Which one are we going to select? So that's now the main question. And as I said, different choices lead to different algorithms.",
+          "segment_ids": [
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            199,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206
+          ],
+          "alignment": {
+            "paragraph_id": 16,
+            "slide": 39,
+            "start": 618.11,
+            "end": 670.31,
+            "start_time": "00:10:18",
+            "end_time": "00:11:10",
+            "confidence": 0.7559,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "slide_time": "00:11:10",
+      "paragraph_ids": [
+        17
+      ],
+      "paragraphs": [
+        {
+          "id": 17,
+          "start": 670.31,
+          "end": 723.81,
+          "start_time": "00:11:10",
+          "end_time": "00:12:04",
+          "text": "We'll see three in this lecture, if all goes well. Depth-first search. Breadth-first search. Already mentioned by a student today. All right. And then uniform cost search, which is closely related to Dijkstra for those that studied computer science. And for those that haven't, I will explain what this means at the end. Okay. So three different searches, all from the same search algorithm. Right? So the search algorithm, the one that I showed with the loop breaking, that's all that you need to implement. Also in the project, you will be invited to implement just one and to change the selection mechanism to get these different search algorithms. Okay. So we'll start with depth-first search. What is the idea of depth-first search? As the name depth implies and as the figure visualizes, it's a search algorithm where we're going to go deep first and only then consider other options. Okay.",
+          "segment_ids": [
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227
+          ],
+          "alignment": {
+            "paragraph_id": 17,
+            "slide": 40,
+            "start": 670.31,
+            "end": 723.81,
+            "start_time": "00:11:10",
+            "end_time": "00:12:04",
+            "confidence": 0.762,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 42,
+      "slide_time": "00:12:04",
+      "paragraph_ids": [
+        18
+      ],
+      "paragraphs": [
+        {
+          "id": 18,
+          "start": 723.81,
+          "end": 787.72,
+          "start_time": "00:12:04",
+          "end_time": "00:13:08",
+          "text": "So the strategy is that each time we're going to expand a node on the frontier that is already the deepest. Right? That is already the longest. That is deepest in the search tree. That has the longest sequence of search. OK. So if we start at the start state, as we tend to do, and so we're at S, we expand each of its children. So now the hollow circles are the ones that are on the frontier. The filled circle is the one that is already expanded. Which one do we take? You don't know because it doesn't matter. Right? They're all equally deep. It doesn't matter. Let's just start alphabetically. Let's take the one with D, letter D. So we will expand this, means that we will remove it from the frontier and we'll add its children to the tree. Now which one do we take? There are some choices, but we will take one of the three deepest. Right?",
+          "segment_ids": [
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250
+          ],
+          "alignment": {
+            "paragraph_id": 18,
+            "slide": 42,
+            "start": 723.81,
+            "end": 787.72,
+            "start_time": "00:12:04",
+            "end_time": "00:13:08",
+            "confidence": 0.7877,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 43,
+      "slide_time": "00:13:08",
+      "paragraph_ids": [
+        19,
+        20,
+        21
+      ],
+      "paragraphs": [
+        {
+          "id": 19,
+          "start": 787.72,
+          "end": 855.55,
+          "start_time": "00:13:08",
+          "end_time": "00:14:16",
+          "text": "So we'll take either B or C or E. Let's say that we again take the first one visualized or the lowest one in the alphabet, B. Then we expand this one and we add A to the frontier. And again, we will take the deepest one. We will take A. And only then... And so at this point, A doesn't have any children. So it's removed from the frontier. And now the frontier is like this. So which one do we take? Yes. Yeah. Indeed. C or E. Choice. But any of those two because they're the deepest. Indeed. And it goes on. Oh, wow. It really goes on. All right. So it just goes on. Okay. So that's depth-first search. The frontier. The way that we will select from the frontier is we will use the last-in-first-out principle. Which isn't particularly what was visualized here. But... So imagine that this one was added and then this one and then this one. Okay.",
+          "segment_ids": [
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            277,
+            278,
+            279,
+            280
+          ],
+          "alignment": {
+            "paragraph_id": 19,
+            "slide": 43,
+            "start": 787.72,
+            "end": 855.55,
+            "start_time": "00:13:08",
+            "end_time": "00:14:16",
+            "confidence": 0.7303,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 20,
+          "start": 855.55,
+          "end": 925.5,
+          "start_time": "00:14:16",
+          "end_time": "00:15:26",
+          "text": "So the way that you can implement this is a last-in-first-out approach. So if your frontier... If you represent it as a list and you have the elements A, B, C, D, E, then the last one that you added was E. And so you would pop this last element and you would first explore E. And so I actually... When I write on this slide... When I write A, D, I actually mean the search node that represents the sequence A, D. So we have three on our frontier. We pop the last one. And then, importantly, that's not enough. When we now extend A, D and we extend its children, then all of the children are added at the end of the list. So we've removed this one. And now we're going to add the other, the new children here. And that means that if we now take the last one after that, we will automatically have the longest one, the deepest one. Okay.",
+          "segment_ids": [
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299
+          ],
+          "alignment": {
+            "paragraph_id": 20,
+            "slide": 43,
+            "start": 855.55,
+            "end": 925.5,
+            "start_time": "00:14:16",
+            "end_time": "00:15:26",
+            "confidence": 0.7522,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 21,
+          "start": 925.5,
+          "end": 989.34,
+          "start_time": "00:15:26",
+          "end_time": "00:16:29",
+          "text": "So because we will keep selecting the last one. When do the top neighbors get visited? Only when all other paths from A, D and A, C have been visited. So in this depth-first search, and by implementing the frontier as a last-in-first-out data structure, actually what we... We still have to do loop breaking, right? So when we implement this, we do loop breaking. So now we want to reason about this search algorithm. What kind of properties does it have? When? And that will help us to reason about when is it meaningful to use this one or when should we use one of the other ones that we've seen in... That we will see in this lecture. So the kind of properties that we will analyze, and so this is more of a computer science lecture. So the first property is, is the search algorithm complete? And complete means that in case there is a solution, will it find a solution? All right.",
+          "segment_ids": [
+            300,
+            301,
+            302,
+            303,
+            304,
+            305,
+            306,
+            307,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313,
+            314,
+            315,
+            316,
+            317,
+            318
+          ],
+          "alignment": {
+            "paragraph_id": 21,
+            "slide": 43,
+            "start": 925.5,
+            "end": 989.34,
+            "start_time": "00:15:26",
+            "end_time": "00:16:29",
+            "confidence": 0.7747,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 44,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 45,
+      "slide_time": "00:16:29",
+      "paragraph_ids": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29
+      ],
+      "paragraphs": [
+        {
+          "id": 22,
+          "start": 989.34,
+          "end": 1044.2,
+          "start_time": "00:16:29",
+          "end_time": "00:17:24",
+          "text": "Another question will be... And we'll ask this question for all of the algorithms. Okay. Is it optimal? So will the algorithm find the least cost path? Or will it stop before in some other goal state that is not guaranteed to be the least cost path? What is the time complexity? What is the space complexity? And to answer these last two questions, we will use a cartoon representation of a search tree, which doesn't look at all like a tree, but it does look like a search tree. So this is... So this is the root node on top, and then you will have the branching inside, and so forth, and so forth. Right? So here we just use this triangle to represent this branching tree, but we don't draw all of the branches. We just draw a triangle. Okay. So how can we reason about time complexity and space complexity?",
+          "segment_ids": [
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338
+          ],
+          "alignment": {
+            "paragraph_id": 22,
+            "slide": 45,
+            "start": 989.34,
+            "end": 1044.2,
+            "start_time": "00:16:29",
+            "end_time": "00:17:24",
+            "confidence": 0.7664,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 23,
+          "start": 1044.2,
+          "end": 1115.57,
+          "start_time": "00:17:24",
+          "end_time": "00:18:36",
+          "text": "That means we want to get some kind of measure of the number of steps, the number of computation steps that are fundamental computation steps. That our algorithm has to do, as well as how many fundamental elements of computation it needs to store in memory. So space complexity will be the frontier. How much does it... How many different search nodes does it need to store in memory? Okay. So to reason about this, we introduce two constants. The first one is B, the branching factor. So for any search problem... Search problem. We will be able to determine the branching factor, which is the maximum number of neighbouring states that a state has. Okay. In those two trees, the branching factor is two. In our little map, I can go back, in our little map of Romania, I shouldn't have gone back. Where is it? Here. What is the branching factor? Okay.",
+          "segment_ids": [
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            348,
+            349,
+            350,
+            351,
+            352,
+            353,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360
+          ],
+          "alignment": {
+            "paragraph_id": 23,
+            "slide": 45,
+            "start": 1044.2,
+            "end": 1115.57,
+            "start_time": "00:17:24",
+            "end_time": "00:18:36",
+            "confidence": 0.7934,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 24,
+          "start": 1115.57,
+          "end": 1190.47,
+          "start_time": "00:18:36",
+          "end_time": "00:19:50",
+          "text": "The branching factor is the maximum number of children that a state has. What is the branching factor here? It's an undirected graph. Anybody sees? Anybody wants to make a guess? I think I see three. Is there one with four? Bucharest itself? Yeah, but it has only three children, right? So when you expand it, the number of children that it has is three. So it looks like each node has at most three children. Also this one has one, two, three. I don't know, four. Yeah, yeah, yeah, sorry. Okay, good. So Fagaras is one. I'm sorry for my pronunciation for people from Romania. So it has four neighbours indeed. So the branching factor is four. Let's search. Beautiful animation. Okay. So we're not going to actually talk about four, five, six. We're just going to represent this. We're just going to represent this by a constant, by B. Okay. So what does that mean about the tree?",
+          "segment_ids": [
+            361,
+            362,
+            363,
+            364,
+            365,
+            366,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374,
+            375,
+            376,
+            377,
+            378,
+            379,
+            380,
+            381,
+            382,
+            383,
+            384,
+            385,
+            386,
+            387
+          ],
+          "alignment": {
+            "paragraph_id": 24,
+            "slide": 45,
+            "start": 1115.57,
+            "end": 1190.47,
+            "start_time": "00:18:36",
+            "end_time": "00:19:50",
+            "confidence": 0.7088,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 25,
+          "start": 1190.47,
+          "end": 1249.47,
+          "start_time": "00:19:50",
+          "end_time": "00:20:49",
+          "text": "So the root node is always a single node. And that means that the next layer in this tree will have B nodes, right? Because at most, when you expand the node, it will have B children. And if you now expand all of these, then the next layer will have at most B squared nodes, right? Because for each of the B nodes, there will be at most B children. And so there will be B squared nodes. And so you can continue reasoning about this. And so we also want to say something about the depth of the tree. And we assume that we can have knowledge of the maximum depth of the tree. And we will represent this as M. Okay, this is again a constant. You can typically estimate this also from our Romania graph. We could compute the longest path between any three nodes. And that would be our maximum depth, right? So we will just represent this as a constant M.",
+          "segment_ids": [
+            388,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            399,
+            400,
+            401,
+            402
+          ],
+          "alignment": {
+            "paragraph_id": 25,
+            "slide": 45,
+            "start": 1190.47,
+            "end": 1249.47,
+            "start_time": "00:19:50",
+            "end_time": "00:20:49",
+            "confidence": 0.772,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 26,
+          "start": 1249.47,
+          "end": 1317.39,
+          "start_time": "00:20:49",
+          "end_time": "00:21:57",
+          "text": "And that means that we can now, for example, say, what is the maximum number of nodes, of leaf nodes, of nodes at the bottom of our tree? Well, if M is the maximum depth, that means that we can do at most M expansions. And that means that at the bottom, in the worst case, there will be B, the branching factor, to the M expansion. If M would be 2, it would be B to the second. But here it's a constant, so we write B to the Mth. All right. Now, solutions can be at various depths. For example, here and here. Right? And so to get a bit into this concept of time and space complexity, the first warm-up question is, what is the number of nodes in the entire tree? What is the worst case number of nodes? Not just at the bottom. This is B to the M. But actually all over the tree. I didn't hear it. Yes, you add them together. Indeed.",
+          "segment_ids": [
+            403,
+            404,
+            405,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411,
+            412,
+            413,
+            414,
+            415,
+            416,
+            417,
+            418,
+            419,
+            420
+          ],
+          "alignment": {
+            "paragraph_id": 26,
+            "slide": 45,
+            "start": 1249.47,
+            "end": 1317.39,
+            "start_time": "00:20:49",
+            "end_time": "00:21:57",
+            "confidence": 0.7946,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 27,
+          "start": 1317.39,
+          "end": 1381.24,
+          "start_time": "00:21:57",
+          "end_time": "00:23:01",
+          "text": "So you do 1 plus B plus B squared plus da-da-da-da-da plus B to the Mth. Right? And that's what's written here. So you have to add up all of the nodes in your layer. Now, this becomes a bit unwieldy. So what do we do in complexity analysis? We actually only take the most rapidly growing nodes. This is a rapidly growing factor. And so B to the M is growing faster than B to the M minus 1. And we say that there is in the order of B to the M nodes in the search tree. Right? So that's what we do in complexity analysis. We only take the fastest growing factor. And we say it's in the order of that. Because that one will dominate the actual value. Now, I know that for some of you this is new. Because you don't have a computer science background. So there's a background material on Toledo where you can read up on this concept. Where is this? Here. Right. So background material.",
+          "segment_ids": [
+            421,
+            422,
+            423,
+            424,
+            425,
+            426,
+            427,
+            428,
+            429,
+            430,
+            431,
+            432,
+            433,
+            434,
+            435,
+            436,
+            437,
+            438,
+            439,
+            440,
+            441,
+            442
+          ],
+          "alignment": {
+            "paragraph_id": 27,
+            "slide": 45,
+            "start": 1317.39,
+            "end": 1381.24,
+            "start_time": "00:21:57",
+            "end_time": "00:23:01",
+            "confidence": 0.7467,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 29,
+          "start": 1464.4,
+          "end": 1536.02,
+          "start_time": "00:24:24",
+          "end_time": "00:25:36",
+          "text": "And in that way it will continue until it finds a solution. And so in this pictorial representation. The first solution that it would find would be here. Yes. Okay. So some left prefix of the tree down to up all the way to depth M each time. So in the worst case if the solution would be here. It would process the entire tree. If there would be no solution. It would of course also process the entire tree. So how can we now talk about the time complexity of the algorithm. Well in case M is finite. So in case it's a finite tree. Then this algorithm will require in the order of B to the M time. Why? Because in the worst case it's going to explore all of the search tree. And the search tree has in the order of B to the M number of nodes. So the algorithm will have visited in the order of B to the M nodes. Right? In the worst case. It will need to visit everything.",
+          "segment_ids": [
+            475,
+            476,
+            477,
+            478,
+            479,
+            480,
+            481,
+            482,
+            483,
+            484,
+            485,
+            486,
+            487,
+            488,
+            489,
+            490,
+            491,
+            492,
+            493,
+            494,
+            495
+          ],
+          "alignment": {
+            "paragraph_id": 29,
+            "slide": 45,
+            "start": 1464.4,
+            "end": 1536.02,
+            "start_time": "00:24:24",
+            "end_time": "00:25:36",
+            "confidence": 0.7693,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 46,
+      "slide_time": "00:25:36",
+      "paragraph_ids": [
+        30,
+        31,
+        32,
+        35,
+        36,
+        37
+      ],
+      "paragraphs": [
+        {
+          "id": 30,
+          "start": 1536.02,
+          "end": 1607.46,
+          "start_time": "00:25:36",
+          "end_time": "00:26:47",
+          "text": "Even when there is a solution. Okay. Second is space complexity. So how much space does the frontier take? Right? It's not going to be everything; it doesn't need to store the entire tree. It actually keeps the depth. Right? It only keeps those depth most passed into account. So, it only has siblings on the path to the root. So at any place in time where you are—let's say that you're here. What are all of the other nodes? And let's say that you're in a state here, in the node that represents this path. What are all of the other elements that are on the frontier? All of the other elements are only siblings, so children of this current path. Right? Everything that's to the left will have been explored already. Everything to the right has not been explored yet. But that's that. So it only has siblings from the path to the root. So in the worst case, it's at depth M.",
+          "segment_ids": [
+            496,
+            497,
+            498,
+            499,
+            500,
+            501,
+            502,
+            503,
+            504,
+            505,
+            506,
+            507,
+            508,
+            509,
+            510,
+            511,
+            512,
+            513,
+            514,
+            515,
+            516,
+            517,
+            518,
+            519,
+            520,
+            521,
+            522,
+            523,
+            524,
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            531
+          ],
+          "alignment": {
+            "paragraph_id": 30,
+            "slide": 46,
+            "start": 1536.02,
+            "end": 1607.46,
+            "start_time": "00:25:36",
+            "end_time": "00:26:47",
+            "confidence": 0.773,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 31,
+          "start": 1607.46,
+          "end": 1674.83,
+          "start_time": "00:26:47",
+          "end_time": "00:27:55",
+          "text": "Right? In the worst case, it's here. That means that the path has a length of M, and you only need siblings from the path to the root. So in the worst case, it's at depth M. Right? In the worst case, it's here. That means that the path is at depth M, and you only need to store the siblings of these M nodes. So in the worst case, you have M times, for each one, its number of children, which is at most B. So in the worst case, you have M times B elements on the frontier. So that's what the space complexity is. Is it complete? That depends. And so M is infinite if you don't do loop breaking; your tree would be infinite. And doing depth-first search without loop breaking would not be complete. If you do loop breaking, at least that would not be a reason of infiniteness, but there could be other reasons.",
+          "segment_ids": [
+            532,
+            533,
+            534,
+            535,
+            536,
+            537,
+            538,
+            539,
+            540,
+            541,
+            542,
+            543,
+            544,
+            545,
+            546,
+            547,
+            548,
+            549,
+            550,
+            551,
+            552,
+            553,
+            554,
+            555,
+            556,
+            557,
+            558,
+            559,
+            560,
+            561,
+            562,
+            563,
+            564,
+            565,
+            566,
+            567,
+            568,
+            569,
+            570,
+            571,
+            572,
+            573,
+            574,
+            575,
+            576,
+            577,
+            578,
+            579,
+            580,
+            581,
+            582,
+            583,
+            584,
+            585,
+            586,
+            587,
+            588,
+            589,
+            590,
+            591,
+            592
+          ],
+          "alignment": {
+            "paragraph_id": 31,
+            "slide": 46,
+            "start": 1607.46,
+            "end": 1674.83,
+            "start_time": "00:26:47",
+            "end_time": "00:27:55",
+            "confidence": 0.785,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 32,
+          "start": 1674.83,
+          "end": 1776.52,
+          "start_time": "00:27:55",
+          "end_time": "00:29:37",
+          "text": "There could be an infinite number of states, or there could be something like that. Right? So as long as M, as the depth of the tree, is finite, then it will be complete. But if M is infinite, it is not complete. Is it optimal? Here, the answer is no. So optimal: let's say what would be the cost? The simplest kind of cost is that every step has a cost of one. Right? And if every step has a cost of one, then this solution would be cheaper because it's higher up in the tree than this solution. Do you agree? So it's at the lower depth. And so, is the depth search I got talk will know—it doesn't look at the costs. And even by accident, if the cost would be just one for every step that you take, it's not going to be optimal either. It'll always find the leftmost. Yes, yes, yes, so what does last mean?",
+          "segment_ids": [
+            593,
+            594,
+            595,
+            596,
+            597,
+            598,
+            599,
+            600,
+            601,
+            602,
+            603,
+            604,
+            605,
+            606,
+            607,
+            608,
+            609,
+            610,
+            611,
+            612,
+            613,
+            614,
+            615,
+            616,
+            617,
+            618,
+            619,
+            620,
+            621,
+            622,
+            623,
+            624,
+            625,
+            626,
+            627,
+            628,
+            629,
+            630,
+            631,
+            632,
+            633,
+            634,
+            635,
+            636,
+            637,
+            638,
+            639,
+            640,
+            641,
+            642,
+            643,
+            644,
+            645,
+            646,
+            647,
+            648,
+            649,
+            650,
+            651,
+            652,
+            653,
+            654,
+            655,
+            656,
+            657,
+            658,
+            659,
+            660,
+            661,
+            662,
+            663,
+            664,
+            665,
+            666
+          ],
+          "alignment": {
+            "paragraph_id": 32,
+            "slide": 46,
+            "start": 1674.83,
+            "end": 1776.52,
+            "start_time": "00:27:55",
+            "end_time": "00:29:37",
+            "confidence": 0.7645,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 35,
+          "start": 1851.35,
+          "end": 1921.07,
+          "start_time": "00:30:51",
+          "end_time": "00:32:01",
+          "text": "I will take, I know exactly which path I want, this one, this one. Okay, so at this point in the search tree, well, yeah, we are here, let's say. Actually, we just expanded it, but still. So all of the gray ones: these are the ones that are no longer on the frontier because we've expanded them. All of the red ones: these are our active path. Yes, and then all of the white ones: these are the ones that are on the frontier. Okay, so now the question is, how many elements are there, can there be on the frontier? And what you see is that the number of red nodes is at most one, two, three, four, five, six, seven. And so the depth of the tree, the M value, will be seven. Okay, in this case, one, two, three, four, five, six, we're at depth six, but it doesn't really matter. Now, how many nodes are there on the frontier?",
+          "segment_ids": [
+            680,
+            681,
+            682,
+            683,
+            684,
+            685,
+            686,
+            687,
+            688,
+            689,
+            690,
+            691,
+            692
+          ],
+          "alignment": {
+            "paragraph_id": 35,
+            "slide": 46,
+            "start": 1851.35,
+            "end": 1921.07,
+            "start_time": "00:30:51",
+            "end_time": "00:32:01",
+            "confidence": 0.7409,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 36,
+          "start": 1921.37,
+          "end": 1982.94,
+          "start_time": "00:32:01",
+          "end_time": "00:33:03",
+          "text": "Well, for every node that is on this path, in the worst case, we need to store all of its children. This one doesn't have any children; it's the bottom one for this one, so we don't need to store it. This one has only one child, but we've explored it. This one has one other child, so this one is on the frontier. This one has one other child, so this one is on the frontier. This one doesn't have any other children. And this one had two other children, and that's this one on the frontier. So for every node from the root all the way to the deepest node that we can be, which is this one, but let's imagine we're here: there will be M siblings—not siblings, M elements up to the root—and for each of those, the only thing we need to store is each of their siblings, each of their children, right? And so that's M, the depth, times B, the branching factor.",
+          "segment_ids": [
+            693,
+            694,
+            695,
+            696,
+            697,
+            698,
+            699,
+            700,
+            701,
+            702,
+            703,
+            704,
+            705
+          ],
+          "alignment": {
+            "paragraph_id": 36,
+            "slide": 46,
+            "start": 1921.37,
+            "end": 1982.94,
+            "start_time": "00:32:01",
+            "end_time": "00:33:03",
+            "confidence": 0.7095,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 37,
+          "start": 1983.36,
+          "end": 1986.76,
+          "start_time": "00:33:03",
+          "end_time": "00:33:07",
+          "text": "As you can see, we don't need to store anything else than these.",
+          "segment_ids": [
+            706
+          ],
+          "alignment": {
+            "paragraph_id": 37,
+            "slide": 46,
+            "start": 1983.36,
+            "end": 1986.76,
+            "start_time": "00:33:03",
+            "end_time": "00:33:07",
+            "confidence": 0.4155,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 47,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 48,
+      "slide_time": "00:33:19",
+      "paragraph_ids": [
+        38,
+        39
+      ],
+      "paragraphs": [
+        {
+          "id": 38,
+          "start": 1999.48,
+          "end": 2072.77,
+          "start_time": "00:33:19",
+          "end_time": "00:34:33",
+          "text": "So that was that fish crate here. Okay. On to breadth-first search. So in breadth-first search, so it's breadth as in breadth, not as in breadth. And so in going wide, and so it's a search that will go wide before it goes deep. And to go wide, to go in that breadth, we will expand the most shallow node first. So the one that has the fewest number of states, sequence of states in the search node. Okay. So when we visualize it, again, we start in S. We'll expand each of its children. Which one do we take? One of the shallowest ones, which can be anyone here. Let's say we take this one. Now, which one do we take? Again, one of the shallowest ones, so it will be one of these two. Let's say it's E. Which one do we take now? We will take one of the shallowest one, which is P, right? And then we continue expanding like that. So this, the way that this search algorithm works,",
+          "segment_ids": [
+            707,
+            708,
+            709,
+            710,
+            711,
+            712,
+            713,
+            714,
+            715,
+            716,
+            717,
+            718,
+            719,
+            720,
+            721,
+            722,
+            723,
+            724,
+            725,
+            726,
+            727,
+            728
+          ],
+          "alignment": {
+            "paragraph_id": 38,
+            "slide": 48,
+            "start": 1999.48,
+            "end": 2072.77,
+            "start_time": "00:33:19",
+            "end_time": "00:34:33",
+            "confidence": 0.823,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 39,
+          "start": 2072.91,
+          "end": 2142.82,
+          "start_time": "00:34:33",
+          "end_time": "00:35:43",
+          "text": "It actually searches tier by tier, right? It will first expand all of the elements on one tier before it starts expanding elements that belong to the next tier. How can you implement this? This is with a first-in, first-out data structure, a queue. And one way to implement it is that if the list of paths on the frontiers, for example A, B; A, C; and A, D, then we will pop the first one, A, B, and then the paths that extend A, B will be added at the end, okay? So we will add the children at the end, but we will always take from the front. And by doing this, I hope that you can see that if you add A, B, E; A, B, F; A, B, G at the end, then you will first explore A, C, and then A, D and so forth, right? So A, C is immediately selected afterwards. Okay. So we just added the children at the end, and we implement it in this way, and we select it from the front, right?",
+          "segment_ids": [
+            729,
+            730,
+            731,
+            732,
+            733,
+            734,
+            735,
+            736,
+            737,
+            738,
+            739,
+            740,
+            741,
+            742,
+            743
+          ],
+          "alignment": {
+            "paragraph_id": 39,
+            "slide": 48,
+            "start": 2072.91,
+            "end": 2142.82,
+            "start_time": "00:34:33",
+            "end_time": "00:35:43",
+            "confidence": 0.7316,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 49,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 50,
+      "slide_time": "00:36:47",
+      "paragraph_ids": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "paragraphs": [
+        {
+          "id": 41,
+          "start": 2206.95,
+          "end": 2273.95,
+          "start_time": "00:36:47",
+          "end_time": "00:37:54",
+          "text": "So first the one on the first tier, then on the next tier and so forth and so forth until it finds a solution. So it will process all the nodes above the most shallowest solution. So let's say that there would be some kind of estimate, some kind of value that we know what the depth of that shallowest solution is, right? And let's call this S. Now we can analyze some of the properties. So we assume that there exists a solution that is at some unknown depth S, but it is at a specific depth S, right? So then we can analyze how this algorithm performs. One thing to know is that at depth S, what is the number of nodes at that level, right? It is B to the S, because that's depth S. All right. Okay. So if we want to search, then in the worst case, we will need to have visited all of the nodes at level S, as well as all of the nodes above.",
+          "segment_ids": [
+            764,
+            765,
+            766,
+            767,
+            768,
+            769,
+            770,
+            771,
+            772,
+            773,
+            774,
+            775,
+            776,
+            777,
+            778,
+            779
+          ],
+          "alignment": {
+            "paragraph_id": 41,
+            "slide": 50,
+            "start": 2206.95,
+            "end": 2273.95,
+            "start_time": "00:36:47",
+            "end_time": "00:37:54",
+            "confidence": 0.7488,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 42,
+          "start": 2273.95,
+          "end": 2343.44,
+          "start_time": "00:37:54",
+          "end_time": "00:39:03",
+          "text": "But as I said before, in this complexity analysis, we only look at the fastest growing factor. So we say that it's in the order of B to the S. All right. So that actually represents all of the nodes in that gray area. How much space does the frontier take? What's the maximum number of nodes that we need to keep on our frontier? This is roughly the last tier that we've expanded, and that is in the order of B to the S. That's the number of nodes that are here. So that's the space complexity. So a larger space complexity than the one of depth-first search, depending on how you instantiate B and S. Is it complex? Yes. Is it complete? So if there is a solution, will it find a solution? And the answer is yes. And so if there is a solution, then S is finite. And so yes, it is complete. So even if your search tree is infinite, but there is a solution, and so that means it",
+          "segment_ids": [
+            780,
+            781,
+            782,
+            783,
+            784,
+            785,
+            786,
+            787,
+            788,
+            789,
+            790,
+            791,
+            792,
+            793,
+            794,
+            795,
+            796,
+            797,
+            798
+          ],
+          "alignment": {
+            "paragraph_id": 42,
+            "slide": 50,
+            "start": 2273.95,
+            "end": 2343.44,
+            "start_time": "00:37:54",
+            "end_time": "00:39:03",
+            "confidence": 0.7551,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 43,
+          "start": 2343.44,
+          "end": 2415.74,
+          "start_time": "00:39:03",
+          "end_time": "00:40:16",
+          "text": "has to be at some finite depth, then yes, this algorithm will find it. And so that was also the comment of the student before. Is it optimal? Will it find the cost-optimal solution? If all costs are equal, for example, if costs are 1, then yes, it is. So if the cost of going from one state to the next is always 1, then the cost of a solution equals the depth of that solution. And because this is a breadth-first search algorithm and searches tier by tier, it's actually guaranteed to find the most shallow solution. So yes. The cost equals 1. OK. So that was depth-first search versus breadth-first search. Let's test some of your intuitions on these two algorithms. So here, there is a visualization. The dots represent nodes that are being expanded. So nodes that are being added to the frontier, that's what the dots represent. So the green one is the start node.",
+          "segment_ids": [
+            799,
+            800,
+            801,
+            802,
+            803,
+            804,
+            805,
+            806,
+            807,
+            808,
+            809,
+            810,
+            811,
+            812,
+            813,
+            814,
+            815,
+            816,
+            817,
+            818
+          ],
+          "alignment": {
+            "paragraph_id": 43,
+            "slide": 50,
+            "start": 2343.44,
+            "end": 2415.74,
+            "start_time": "00:39:03",
+            "end_time": "00:40:16",
+            "confidence": 0.7973,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 44,
+          "start": 2415.74,
+          "end": 2480.41,
+          "start_time": "00:40:16",
+          "end_time": "00:41:20",
+          "text": "The red one is the goal node. And it's colored white as soon as it is expanded, all right? So the question is, I will show the animation again. And the question is: is it depth-first search, then point in that direction? If you believe that it is breadth-first search, point in that direction. OK. So let's take a good look at the animation again. How does it expand? OK. So do you think it expanded depth-first or breadth-first? Ah. Very good. Indeed. So that's depth-first. And then this one, so that's depth-first, right? It always just keeps expanding the immediate neighbors, and then it finds this incredibly complex path to the goal. OK. So when will breadth-first search outperform depth-first search? And when will depth-first search outperform breadth-first search? Let's see if we can answer those questions. So breadth-first search is useful when space is not a problem.",
+          "segment_ids": [
+            819,
+            820,
+            821,
+            822,
+            823,
+            824,
+            825,
+            826,
+            827,
+            828,
+            829,
+            830,
+            831,
+            832,
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841
+          ],
+          "alignment": {
+            "paragraph_id": 44,
+            "slide": 50,
+            "start": 2415.74,
+            "end": 2480.41,
+            "start_time": "00:40:16",
+            "end_time": "00:41:20",
+            "confidence": 0.7799,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 51,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 52,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 53,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 54,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 55,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 56,
+      "slide_time": "00:41:20",
+      "paragraph_ids": [
+        45,
+        46
+      ],
+      "paragraphs": [
+        {
+          "id": 45,
+          "start": 2480.41,
+          "end": 2545.99,
+          "start_time": "00:41:20",
+          "end_time": "00:42:26",
+          "text": "And remember, space complexity is in order b to the depth. So b to the s, that's actually quite large. But if space is not a problem, you have a small branching factor, or your solutions are at a very shallow level, then this is really the best algorithm that you can use. Also if you want a solution for which you know that it is shallow, if you know that there's a solution, as I said, then breadth-first search is also a great algorithm. OK. So why is space a consideration? So here are the numbers written out. So with a branching factor of 10, if you can do one million nodes per second, and you require 1,000 bytes for a single node, then at depth 2, you need to store 110 nodes, which is 107 kilobytes. At depth 4, it would already be in the megabytes. At depth 6, right, so just six steps below, it would already be in the megabytes. OK.",
+          "segment_ids": [
+            842,
+            843,
+            844,
+            845,
+            846,
+            847,
+            848,
+            849,
+            850,
+            851,
+            852,
+            853,
+            854,
+            855,
+            856
+          ],
+          "alignment": {
+            "paragraph_id": 45,
+            "slide": 56,
+            "start": 2480.41,
+            "end": 2545.99,
+            "start_time": "00:41:20",
+            "end_time": "00:42:26",
+            "confidence": 0.7743,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 46,
+          "start": 2545.99,
+          "end": 2607.9,
+          "start_time": "00:42:26",
+          "end_time": "00:43:28",
+          "text": "So it would already be a gigabyte, gigabytes, terabytes, petabytes. And so at depth 14, with just a branching factor of 10, and less than a megabyte per node, at the depth of 14, you would already need 99 petabytes, right? So this number grows really, really quickly. So breadth-first search, usually memory is the main bottleneck of why we cannot use it. And that's why depth-first search is such a neat algorithm. So it has a much more restricted amount of space that it uses, right? So that's good. It can be even implemented on simple hardware because of that. And also, if many solutions exist, right? If there are many solutions, then you can just start going deep, and you will hit one, and you're happy, and you will not have used a lot of memory. Also if you know the solutions are very long.",
+          "segment_ids": [
+            857,
+            858,
+            859,
+            860,
+            861,
+            862,
+            863,
+            864,
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871
+          ],
+          "alignment": {
+            "paragraph_id": 46,
+            "slide": 56,
+            "start": 2545.99,
+            "end": 2607.9,
+            "start_time": "00:42:26",
+            "end_time": "00:43:28",
+            "confidence": 0.7601,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 57,
+      "slide_time": "00:43:28",
+      "paragraph_ids": [
+        47,
+        48,
+        49
+      ],
+      "paragraphs": [
+        {
+          "id": 47,
+          "start": 2607.9,
+          "end": 2665.9,
+          "start_time": "00:43:28",
+          "end_time": "00:44:26",
+          "text": "Then it's better to start diving and to find solutions, to go deep to find those. Okay. Is that a bit clear? Okay. So then the question, of course, is: okay, these are two basic algorithms. Isn't there something in the middle, right? Can't you do better? And actually, there are so many variants of search algorithms, and we will see just one. It's a very elegant one, and also the computational complexity plays in its favor. But know that there are many, many more variants, and this best of both worlds is: we want to use less memory, but we still want to find... We still want to have this breadth-first search behavior, but we want to use less memory. Right? That's the goal. This is the best of both that we want to do. It's called iterative deepening. And what we're going to do is we're actually going to search depth-first search, but we're going to limit the depth.",
+          "segment_ids": [
+            872,
+            873,
+            874,
+            875,
+            876,
+            877,
+            878,
+            879,
+            880,
+            881,
+            882,
+            883,
+            884,
+            885,
+            886,
+            887,
+            888,
+            889,
+            890
+          ],
+          "alignment": {
+            "paragraph_id": 47,
+            "slide": 57,
+            "start": 2607.9,
+            "end": 2665.9,
+            "start_time": "00:43:28",
+            "end_time": "00:44:26",
+            "confidence": 0.7839,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 48,
+          "start": 2665.9,
+          "end": 2726.5,
+          "start_time": "00:44:26",
+          "end_time": "00:45:26",
+          "text": "That's up to which we allow the algorithm to search. So there will be a cap on the depth, and then we will iteratively allow it to search deeper and deeper. But each time, it will actually use depth-first search to search up to that. So initially, we will cap it at depth one, for example. We will do depth-first search. And then we haven't found a solution, so we'll increase the capacity to two, and we'll again do depth-first search. So that's the idea. And then you find that solution. So by doing this, you get the advantage of depth-first search with the space advantage of depth-first search, with the time advantage of breadth-first search and the solutions. And now the critical students will probably wonder: do you really get a time advantage? Because aren't you throwing away and redoing a lot of work? And that's indeed what's going on. So you would",
+          "segment_ids": [
+            891,
+            892,
+            893,
+            894,
+            895,
+            896,
+            897,
+            898,
+            899,
+            900,
+            901,
+            902,
+            903
+          ],
+          "alignment": {
+            "paragraph_id": 48,
+            "slide": 57,
+            "start": 2665.9,
+            "end": 2726.5,
+            "start_time": "00:44:26",
+            "end_time": "00:45:26",
+            "confidence": 0.7756,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 49,
+          "start": 2726.5,
+          "end": 2788.2,
+          "start_time": "00:45:26",
+          "end_time": "00:46:28",
+          "text": "run a depth-first search with depth limit one. If there's no solution at depth two, so you throw away all of the work you've done, you forget about it, and you now revisit each of these nodes to search up to depth two. If there's no solution, you throw away everything and you search again. And yet, this can be a very effective algorithm. And why is that? So let's do the computational analysis. The intuition is that typically, you're going to find that the dominating factor is the deepest one anyway. So the dominating one is b to the s. So if we can save out on that level, we're actually saving out on the computation as a whole. And so the amount of work that you throw away is a lot less than the amount of work that you have to do in that very last layer. So it's actually one factor less. Okay. So let's...",
+          "segment_ids": [
+            904,
+            905,
+            906,
+            907,
+            908,
+            909,
+            910,
+            911,
+            912,
+            913,
+            914,
+            915
+          ],
+          "alignment": {
+            "paragraph_id": 49,
+            "slide": 57,
+            "start": 2726.5,
+            "end": 2788.2,
+            "start_time": "00:45:26",
+            "end_time": "00:46:28",
+            "confidence": 0.7936,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 58,
+      "slide_time": "00:46:28",
+      "paragraph_ids": [
+        50,
+        51
+      ],
+      "paragraphs": [
+        {
+          "id": 50,
+          "start": 2788.2,
+          "end": 2847.96,
+          "start_time": "00:46:28",
+          "end_time": "00:47:28",
+          "text": "Let's do this analysis. So which solution will iterative deepening find? And because it's iteratively deepening, it will actually find the same solution, the same shallow solution as breadth-first search. And how much space does it take? Well, in the worst case, if the solution is at level s, it will need to have that amount of memory that depth-first search needs to go to level s. So it's only in the order b times s. Right? And each call we call before will be less, namely, b times s minus 1, b times s minus 2 and so forth. So it's dominated. It's in the order of b times s. Is it complete? It has the same property that it expands... that it actually searches layer by layer. So yes, if a solution exists, s will be finite, and it will find it, just like breadth-first search. And then is it optimal? Again, the same",
+          "segment_ids": [
+            916,
+            917,
+            918,
+            919,
+            920,
+            921,
+            922,
+            923,
+            924,
+            925
+          ],
+          "alignment": {
+            "paragraph_id": 50,
+            "slide": 58,
+            "start": 2788.2,
+            "end": 2847.96,
+            "start_time": "00:46:28",
+            "end_time": "00:47:28",
+            "confidence": 0.8583,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 51,
+          "start": 2847.96,
+          "end": 2915.72,
+          "start_time": "00:47:28",
+          "end_time": "00:48:36",
+          "text": "property as a breadth-first search? Yes, if all costs are one. All right, so you have the same properties as breadth-first search on all these parts, and then you have the same property as depth-first search on this part. And so people implement this algorithm. It might seem that it's wasteful to throw this away, but no, this actually pays off because the dominating factor is that deepest level. Okay, so time complexity. And so iterative deepening is in the order b to the s. Breadth-first search is also in the order b to the s. So asymptotically it's the same complexity as breadth-first search, and you can show that it's only a factor worse than the iteration before. So it really combines these two advantages, and it's often good in practice. Here's some written out example. So the branching factor is 10, imagine, and if the solution is at depth 5, then breadth-first search will expand",
+          "segment_ids": [
+            926,
+            927,
+            928,
+            929,
+            930,
+            931,
+            932,
+            933,
+            934,
+            935
+          ],
+          "alignment": {
+            "paragraph_id": 51,
+            "slide": 58,
+            "start": 2847.96,
+            "end": 2915.72,
+            "start_time": "00:47:28",
+            "end_time": "00:48:36",
+            "confidence": 0.799,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 59,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 60,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 61,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 62,
+      "slide_time": "00:50:55",
+      "paragraph_ids": [
+        54,
+        55,
+        56
+      ],
+      "paragraphs": [
+        {
+          "id": 54,
+          "start": 3054.55,
+          "end": 3116.87,
+          "start_time": "00:50:55",
+          "end_time": "00:51:57",
+          "text": "actually want to find and prove the optimal cost, the shortest path. All right. So breadth-first search will find the shortest path in terms of the cost. In terms of the number of actions, but not the least cost path that I've made clear, I think. Okay. So what can we do? So breadth-first search is actually perfect, but it requires that costs are of one, and then it has this level-wise behavior. So how can we do a similar level-wise behavior? But in this case, we want to do it in terms of the costs, right? So what we actually want to do is we're always going to expand. So we expand the node with the lowest cost up to this point. So this will be a priority queue. You store the cost of the path, and you always explore the one with the lowest cost. Okay. So S has a cost of zero. We expand it. D has a cost of three, E of nine, and P",
+          "segment_ids": [
+            957,
+            958,
+            959,
+            960,
+            961,
+            962,
+            963,
+            964,
+            965,
+            966
+          ],
+          "alignment": {
+            "paragraph_id": 54,
+            "slide": 62,
+            "start": 3054.55,
+            "end": 3116.87,
+            "start_time": "00:50:55",
+            "end_time": "00:51:57",
+            "confidence": 0.728,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 55,
+          "start": 3116.87,
+          "end": 3183.01,
+          "start_time": "00:51:57",
+          "end_time": "00:53:03",
+          "text": "of one. So which one do we take? The lowest cost? P. Thank you. P. It has one child, namely, the queue with cost of 16. So which one do we take? Yeah, three or D, indeed. Yeah, so always the one with the lowest cost, and then four, and so forth. All right. So as you can see, we're now moving around all about this graph at different depths, at different nodes. But that's the desired behavior. And if you would redraw the tree and put it as deep as its cost value, so the one that has... Three would be here. So it would be zero, three, and then there would be a one with five, and a one with nine, right? If you would draw it out as deep as its actual cost, then you can see that it will have this kind of behavior where it searches one cost step at a time, or at least the delta cost step at a time. So it has these cost contours.",
+          "segment_ids": [
+            967,
+            968,
+            969,
+            970,
+            971,
+            972,
+            973,
+            974,
+            975,
+            976
+          ],
+          "alignment": {
+            "paragraph_id": 55,
+            "slide": 62,
+            "start": 3116.87,
+            "end": 3183.01,
+            "start_time": "00:51:57",
+            "end_time": "00:53:03",
+            "confidence": 0.7364,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 56,
+          "start": 3183.01,
+          "end": 3250.42,
+          "start_time": "00:53:03",
+          "end_time": "00:54:10",
+          "text": "It will first explore everything with cost zero, then everything, in this case, with the cost less than six, everything with the cost less than nine. You can draw this for cost one, two, three, four, five, six, seven, eight. Okay. So as I said, priority queue. So beautiful thing. Each of the three search algorithms can be implemented with the same generic search. The only thing that changes is your frontier strategy, the data structure that you use. And you're also invited in the project to implement it this way. Okay. So let's analyze uniform cost search. So what number of nodes does it expand? We can now no longer talk about depth, so we'll need to add some additional measure that tells us what the smallest delta in cost is between two states. And for that, so the idea is that, okay, here's all those at cost lower than one, cost lower than two, cost lower than three, cost lower than four,",
+          "segment_ids": [
+            977,
+            978,
+            979,
+            980,
+            981,
+            982,
+            983,
+            984,
+            985,
+            986
+          ],
+          "alignment": {
+            "paragraph_id": 56,
+            "slide": 62,
+            "start": 3183.01,
+            "end": 3250.42,
+            "start_time": "00:53:03",
+            "end_time": "00:54:10",
+            "confidence": 0.7874,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 63,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 64,
+      "slide_time": "00:54:10",
+      "paragraph_ids": [
+        57,
+        58,
+        59,
+        60,
+        62,
+        64,
+        65,
+        67,
+        68,
+        69,
+        70
+      ],
+      "paragraphs": [
+        {
+          "id": 57,
+          "start": 3250.42,
+          "end": 3308.0,
+          "start_time": "00:54:10",
+          "end_time": "00:55:08",
+          "text": "and so forth. Okay. All right. So we will process all the nodes with the cost less than the cheapest solution. That's the key property. And how can we put a value on the delta? So we're going to use C star divided by epsilon. Just hang with me. So we're going to say that the optimal solution cost is C star. And every cost arc has a cost of at least one. So we're going to say that the optimal solution cost is C star. And every cost arc has a cost of at least epsilon. Now, in your own mind, just assume that epsilon is one, all right. That's the easiest. It doesn't need to be. It can be five. It can be 10. It can be anything. But conceptually, just think of this as being one. So the smallest cost of every arc is epsilon. For example, one. And then effective number of steps. Right? So if nine would be the actual C star, then",
+          "segment_ids": [
+            987,
+            988,
+            989,
+            990,
+            991,
+            992,
+            993,
+            994,
+            995,
+            996,
+            997
+          ],
+          "alignment": {
+            "paragraph_id": 57,
+            "slide": 64,
+            "start": 3250.42,
+            "end": 3308.0,
+            "start_time": "00:54:10",
+            "end_time": "00:55:08",
+            "confidence": 0.7164,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 58,
+          "start": 3308.0,
+          "end": 3366.25,
+          "start_time": "00:55:08",
+          "end_time": "00:56:06",
+          "text": "the minimal cost is one. This is the minimum cost. And then the number of steps will be nine. So it's the cost of each aspect of each part. And it's just a number. And if nine is less than that, then it's the minimum cost of each part of this arc. Without a question, is 1, then it would explore at most 9 of these virtual tiers, right? 9 steps. And so that's what this represents. C star divided by epsilon, for example, 9 divided by 1 is 9. So the number of tiers that it will explore is C star, the optimal cost, divided by the smallest cost step you can take at any time. What is the time that it takes? And so it takes B to the C star divided by epsilon, right? So it has this breadth-first-like behavior, only that we cannot use S, we cannot use the depth. We have to use this C star divided by epsilon. Okay, so it's in the order B to the C star divided by epsilon.",
+          "segment_ids": [
+            998,
+            999,
+            1000,
+            1001,
+            1002,
+            1003,
+            1004,
+            1005,
+            1006,
+            1007
+          ],
+          "alignment": {
+            "paragraph_id": 58,
+            "slide": 64,
+            "start": 3308.0,
+            "end": 3366.25,
+            "start_time": "00:55:08",
+            "end_time": "00:56:06",
+            "confidence": 0.7443,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 59,
+          "start": 3367.13,
+          "end": 3427.32,
+          "start_time": "00:56:07",
+          "end_time": "00:57:07",
+          "text": "Yeah. How much space does it take? It needs to roughly store the last tier, so just like breadth-first search, except that here we have this cost, so it's in the order of B to the C star divided by epsilon. Okay. Is it complete? There are some conditions. Only when C star is finite, right? If there is some infinite cost, then the concept is no longer valid. And the smallest cost step needs to be larger. So if there is some infinite cost, then there is some infinite cost. Right? Make sense, okay? This is a very complicated concept, but we can still do this. Let's say that we have, let's say that we have this number one at C star divided by epsilon and the one at B star is another a function and therefore, this number one is greater than zero. Okay? If it would be negative, if epsilon is negative, then you will get into trouble. It will actually be optimal to keep consuming",
+          "segment_ids": [
+            1008,
+            1009,
+            1010,
+            1011,
+            1012,
+            1013,
+            1014,
+            1015,
+            1016,
+            1017
+          ],
+          "alignment": {
+            "paragraph_id": 59,
+            "slide": 64,
+            "start": 3367.13,
+            "end": 3427.32,
+            "start_time": "00:56:07",
+            "end_time": "00:57:07",
+            "confidence": 0.7792,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 60,
+          "start": 3427.32,
+          "end": 3440.58,
+          "start_time": "00:57:07",
+          "end_time": "00:57:21",
+          "text": "Epsilon must be larger than zero. In that case, yes, it will be complete because it searches one cost step at a time. Okay, is it optimal? Yes, but not for this lecture. A question?",
+          "segment_ids": [
+            1018,
+            1019,
+            1020,
+            1021,
+            1022,
+            1023
+          ],
+          "alignment": {
+            "paragraph_id": 60,
+            "slide": 64,
+            "start": 3427.32,
+            "end": 3440.58,
+            "start_time": "00:57:07",
+            "end_time": "00:57:21",
+            "confidence": 0.752,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 62,
+          "start": 3453.64,
+          "end": 3509.18,
+          "start_time": "00:57:34",
+          "end_time": "00:58:29",
+          "text": "Yes, so that's true. So we don't actually know the value of C star and we don't necessarily know the value of epsilon. We can compute the value of epsilon, but we might not know the value of C star. It's still a meaningful construct. You can still get some estimate of, for example, the magnitude of these solutions. And for example, if you're doing railway planning within Belgium or internationally, you know that internationally you will have much larger costs. And that can influence when you analyze different algorithms. You can see where does the C star appear? Is it in the exponent? And what is the rainfall and so forth? So it's still... It's true that we typically don't put an actual number on it. It still allows you to compare different algorithms. The same is for S, right? The actual shallow depth of the solution. You typically don't know, but you kind of like know,",
+          "segment_ids": [
+            1025,
+            1026,
+            1027,
+            1028,
+            1029,
+            1030,
+            1031,
+            1032,
+            1033,
+            1034,
+            1035,
+            1036,
+            1037,
+            1038,
+            1039,
+            1040,
+            1041,
+            1042,
+            1043,
+            1044,
+            1045
+          ],
+          "alignment": {
+            "paragraph_id": 62,
+            "slide": 64,
+            "start": 3453.64,
+            "end": 3509.18,
+            "start_time": "00:57:34",
+            "end_time": "00:58:29",
+            "confidence": 0.6556,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 64,
+          "start": 3519.39,
+          "end": 3549.72,
+          "start_time": "00:58:39",
+          "end_time": "00:59:10",
+          "text": "Where M is the height of the tree. But so the height, the way that the algorithm behaves, it doesn't actually care about the real height. It has these cost coefficients. So it always looks at what is the next, the one next highest cost.",
+          "segment_ids": [
+            1048,
+            1049,
+            1050,
+            1051,
+            1052,
+            1053
+          ],
+          "alignment": {
+            "paragraph_id": 64,
+            "slide": 64,
+            "start": 3519.39,
+            "end": 3549.72,
+            "start_time": "00:58:39",
+            "end_time": "00:59:10",
+            "confidence": 0.6474,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 65,
+          "start": 3555.06,
+          "end": 3573.34,
+          "start_time": "00:59:15",
+          "end_time": "00:59:33",
+          "text": "Yes, but it is worst case expressed in terms of this cost. So the worst case is all algorithms are order B to the M. Right, because if there's no solution, they will all explore the entire tree. So that's the worst worst case, but it doesn't allow for a meaningful comparison.",
+          "segment_ids": [
+            1054,
+            1055,
+            1056,
+            1057,
+            1058,
+            1059
+          ],
+          "alignment": {
+            "paragraph_id": 65,
+            "slide": 64,
+            "start": 3555.06,
+            "end": 3573.34,
+            "start_time": "00:59:15",
+            "end_time": "00:59:33",
+            "confidence": 0.6479,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 67,
+          "start": 3605.92,
+          "end": 3681.94,
+          "start_time": "01:00:06",
+          "end_time": "01:01:22",
+          "text": "it a bit more specific by introducing additional constants. No, we don't know. Yes, but we don't need to know the value. It's still a meaningful construct. That's what we do in complexity analysis. What are meaningful characteristic parameters of the problem? And then we express it in terms of those parameters. Yeah. Okay. I have to wrap up, I think, right? So let's do one more quiz. Yeah. So a similar visualization like before, except now there's another difference. Light blue is shallow water. It has a cost of one. Dark blue is deep water. It has a cost of two. Okay. So we'll first look at the two videos, and then I'll let you know what the difference is. I'll let you vote on only the last video. All right. So here's the first video. Okay. Don't say anything yet. Here's the second video. All right. So this second video, is",
+          "segment_ids": [
+            1064,
+            1065,
+            1066,
+            1067,
+            1068,
+            1069,
+            1070,
+            1071,
+            1072,
+            1073
+          ],
+          "alignment": {
+            "paragraph_id": 67,
+            "slide": 64,
+            "start": 3605.92,
+            "end": 3681.94,
+            "start_time": "01:00:06",
+            "end_time": "01:01:22",
+            "confidence": 0.6277,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 68,
+          "start": 3681.94,
+          "end": 3760.58,
+          "start_time": "01:01:22",
+          "end_time": "01:02:41",
+          "text": "it, yes, is it breadth-first search or is it uniform cost search? Just the last one, but yes, uniform cost search. And you saw that it slowed down, supposedly, when hitting the deep water. So good. We have only a few slides left, but let's do that next lecture. Thank you. All right. Good morning, everybody. Our previous lecture was about search algorithms. We've seen depth-first search, breadth-first search. We had just seen uniform cost search, and we were actually only three slides away from the end of the lecture. Because I forgot it was Wednesday, the time was a bit too short. So I'll just start by going over these three slide on the previous lecture before we start on the current lecture. So just a recap as so we saw breadth-first, breadth-first and depth-first search and then in uniform cost search the idea was to use as a to make a",
+          "segment_ids": [
+            1074,
+            1075,
+            1076,
+            1077,
+            1078,
+            1079,
+            1080,
+            1081,
+            1082,
+            1083,
+            1084
+          ],
+          "alignment": {
+            "paragraph_id": 68,
+            "slide": 64,
+            "start": 3681.94,
+            "end": 3760.58,
+            "start_time": "01:01:22",
+            "end_time": "01:02:41",
+            "confidence": 0.7968,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 69,
+          "start": 3760.58,
+          "end": 3817.76,
+          "start_time": "01:02:41",
+          "end_time": "01:03:38",
+          "text": "priority queue and so we're talking about search algorithms we have a frontier of nodes that we know about but that we still have to expand and so which one do we choose and so uniform cost search we would choose the one that has the lowest cost from the goal up to the current state and that is represented there on the frontier so the cost from the root to that node n right and then we saw that this corresponds to an algorithm that's doing like breadth first but instead of using the depth as a parameter over which it goes layer by layer we now have like these cost layers cost contours we call them cost contours and that's actually how the algorithm behaves. Right so it first searches for everything it will first search expand everything with cost one cost two cost three cost four and so forth and then for the theoretical analysis instead of just saying it always increases by one",
+          "segment_ids": [
+            1085,
+            1086,
+            1087,
+            1088,
+            1089,
+            1090,
+            1091,
+            1092,
+            1093,
+            1094,
+            1095,
+            1096,
+            1097
+          ],
+          "alignment": {
+            "paragraph_id": 69,
+            "slide": 64,
+            "start": 3760.58,
+            "end": 3817.76,
+            "start_time": "01:02:41",
+            "end_time": "01:03:38",
+            "confidence": 0.8018,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 70,
+          "start": 3817.76,
+          "end": 3887.46,
+          "start_time": "01:03:38",
+          "end_time": "01:04:47",
+          "text": "we said that it increases by epsilon and so the lowest cost action and then the total number of of contours that there are is this unknown optimal cost C star divided by epsilon and that's a quantity that we can reason over and then we analyzed space-and-time complexity okay and now we saw this little demo so which one is breadth first search and which one is uniform cost search and then we did a raise of hands and I think everybody correctly saw that here it's not expanding equally widely it was expanding on the light regions which have cost only 1tb which was E much quicker than on the darker reachers which have a cost of two so we saw this cost effect and this second video was the uniform cost search okay now some of you studied computer science in your bachelor and your master and you've seen this other algorithm this famous algorithm for computing the shortest",
+          "segment_ids": [
+            1098,
+            1099,
+            1100,
+            1101,
+            1102,
+            1103,
+            1104,
+            1105,
+            1106,
+            1107,
+            1108,
+            1109
+          ],
+          "alignment": {
+            "paragraph_id": 70,
+            "slide": 64,
+            "start": 3817.76,
+            "end": 3887.46,
+            "start_time": "01:03:38",
+            "end_time": "01:04:47",
+            "confidence": 0.808,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 65,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 66,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 67,
+      "slide_time": "01:04:47",
+      "paragraph_ids": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "paragraphs": [
+        {
+          "id": 71,
+          "start": 3887.46,
+          "end": 3949.96,
+          "start_time": "01:04:47",
+          "end_time": "01:05:50",
+          "text": "path to all other nodes in a given graph called Dijkstra's algorithm. Dijkstra was a fundamental Dutch computer scientist. So what actually is the difference between the type of search that you might have seen in such a computer science course and the standard Dijkstra algorithm and what I just explained, which is uniform cost search? So I think that's a very good question; it's one that reappears every year. So here's a slide about it for people that are familiar with this Dijkstra algorithm. So I've taken the pseudo code of the Dijkstra algorithm that's on Wikipedia, which is a commonly accepted way of implementing it. Okay, so a first very important difference is that whenever Dijkstra's algorithm is taught and whenever it is used, it is assumed that the whole graph that you're searching over is given to you upfront. Right? So it's an algorithm that is not applied within",
+          "segment_ids": [
+            1110,
+            1111,
+            1112,
+            1113,
+            1114,
+            1115,
+            1116,
+            1117,
+            1118,
+            1119,
+            1120,
+            1121
+          ],
+          "alignment": {
+            "paragraph_id": 71,
+            "slide": 67,
+            "start": 3887.46,
+            "end": 3949.96,
+            "start_time": "01:04:47",
+            "end_time": "01:05:50",
+            "confidence": 0.815,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 72,
+          "start": 3949.96,
+          "end": 4004.64,
+          "start_time": "01:05:50",
+          "end_time": "01:06:45",
+          "text": "AI within planning. What we're describing here, we're talking about state spaces. Right? We're talking about exploring state spaces, and Dijkstra is typically about exploring just on a physical graph, on a graph that you can actually store in computer memory. How can you explore the distance? How can you find this shortest distance from a source node to all other nodes? And so that it's a finite graph where all nodes are known upfront. This is a common assumption in Dijkstra, and if you've seen depth-first search before, that might have been a given assumption as well. Right? So as I said, in our case this is not what we're doing. We're talking about state spaces, so we don't know all of the nodes upfront, and we can even assume that they're huge and too large to instantiate and store in memory. Okay, and because in Dijkstra you can store all nodes, you know all of the nodes upfront.",
+          "segment_ids": [
+            1122,
+            1123,
+            1124,
+            1125,
+            1126,
+            1127,
+            1128,
+            1129,
+            1130,
+            1131,
+            1132,
+            1133
+          ],
+          "alignment": {
+            "paragraph_id": 72,
+            "slide": 67,
+            "start": 3949.96,
+            "end": 4004.64,
+            "start_time": "01:05:50",
+            "end_time": "01:06:45",
+            "confidence": 0.7662,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 73,
+          "start": 4004.64,
+          "end": 4067.52,
+          "start_time": "01:06:45",
+          "end_time": "01:07:48",
+          "text": "So the data structures will actually be lists or dictionaries over each of the nodes, and that's what we cannot do in AI planning because it requires us to know all of the states upfront and store them. A second very important difference is that because in AI planning we're talking about state spaces, we have this goal test, and typically a programmatic goal test that just tests: does my state satisfy all of the requirements to be a goal? And in Dijkstra it's different; there's not a specific goal. It's really to find the shortest path to all nodes or maybe to one specific one. But so okay, so the stopping criterion is different. And we would have in UCS we have a stopping criterion here; in Dijkstra's algorithm there's not. And then finally, so in the textbook Dijkstra implementation what you actually",
+          "segment_ids": [
+            1134,
+            1135,
+            1136,
+            1137,
+            1138,
+            1139,
+            1140,
+            1141,
+            1142,
+            1143,
+            1144
+          ],
+          "alignment": {
+            "paragraph_id": 73,
+            "slide": 67,
+            "start": 4004.64,
+            "end": 4067.52,
+            "start_time": "01:06:45",
+            "end_time": "01:07:48",
+            "confidence": 0.7372,
+            "method": "semantic"
+          }
+        },
+        {
+          "id": 74,
+          "start": 4067.52,
+          "end": 4127.36,
+          "start_time": "01:07:48",
+          "end_time": "01:08:47",
+          "text": "do is your queue and your frontier; it only stores the graph vertex. So this so a search node in the way that we've explained it here and the way that you should implement it in the project is actually the path from the root to a certain node, to a certain state. Right? So the entire path. And in standard Dijkstra algorithm you actually store that node of the original graph only, that node in itself, right, and not the entire path. And what that means is that when Dijkstra finishes, you do know the shortest path to the value; actually that's a so different side. You know the value of the shortest path to each of the nodes of your graph, but to actually reconstruct the path you need to apply some additional algorithm. You need to recompute, to do a backward search to reconstruct what that actual path was. Guess when Dijkstra you know the values",
+          "segment_ids": [
+            1145,
+            1146,
+            1147,
+            1148,
+            1149,
+            1150,
+            1151,
+            1152,
+            1153,
+            1154,
+            1155
+          ],
+          "alignment": {
+            "paragraph_id": 74,
+            "slide": 67,
+            "start": 4067.52,
+            "end": 4127.36,
+            "start_time": "01:07:48",
+            "end_time": "01:08:47",
+            "confidence": 0.8025,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 68,
+      "slide_time": "01:08:47",
+      "paragraph_ids": [
+        75
+      ],
+      "paragraphs": [
+        {
+          "id": 75,
+          "start": 4127.36,
+          "end": 4189.7,
+          "start_time": "01:08:47",
+          "end_time": "01:09:50",
+          "text": "but you need some additional work to actually know the path. And in this AI style it is a controlled application and then you can actually search. What we do is we actually store the path during search. So for some this is not exam material; this is really out of curiosity for people that wonder about that difference. Okay, so the summary of that lecture that I finished last Wednesday: and so we've assumed a known discrete state environment, observable, deterministic, also static, right? And then we've defined the search problem in terms of a set of states, a goal state, actions on the state, results of applying an action, a definition of whether it's a goal or not, and a cost for doing a transition. And we also saw that choosing the right representation is key. And then we saw this general search algorithm that can be used to explore an implicit state space graph, and the",
+          "segment_ids": [
+            1156,
+            1157,
+            1158,
+            1159,
+            1160,
+            1161,
+            1162,
+            1163,
+            1164,
+            1165,
+            1166,
+            1167,
+            1168,
+            1169,
+            1170,
+            1171,
+            1172,
+            1173,
+            1174,
+            1175,
+            1176,
+            1177,
+            1178,
+            1179,
+            1180,
+            1181,
+            1182,
+            1183,
+            1184,
+            1185
+          ],
+          "alignment": {
+            "paragraph_id": 75,
+            "slide": 68,
+            "start": 4127.36,
+            "end": 4189.7,
+            "start_time": "01:08:47",
+            "end_time": "01:09:50",
+            "confidence": 0.8169,
+            "method": "semantic"
+          }
+        }
+      ]
+    },
+    {
+      "slide": 69,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    },
+    {
+      "slide": 70,
+      "slide_time": null,
+      "paragraph_ids": [],
+      "paragraphs": []
+    }
+  ]
+}

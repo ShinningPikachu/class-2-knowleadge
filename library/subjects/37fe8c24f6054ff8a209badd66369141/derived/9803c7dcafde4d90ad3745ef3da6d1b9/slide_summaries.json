@@ -1,260 +1,569 @@
 {
   "metadata": {
-    "lecture_title": "Lecture 06: POS tagging (30 Oct)",
-    "source_file": "Slides.pdf",
-    "recording_available": false,
-    "explanation_method": "assistant-authored from slide content",
-    "slide_count": 62,
-    "created_at": "2026-11-11T19:18:47.033086+00:00"
+    "lecture_title": "Lecture 6: POS tagging (30 Oct)",
+    "section_label": "Slide",
+    "completed": 62,
+    "total": 62,
+    "is_partial": false
   },
   "slides": [
     {
       "slide": 1,
-      "summary": "Part-of-speech (POS) tagging assigns each token a grammatical category such as noun, verb, determiner, or adjective. The task is sequence labeling: infer one tag for every word using lexical evidence and surrounding context."
+      "title": "Natural Language Processing:",
+      "summary": "This lecture introduces Part-of-Speech (POS) tagging within the field of Natural Language Processing, presented by Miryam de Lhoneux at KU Leuven. POS tagging is a fundamental task in computational linguistics that involves labeling each word in a text with its corresponding grammatical category, such as noun, verb, or adjective, to enable machines to understand sentence structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 2,
-      "summary": "The lecture moves from the tagging problem and tagsets to probabilistic sequence models (HMMs), dynamic programming with Viterbi, conditional random fields (CRFs), and neural models. The progression is from hand-defined probabilities to learned contextual representations."
+      "title": "Introduction",
+      "summary": "This lecture introduces Part-of-Speech (POS) tagging within Natural Language Processing, outlining a progression from foundational probabilistic models to modern deep learning approaches. The session covers Hidden Markov Models and Viterbi decoding as classical methods, followed by Conditional Random Fields (CRFs), before concluding with neural network-based POS tagging and a summary of future directions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 3,
-      "summary": "Given words x1 through xn, predict tags y1 through yn; the output aligns one label with each input token. Because a decision depends on both the word and its context, the model should choose a coherent tag sequence."
+      "title": "Introduction",
+      "summary": "Part-of-speech (POS) tagging is a fundamental task in natural language processing that maps a sequence of input words ($x_1, x_2, \\dots, x_n$) to a corresponding sequence of output POS tags ($y_1, y_2, \\dots, y_n$). This process assigns grammatical categories, such as nouns or verbs, to each word in a sentence based on its context and usage.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 4,
-      "summary": "Open-class words (nouns, verbs, adjectives, adverbs, numerals, and interjections) readily gain new members. Closed-class function words (pronouns, determiners, auxiliaries, conjunctions, prepositions, and particles) form smaller, more stable sets. These classes offer useful clues but do not resolve every ambiguous word."
+      "title": "Introduction",
+      "summary": "Part-of-speech (POS) tagging is the task of assigning grammatical categories to words within a sentence. For instance, in \"Janet will back the bill,\" the system identifies \"Janet\" and \"bill\" as nouns, \"will\" as an auxiliary, \"back\" as a verb, and \"the\" as a determiner. These tags encompass various classes such as proper and common nouns, main verbs, auxiliaries, adjectives, adverbs, pronouns, prepositions, numbers, and interjections, which are broadly organized into two main categories.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 5,
-      "summary": "The same spelling can take different tags: book is a noun in “I read a book” and a verb in “I will book a flight”. A tagger cannot assign a fixed label to a word type; it must use sentence context."
+      "title": "Introduction",
+      "summary": "Part-of-speech (POS) tagging assigns grammatical categories to words, distinguishing between content words that carry semantic meaning and function words that serve a grammatical role. While some words like \"slowly\" have fixed tags, the task is complicated by ambiguity where a single word, such as \"book,\" can function as either a noun or a verb depending on context. This variability demonstrates that POS tagging requires resolving multiple possible interpretations rather than simply applying static rules to every word in a sentence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 6,
-      "summary": "Corpus counts reveal an imbalance: most distinct word types occur with only one tag, yet common ambiguous types appear so often that they account for many tokens. A system must handle ambiguity even if it affects a minority of vocabulary entries."
+      "title": "Introduction",
+      "summary": "Although the majority of word types in the Brown and WSJ corpora are unambiguous, Part-of-Speech tagging remains challenging because ambiguous words occur with high frequency. While only a minority of vocabulary items require disambiguation, these frequent words account for 55% to 67% of all word tokens, meaning that most actual occurrences in text need resolution. This distinction highlights that the difficulty of POS tagging stems not from the number of ambiguous words, but from their prevalence in real-world usage.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 7,
-      "summary": "A baseline labels each word with its most frequent tag in the training data. The cited result reaches about 92% token accuracy on WSJ, but only 55% of sentences are entirely correct; performance also drops in new domains and languages."
+      "title": "Introduction",
+      "summary": "Although most word types are unambiguous, frequent ambiguous words like \"A\" (determiner vs. noun) are often easy to disambiguate because one tag is significantly more probable. A baseline assigning the most frequent tag per word achieves 92% accuracy on Wall Street Journal text, nearing human performance at 97%. However, this high token-level accuracy masks a 55% whole-sentence accuracy rate, as any single error invalidates the sentence, and performance degrades significantly outside standardized news domains or in other languages.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 8,
-      "summary": "POS tags add lexical categories before a parser builds dependencies. In the example, labels help identify “Who” as the subject, “developed” as the verb, and the object and its modifiers. Parsing can then connect words into grammatical relations."
+      "title": "Introduction",
+      "summary": "Part-of-speech (POS) tagging is essential for syntactic parsing, which analyzes sentence structure by identifying the main verb as the root, pronouns as subjects, and noun phrases as objects. In the example \"Who developed the algorithm for the black hole image,\" POS tags serve as critical cues to map these components: the verb \"developed\" anchors the root, while determiners and prepositions help define modifying phrases. This tagging sequence enables the construction of a syntactic tree that reveals grammatical relationships between words.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 9,
-      "summary": "French commonly places an adjective after its noun (“la pomme rouge”), while English usually places it before (“the red apple”). POS tags identify nouns and adjectives so a translation system can reorder them appropriately."
+      "title": "Introduction",
+      "summary": "Part-of-speech (POS) tagging provides essential information for constructing syntactic trees and enables machine translation by resolving systematic word-order differences between languages. For instance, translating the French phrase \"la pomme rouge\" (determiner-noun-adjective) into English requires reordering to \"the red apple\" (determiner-adjective-noun), a process guided by POS tags. Additionally, this tagging supports sentiment analysis, where identifying parts of speech helps determine whether a sentence expresses a positive or negative rating.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 10,
-      "summary": "POS tags can support sentiment analysis by locating adjectives in reviews. The example labels evaluative words such as “amazing”, “good”, “bad”, and “cheap”, separating them from nouns, verbs, and function words so downstream analysis can focus on useful cues."
+      "title": "Introduction",
+      "summary": "Sentiment analysis leverages Part-of-Speech (POS) tagging to identify adjectives as primary cues for determining emotional tone. For instance, phrases like \"amazing customer service\" indicate positive sentiment, while \"not good\" or \"I didn't get what was promised\" signal negative sentiment. By highlighting these adjectives, NLP systems can effectively extract the underlying polarity of text.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 11,
-      "summary": "Text-to-speech needs more than spelling: the pronunciation of words such as “lead”, “resume”, and “report” can depend on their grammatical role and context. POS tags help select the intended pronunciation and prosody."
+      "title": "Introduction",
+      "summary": "Part-of-Speech (POS) tagging identifies the grammatical category of each word in a sentence, which is essential for resolving pronunciation ambiguities in text-to-speech systems. For instance, knowing whether \"lead\" functions as a noun or verb, or if \"resume\" means to continue or a CV, ensures correct audio output. This disambiguation capability also supports broader Natural Language Processing tasks by providing accurate syntactic structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 12,
-      "summary": "POS tagging is one example of sequence tagging: assign a label to each token while preserving token order. The same model ideas can support named entity recognition and other word-level labeling tasks."
+      "title": "Introduction",
+      "summary": "Part-of-speech (POS) tagging serves as a foundational example of sequence tagging, a prevalent task type in natural language processing where models and algorithms developed for it apply broadly to other tasks like Named Entity Recognition. Understanding POS tags is practically useful for applications such as text-to-speech, where distinguishing between homographs like \"lead\" (noun: /lɛd/, verb: /liːd/) or \"resume\" determines correct pronunciation. While this lecture focuses specifically on POS tagging, the underlying principles extend to related sequence labeling problems discussed in standard NLP textbooks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 13,
-      "summary": "Named entity recognition marks spans such as dates, organizations, people, and works of art. The annotated sentence shows that labels attach to tokens and may span multiple words, making NER another sequence-labeling problem."
+      "title": "Introduction",
+      "summary": "Named Entity Recognition (NER) is a core Natural Language Processing task that identifies and classifies specific entities within unstructured text. This process often follows Part-of-Speech (POS) tagging, which assigns grammatical categories to words, providing the foundational linguistic structure necessary for accurate entity detection.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 14,
-      "summary": "BIO encoding marks the first token of an entity with B, later tokens with I, and tokens outside entities with O. In the example, “New York” is a location span and “Michael Jeffrey Jordan” is a person span. Token labels can therefore represent multiword boundaries."
+      "title": "Introduction",
+      "summary": "Named Entity Recognition (NER) identifies entities such as people, organizations, and dates in text by treating it as a word-level sequence tagging task. The BIO scheme assigns tags to indicate whether a word is part of an entity and its specific position: 'B' marks the beginning, 'I' denotes internal parts, and 'O' signifies words outside any entity. This approach allows the system to distinguish not only the entity type but also the precise boundaries of multi-word entities within a sentence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 15,
-      "summary": "Tagsets differ in size and detail. This lecture uses Universal Dependencies, a cross-linguistic set of 17 coarse-grained POS categories. A shared inventory makes comparisons across languages easier, while giving up some fine distinctions."
+      "title": "Introduction",
+      "summary": "Part-of-speech (POS) tagging employs various tagsets with differing levels of granularity, ranging from coarse-grained sets of 15 tags to fine-grained sets of up to 600. This variation reflects whether specific distinctions, such as proper versus common nouns or verb tenses, are encoded. This lecture utilizes the Universal Dependencies (UD) standard, a cross-linguistic framework containing only 17 coarse-grained tags, which is chosen for its applicability across many languages; further details on UD will be covered in Lecture 8.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 16,
-      "summary": "This section introduces hidden Markov models as a generative approach to POS tagging, then shows how Viterbi finds the best tag path. Later sections replace the HMM’s limited feature set with CRFs and neural representations."
+      "title": "Hidden Markov Models",
+      "summary": "This section outlines the progression of Part-of-Speech (POS) tagging methods, beginning with an introduction to Hidden Markov Models (HMMs). The discussion proceeds to Viterbi decoding as the algorithm for finding the most likely tag sequence, followed by Conditional Random Fields (CRFs), and concludes with modern neural network approaches. This structure provides a comprehensive overview of the evolution from probabilistic graphical models to deep learning techniques in natural language processing.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 17,
-      "summary": "Evidence comes from a word’s identity and neighboring tags. “Arrow” strongly suggests a noun; “book” is ambiguous. Tag transitions also help: determiners usually precede adjectives or nouns, while two determiners rarely occur consecutively."
+      "title": "Hidden Markov Models",
+      "summary": "Hidden Markov Models encode two primary sources of knowledge for Part-of-Speech tagging: the identity of the word itself and the tags of surrounding words. While some words like \"arrow\" have a single unambiguous tag, others like \"book\" require probabilistic analysis to select the most likely tag among possibilities. Additionally, the model leverages linguistic constraints where specific tag sequences are rare or impossible, such as two determiners appearing consecutively, while others, like a determiner followed by an adjective or noun, are highly probable.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 18,
-      "summary": "The HMM generates a sentence by choosing each tag from the preceding tag, then choosing a word from the current tag. This makes tags a first-order Markov chain and treats word emissions as conditionally independent given the tags."
+      "title": "Hidden Markov Models",
+      "summary": "Hidden Markov Models provide a probabilistic generative framework for Part-of-Speech tagging by simulating sentence creation through sequential tag and word selection. The process begins with a start tag, then iteratively chooses each subsequent tag based solely on the previous one (a bigram assumption) and emits a word conditioned only on that specific tag. This approach relies on strong assumptions: tags depend exclusively on their immediate predecessor to capture patterns like determiners rarely following other determiners, while words are treated as independent of one another given their assigned tags.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 19,
-      "summary": "The joint score for a sentence and tag sequence multiplies each transition P(t_i|t_(i-1)) by each emission P(w_i|t_i), then includes an end transition. Comparing candidate tag paths uses both grammatical sequence likelihood and word-tag compatibility."
+      "title": "Hidden Markov Models",
+      "summary": "Hidden Markov Models define the joint probability of a sentence and its part-of-speech tags as the product of transition probabilities (current tag given the previous tag) and emission probabilities (current word given the current tag). This calculation incorporates start and end symbols to account for sequence boundaries, effectively treating the system as a language model over both words and tags. The formulation assumes that the number of words equals the number of tags in the sequence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 20,
-      "summary": "View each tag as a state in a Markov chain. Arcs encode transition probabilities between tags; the path begins at a start state and ends at an end state. The chain captures local grammatical patterns such as likely neighboring categories."
+      "title": "Hidden Markov Models",
+      "summary": "Hidden Markov Models can be visualized as a stochastic finite state machine where sentences are generated by traversing states in a graph, with each state representing a specific part-of-speech tag like a verb or noun. The movement between these states is governed by transition probabilities, defined mathematically as $P(t_i = s' | t_{i-1} = s)$, which represent the likelihood of a current tag given the immediately preceding tag. This framework provides a probabilistic mechanism for modeling sequential dependencies in natural language processing tasks such as POS tagging.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 21,
-      "summary": "Rows condition on the previous tag and columns list the next tag. Corpus estimates show patterns such as proper nouns often starting sentences, auxiliaries commonly preceding verbs, and adjectives often followed by nouns. Each complete row should form a probability distribution."
+      "title": "Hidden Markov Models",
+      "summary": "Hidden Markov Models for Part-of-Speech tagging utilize transition probabilities estimated from the WSJ corpus to predict the next grammatical tag based on the previous one. The model captures linguistic patterns such as proper nouns frequently initiating sentences (P(PROPN|<s>) ≈ 0.28), modal verbs (AUX) being almost exclusively followed by bare verbs, and adjectives commonly preceding nouns. These statistical dependencies allow the system to determine the most likely sequence of tags for a given sentence structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 22,
-      "summary": "The teaching table intentionally omits many entries, so a visible row does not sum to one. A valid transition model must include all possible next tags, and the probabilities in each row must sum to one."
+      "title": "Hidden Markov Models",
+      "summary": "Hidden Markov Models utilize transition probabilities, such as $P(t_i | t_{i-1})$, estimated from the Wall Street Journal corpus to model Part-of-Speech tagging sequences. These values reflect linguistic patterns where proper nouns frequently initiate sentences, verbs often follow auxiliaries, and adjectives precede nouns. Although the displayed table is incomplete, every row in the full transition matrix must sum to one, representing a probability distribution over the next state given the previous tag.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 23,
-      "summary": "An HMM state also emits an observed word. P(w_i|t_i) is the emission probability: it measures how likely a word is under a tag, complementing the transition model’s probability of moving between tags."
+      "title": "Hidden Markov Models",
+      "summary": "In Hidden Markov Models for tasks like POS tagging, each state emits a word with a specific likelihood known as the emission or output probability, formally defined as $P(w_i = w | t_i = s)$. This represents the probability of generating a particular word given the current tag or state; for instance, when in a \"verb\" state, the model assigns distinct probabilities to emitting words like \"like\" or \"flies.\" These emission probabilities are typically estimated from large corpora, such as the Wall Street Journal dataset.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 24,
-      "summary": "Emission estimates connect words to tags: “Janet” is likely under PROPN, “will” under AUX, and “the” under DET. Words can still have several possible tags, so the emission distribution is not a deterministic dictionary."
+      "title": "Hidden Markov Models",
+      "summary": "Hidden Markov Models for POS tagging estimate transition and emission probabilities by counting frequencies in a corpus, such as the WSJ. Transition probabilities are calculated as the frequency of tag bigrams divided by the count of the preceding tag, while emission probabilities measure how often a specific word appears given a tag. Although manually annotated data inevitably contains noise—evidenced by anomalies like \"the\" appearing as a proper noun—the model represents observed words and unobserved tags as nodes in a graphical structure where arcs denote conditional dependencies.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 25,
-      "summary": "Maximum-likelihood estimates use corpus counts. Divide a tag-transition count by the count of its previous tag; divide a tag-word count by the count of that tag. These normalized frequencies estimate transition and emission probabilities."
+      "title": "Hidden Markov Models",
+      "summary": "Hidden Markov Models (HMLMs) are applied in Natural Language Processing for Part-of-Speech (POS) tagging by estimating transition and emission probabilities using Maximum Likelihood Estimation. The probability of a tag given the previous tag, $P(t_i|t_{i-1})$, is calculated as the count of the bigram $(t_{i-1}, t_i)$ divided by the count of the preceding tag $t_{i-1}$. Similarly, the emission probability of a word given a tag, $P(w_i|t_i)$, is derived from the count of the pair $(t_i, w_i)$ divided by the total count of the tag $t_i$.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 26,
-      "summary": "In the graphical model, shaded nodes are observed words and unshaded nodes are hidden tags. Arrows show conditional dependencies: each tag depends on the previous tag, and each word depends on its tag. This diagram encodes the HMM assumptions."
+      "title": "Hidden Markov Models",
+      "summary": "A Hidden Markov Model (HMM) for part-of-speech tagging is represented as a graphical model where nodes denote random variables, with shaded nodes indicating observed words and unshaded nodes representing hidden tags. Directed arcs between these nodes signify causal dependencies, specifically modeling the conditional probabilities that govern how hidden states influence observable outputs in natural language processing tasks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 27,
-      "summary": "To score “Unicorns bring joy” with NOUN-VERB-NOUN, multiply the start-to-NOUN transition, the NOUN-to-VERB and VERB-to-NOUN transitions, each word’s emission under its proposed tag, and the final transition. A single path receives one joint probability."
+      "title": "Hidden Markov Models",
+      "summary": "To compute the probability of a tagged sentence in a Hidden Markov Model, multiply all transition probabilities by all emission probabilities. For the example \"Unicorns/NOUN bring/VERB joy/NOUN,\" this involves calculating the likelihood of tag sequences (e.g., NOUN starting the sentence, VERB following NOUN) and word generation (e.g., NOUN emitting \"Unicorns\"), while including the transition to the end-of-sentence symbol. The final probability is the product of these conditional probabilities across the entire sequence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 28,
-      "summary": "At prediction time the words are visible but their tags are hidden. The goal is to find the most probable state path that could have emitted those words. “Hidden” describes unavailable labels; “Markov” describes limited dependence on previous tags."
+      "title": "Hidden Markov Models",
+      "summary": "Hidden Markov Models (HMMs) aim to identify the most probable tag sequence for an untagged sentence, as calculating joint probabilities alone is insufficient for practical tagging. The \"hidden\" aspect signifies that while words (emissions) are observed at test time, the tags (states) remain latent variables. The model relies on a Markov independence assumption, where each state depends only on a fixed number of preceding states; specifically, this formulation considers just the immediately previous tag to determine the optimal path given the word sequence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 29,
-      "summary": "This section shifts from scoring a proposed tag sequence to searching for the best sequence. The next slides derive the objective and compare exhaustive search, greedy tagging, and Viterbi dynamic programming."
+      "title": "Viterbi decoding",
+      "summary": "This section introduces Viterbi decoding as a core topic within the broader course outline on Part-of-Speech (POS) tagging. The lecture structure positions this algorithm after foundational concepts like Hidden Markov Models and before advanced methods such as Conditional Random Fields and neural network approaches. As an agenda item, it signals the upcoming transition from theoretical model definitions to practical dynamic programming techniques used for finding the most likely sequence of tags in natural language processing tasks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 30,
-      "summary": "Choose T to maximize P(T|W). By Bayes’ rule this is proportional to P(W|T)P(T); P(W) is constant across candidate tag sequences, so it can be dropped for the argmax. The model combines fit to the words with the prior probability of the tag sequence."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding identifies the optimal tag sequence $T$ for an untagged sentence $W$ by maximizing the conditional probability $P(T|W)$. Applying Bayes' rule transforms this into finding the sequence that maximizes the product of the emission probability $P(W|T)$ and the prior probability $P(T)$, while dropping the constant denominator $P(W)$ since it does not affect the arg max calculation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 31,
-      "summary": "In the HMM, P(T) factors into tag transitions and P(W|T) factors into emissions. Each path score is therefore a product of local transition and emission factors. This factorization makes efficient dynamic programming possible."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding finds the most probable tag sequence $T$ for a word sequence $W$ by maximizing $P(W|T)P(T)$, as the denominator in Bayes' rule is constant and can be ignored. This objective decomposes into the product of transition probabilities, representing the likelihood of each tag given its predecessor, and emission probabilities, representing the likelihood of each word given its current tag. The algorithm thus identifies the optimal path through the Hidden Markov Model by evaluating these combined probabilities rather than calculating absolute posterior values.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 32,
-      "summary": "One simple idea is to enumerate every possible tag sequence, score each one, and choose the best. That is correct in principle, but the number of alternatives grows quickly with sentence length, making exhaustive search impractical."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding aims to find the optimal tag sequence $T^*$ for a given word sequence $W$ by maximizing $P(T|W)$, calculated as the product of transition and emission probabilities. While one could theoretically enumerate all possible sequences to select the best, this approach is computationally infeasible because the search space grows exponentially ($c^n$) with sentence length $n$ and tag count $c$. Consequently, brute-force enumeration causes the search space to explode for large inputs, necessitating a more efficient algorithm.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 33,
-      "summary": "With c tag choices at each of n positions, there are c^n possible sequences. Even a modest tagset makes this enormous for ordinary sentences. Efficient decoding must reuse partial results instead of exploring every complete path."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding addresses the computational challenge of finding the optimal sequence of part-of-speech tags for a sentence. With $c$ possible tags for each of the $n$ words, there are $c^n$ potential tag sequences, causing the search space to grow exponentially with sentence length. This exponential growth makes it computationally infeasible to efficiently enumerate all possible sequences for any but the smallest values of $n$, necessitating a more efficient algorithmic approach than brute-force enumeration.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 34,
-      "summary": "Greedy tagging picks the best current tag from limited context; a locally strong choice can block a better full path. In “One bit me”, “bit” must be a verb in context, even if a local choice favors a noun analysis. Global sequence constraints resolve it."
+      "title": "Viterbi decoding",
+      "summary": "Greedy tagging assigns part-of-speech labels by sequentially selecting the tag that maximizes the product of transition and emission probabilities, $P(t_i|t_{i-1})P(w_i|t_i)$, achieving linear time complexity $O(TN)$. However, this approach yields locally optimal choices that can result in suboptimal global sequences. For instance, in \"one bit me,\" greedily tagging \"bit\" as a NOUN based solely on the preceding word \"one\" ignores the full sentence context where \"bit\" functions as a VERB.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 35,
-      "summary": "The lattice shows candidate tags at each word and the transitions between them. A path through “Janet will back the bill” is scored as a whole; Viterbi keeps the best partial path to each state instead of enumerating every full path."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding employs dynamic programming to identify the globally optimal part-of-speech tag sequence for a sentence, ensuring context-dependent accuracy such as correctly tagging \"bit\" as a verb. Similar to minimum edit distance and beam search, it utilizes a chart-based lattice where rows represent possible tags; the algorithm fills cells by storing and retaining only the best path at each time step. This process efficiently navigates the tree of potential paths to determine the single most probable sequence rather than making independent local decisions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 36,
-      "summary": "Viterbi initializes scores for the first word by multiplying start-state transition probabilities by emission probabilities. For “I”, the PRON path receives the strongest nonzero score; impossible word-tag pairs remain at zero."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding initializes the first column of the dynamic programming table by calculating the joint probability $P(t_i|w_i)$ for each possible part-of-speech tag given the first word. This value is computed as the product of the start transition probability $P(t_i|\\langle s \\rangle)$ and the emission probability $P(w_i|t_i)$. For the sentence \"I want to race,\" tags with zero emission probabilities result in a total score of zero, while valid combinations like PRON for \"I\" yield a non-zero probability of 0.025.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 37,
-      "summary": "For “want”, compute one score per possible current tag: take the best previous-state score, multiply by the transition into the candidate tag and the word’s emission. Keep the maximizing predecessor so the eventual sequence can be reconstructed."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding determines the most probable part-of-speech tag sequence by filling a dynamic programming table, where each cell represents the maximum probability of reaching a specific tag at a given word position. The algorithm calculates these values by multiplying the best previous path probability, the transition probability to the current tag, and the emission probability of the observed word. As demonstrated with the sentence \"I want to race,\" paths with zero transition or emission probabilities are pruned, ensuring only valid sequences contribute to the final optimal tag assignment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 38,
-      "summary": "The table illustrates the recurrence for the second token. Each candidate tag combines a prior path score with the transition and emission for “want”; the winning score is stored for later positions, not just the locally best tag."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding computes the most probable sequence of part-of-speech tags by filling a dynamic programming table, where each cell represents the maximum probability path to that state. As demonstrated while processing the phrase \"I want to,\" the algorithm calculates scores for transitions like PART by taking the maximum of incoming paths multiplied by transition and emission probabilities, effectively pruning impossible sequences with zero probability. This process follows the recurrence relation $P(t_i|w_{1:i}) = \\max_k P(t_k|w_{1:i-1})P(t_i|t_k)P(w_i|t_i)$ to efficiently determine the optimal tag sequence for POS tagging.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 39,
-      "summary": "The next table columns apply the same recurrence to “to” and “race”. For each possible tag, retain only its best incoming path and include the current word’s emission. This compact table carries the evidence from all earlier words forward."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding fills a dynamic programming chart column by column to find the most probable part-of-speech tag sequence for a sentence like \"I want to race.\" The first column calculates scores by multiplying transition probabilities from the start symbol with emission probabilities for the initial word. Subsequent columns add complexity by maximizing over previous states, combining the best path probability up to the prior word, the transition probability to the current tag, and the emission probability of the current word given that tag.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 40,
-      "summary": "Backtrace from the highest-scoring final state to recover the chosen tags: PRON, VERB, PART, VERB. Backpointers make the globally best sequence recoverable from the compact dynamic-programming table."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding identifies the most probable sequence of part-of-speech tags by computing the maximum probability for each cell, derived from multiplying transition and emission probabilities with all possible previous states. The algorithm stores only the highest value per cell along with a back pointer to its predecessor, enabling efficient path recovery even when multiple paths exist or when zero probabilities simplify calculations to a single viable option.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 41,
-      "summary": "A bigram HMM only sees the previous tag and struggles to include arbitrary clues such as capitalization (“us” versus “US”). Higher-order tag contexts expand the state space; adding richer features cleanly is a general weakness of generative models."
+      "title": "Viterbi decoding",
+      "summary": "Viterbi decoding recovers the optimal tag sequence via a straightforward backtrace once the dynamic programming table is filled. However, standard bigram HMMs offer limited context by considering only the previous tag, prompting extensions to higher-order n-grams or arbitrary features like capitalization (e.g., distinguishing \"us\" as PRON from \"US\" as PROPN) to achieve high accuracy. While necessary, incorporating these features is computationally expensive and difficult to combine in a principled way, reflecting a general limitation of generative models.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 42,
-      "summary": "Generative HMMs model how tags and words are produced. Discriminative models directly model P(T|W) and can use features of the observed sentence. A conditional random field is a discriminative model designed for structured label sequences."
+      "title": "Viterbi decoding",
+      "summary": "Generative models like Hidden Markov Models struggle to incorporate arbitrary features, such as capitalization cues for distinguishing pronouns from proper nouns, in a principled way. Discriminative models overcome this limitation by directly modeling the conditional probability of tag sequences given words using sequential multinomial logistic regression. Conditional Random Fields (CRFs) serve as these discriminative sequence models, enabling the effective integration of diverse features to achieve higher accuracy in tasks like Part-of-Speech tagging.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 43,
-      "summary": "This section introduces CRFs as a way to keep sequence-level decoding while using more flexible evidence from the input. The lecture then extends the same tagging task from hand-designed features to neural features."
+      "title": "CRF",
+      "summary": "This section outlines the progression of sequence modeling techniques for Part-of-Speech (POS) tagging, moving from foundational concepts to advanced applications. The curriculum introduces Hidden Markov Models and Viterbi decoding before transitioning to Conditional Random Fields (CRFs), which are subsequently integrated with neural networks. This structured approach culminates in a summary and outlook on modern NLP methods for POS tagging.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 44,
-      "summary": "A linear-chain CRF assigns a globally normalized conditional probability to a tag sequence given the whole word sequence. It sums weighted feature scores along the path, then normalizes against the scores of all candidate tag sequences."
+      "title": "CRF",
+      "summary": "Conditional Random Fields (CRFs) represent a shift from Hidden Markov Models to a discriminative approach for sequence labeling tasks like Part-of-Speech tagging. Adapted from sequential multinomial logistic regression, the CRF tagger calculates the conditional probability of a tag sequence given words using an exponential function of weighted features, normalized over all possible tag sequences. This formulation allows the model to directly optimize the boundary between classes without modeling the input distribution.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 45,
-      "summary": "CRF features can first mirror a bigram HMM: at each position, score the previous and current tags together with the current word. The chain still enforces dependencies between adjacent tags, but feature weights are learned discriminatively."
+      "title": "CRF",
+      "summary": "Conditional Random Fields (CRFs) extend Hidden Markov Models (HMMs) for tasks like Part-of-Speech tagging by utilizing the same local information as a bigram HMM. The model defines a feature function $F_k(W, T)$ that sums over the sequence, evaluating features based on the previous tag ($t_{i-1}$), current tag ($t_i$), and current word ($w_i$). This formulation allows CRFs to capture dependencies between adjacent tags while conditioning directly on the entire input observation sequence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 46,
-      "summary": "CRFs can use features of the full input W and position i, not just the current token. Capitalization, suffixes, surrounding words, and other evidence can influence a tag while the model still scores a coherent sequence."
+      "title": "CRF",
+      "summary": "Conditional Random Fields (CRFs) extend Hidden Markov Models by replacing probability distributions with weighted arbitrary features, such as the full sentence context, rather than just local tag-word pairs. The model scores a tag sequence by summing these feature weights, while the normalization denominator is often ignored during inference because it remains constant for a given word sequence when finding the optimal path (argmax). This flexibility allows CRFs to incorporate complex, non-local information that standard HMMs cannot easily represent.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 47,
-      "summary": "CRFs can still use Viterbi because the sequence score factors along neighboring tags. The dynamic-programming recurrence uses learned feature-based scores instead of HMM transition and emission probabilities, while keeping the same search strategy."
+      "title": "CRF",
+      "summary": "Conditional Random Fields (CRFs) utilize the Viterbi algorithm for decoding, similar to Hidden Markov Models (HMMs), but differ in how probability cells are calculated. While HMMs compute probabilities using transition and emission terms, CRFs replace these with feature functions $f_k$ that depend on the previous tag, current tag, entire observation sequence $W$, and position $i$. This distinction allows CRFs to incorporate global context for tasks like Part-of-Speech tagging.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 48,
-      "summary": "Neural tagging replaces hand-crafted feature templates with representations learned from data. A network can encode each token in context, and a structured decoder can use those representations to produce a consistent tag sequence."
+      "title": "POS tagging with neural networks",
+      "summary": "Neural networks improve Part-of-Speech (POS) tagging by automatically learning feature representations for word sequences, replacing manual feature engineering. These learned features feed directly into existing Conditional Random Field (CRF) models, which remain the core decoding mechanism. In practice, the Viterbi algorithm is still used to find the optimal tag sequence, but its cell calculations shift from computing probabilities to evaluating weighted scores derived from the neural network's output.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 49,
-      "summary": "A neural network computes features f_k(W,i) for the word at position i in its sentence. These contextual features can represent evidence that is difficult to specify manually, then feed a tagger or CRF."
+      "title": "POS tagging with neural networks",
+      "summary": "POS tagging with neural networks replaces manual feature engineering by using a neural network to automatically learn and extract the feature function $f_k(W, i)$ for a given word sequence $W$ at position $i$. This approach leverages the model's capacity to derive relevant contextual representations directly from the input data, streamlining the process of assigning part-of-speech labels.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 50,
-      "summary": "An LSTM processes a sequence while carrying a hidden state forward, allowing later token representations to depend on earlier words. Its gates regulate what to retain or update, helping it capture longer context than a fixed window."
+      "title": "POS tagging with neural networks",
+      "summary": "Part-of-speech (POS) tagging can be implemented using neural networks, specifically Long Short-Term Memory (LSTM) architectures. LSTMs are a type of recurrent neural network designed to capture long-range dependencies in sequential data, making them effective for determining the grammatical category of each word in a sentence based on its context. This approach represents a shift from traditional statistical methods by leveraging deep learning models to process linguistic sequences.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 51,
-      "summary": "A bidirectional LSTM runs one LSTM left-to-right and another right-to-left. Combining their hidden states gives each token information from preceding and following words, useful when its tag depends on context on either side."
+      "title": "POS tagging with neural networks",
+      "summary": "While standard LSTMs process sequences left-to-right, capturing only left context, Bidirectional LSTMs (BiLSTMs) overcome this limitation by running separate forward and backward passes through the sequence. This architecture generates a word representation that integrates information from both preceding and succeeding contexts. These dual representations are combined via element-wise summation, averaging, or concatenation to produce a comprehensive feature vector for POS tagging.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 52,
-      "summary": "The BiLSTM produces contextual features for each word; a CRF scores the complete tag sequence and Viterbi decodes the best path. The diagram assigns one label per token, including punctuation, while the CRF coordinates neighboring labels."
+      "title": "POS tagging with neural networks",
+      "summary": "Neural network approaches to Part-of-Speech (POS) tagging often utilize a BiLSTM-CRF architecture. This model combines Bidirectional Long Short-Term Memory networks, which capture contextual information from both past and future tokens in a sequence, with a Conditional Random Field layer that optimizes the final tag sequence by considering label dependencies.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 53,
-      "summary": "This design separates representation and structured prediction: the BiLSTM supplies features for the sentence and current word, the CRF computes P(T|W), and Viterbi returns the highest-scoring tag sequence."
+      "title": "POS tagging with neural networks",
+      "summary": "In neural POS tagging, a BiLSTM generates contextual word representations used as features for a Conditional Random Field (CRF), which computes the probability of a tag given a word while Viterbi decoding finds the optimal sequence. Although this architecture is exemplified by Ma and Hovy (2016), modern approaches often replace the BiLSTM with transformers and substitute the CRF layer with a simple softmax function to compute tag probabilities directly.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 54,
-      "summary": "Transformer outputs can provide contextual features for each token. One option feeds them to a CRF and uses Viterbi; another applies a softmax independently at each position and chooses the argmax tag, trading sequence-level constraints for simplicity."
+      "title": "POS tagging with neural networks",
+      "summary": "In neural POS tagging, a transformer encodes word embeddings into contextual features used to compute tag probabilities $P(t_i|w_i)$. While a CRF with Viterbi decoding can model dependencies between tags, an alternative approach applies a softmax function for greedy decoding by selecting the argmax tag. These transformers are initially pre-trained on massive datasets for language modeling and subsequently fine-tuned for specific tagging tasks, as demonstrated in Devlin et al. (2019).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 55,
-      "summary": "The transformer encoder contextualizes each token, then a tagging head predicts labels such as B-PER, I-PER, O, and B-ORG. The example uses tokenwise argmax over softmax scores; special tokens such as [CLS] are not part of the output entity sequence."
+      "title": "POS tagging with neural networks",
+      "summary": "POS tagging with neural networks employs sequential tagging using transformers, specifically leveraging a bidirectional transformer encoder for sequence labeling tasks like named entity recognition. The model generates probability distributions over possible tags via a softmax function, and the final prediction is determined by selecting the tag with the highest probability through an argmax operation. This approach represents a modern shift from traditional methods to deep learning architectures capable of capturing complex contextual dependencies in text.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 56,
-      "summary": "Pretraining learns general language representations from large text collections. Fine-tuning then adapts the pretrained model to tagged examples, so POS or NER can start from useful language patterns instead of learning everything from scratch."
+      "title": "POS tagging with neural networks",
+      "summary": "POS tagging with neural networks utilizes a pretraining and fine-tuning strategy where a transformer, initially trained as a general language model, is adapted specifically for the tagging task. This approach leverages the broad linguistic knowledge acquired during pretraining to improve performance on part-of-speech identification without requiring training from scratch.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 57,
-      "summary": "Per-word accuracy measures the share of tokens assigned the correct tag. Reported performance varies with language and dataset size; sufficient data can approach human performance. Cross-lingual transfer may help low-resource languages, but cannot remove every difficulty."
+      "title": "POS tagging with neural networks",
+      "summary": "POS tagging with neural networks is evaluated using per-word accuracy, with state-of-the-art performance ranging from 80% to 99% depending on language and data size. When sufficient data exists, models match human performance (approximately 97%), effectively solving the task; however, for low-resource languages, cross-lingual transfer can boost results if a related language is available, such as using Swedish data for Icelandic. If neither enough data nor a related language exists, POS tagging remains difficult.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 58,
-      "summary": "POS tagging is sequence labeling; HMMs provide a generative model, Viterbi decodes the best path, CRFs provide discriminative sequence scores, and neural systems supply richer representations. The remaining slides compare their trade-offs."
+      "title": "Summary and outlook",
+      "summary": "This section concludes the lecture on Part-of-Speech (POS) tagging by reviewing the course outline, which progressed from an introduction through Hidden Markov Models and Viterbi decoding to Conditional Random Fields (CRFs) and neural network approaches. The summary serves as a final recap of these core methodologies for sequence labeling in natural language processing.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 59,
-      "summary": "Three approaches stand out: an HMM with Viterbi, a CRF with learned sequence features, and a neural encoder paired with either a CRF or tokenwise softmax. Each balances context, decoding constraints, and flexibility differently."
+      "title": "Summary and outlook",
+      "summary": "Part-of-speech (POS) tagging is a sequential tagging task addressed by various models, including the generative Hidden Markov Model (HMM) decoded via the Viterbi algorithm. In contrast, Conditional Random Fields (CRF) serve as a discriminative model for this purpose. Modern approaches further advance performance through architectures like BiLSTM+CRF and Transformers utilizing softmax with local decoding.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 60,
-      "summary": "The field moves from local to global decoding and from local to global features. Transformers make token representations rich enough that some systems return to local argmax decoding; stronger contextual features can reduce the need for structured decoding."
+      "title": "Summary and outlook",
+      "summary": "The evolution of POS tagging progressed from local decoding with local features (HMMs) to global decoding using Viterbi algorithms and global sentence-level features (CRFs). However, as neural encoders like LSTMs and especially Transformers generated increasingly powerful global feature representations, the field reverted to simpler local or greedy decoding. This shift occurred because rich word embeddings encode sufficient contextual information, rendering complex global decoding algorithms unnecessary for many NLP classification tasks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
     },
     {
       "slide": 61,
-      "summary": "This slide credits the sources that shaped the lecture. The introduction draws mainly on Jurafsky and Martin, while the HMM and Viterbi sections adapt material by Nathan Schneider and other cited researchers."
+      "title": "Summary and outlook",
+      "summary": "This section concludes the lecture on Part-of-Speech tagging by acknowledging the primary sources that inspired the course materials. The introductory concepts are drawn from Jurafsky and Martin (2025), while the Hidden Markov Model content originates from Nathan Schneider, building on work by Sharon Goldwater and Philipp Koehn. Additionally, the Viterbi algorithm slides were developed by Nathan Schneider and Mirella Lapata.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     },
     {
       "slide": 62,
-      "summary": "The references identify sources behind the lecture’s methods, including BERT and the textbook treatment of speech and language processing. They are the place to consult for formal definitions, derivations, and implementation details."
+      "title": "Summary and outlook",
+      "summary": "This section concludes the lecture on Part-of-Speech (POS) tagging by listing key references that underpin the course material. The cited works span foundational transformer models like BERT, hybrid architectures combining CNNs and BiLSTMs for sentiment analysis and sequence labeling, cross-lingual transfer studies involving over 100 languages, and the comprehensive third edition of Jurafsky and Martin's textbook on speech and language processing. These sources collectively represent the theoretical and practical foundations discussed throughout the module.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
     }
   ]
 }
