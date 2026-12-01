@@ -1,0 +1,578 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 9: Lexical and compositional semantics (19 Nov)",
+    "section_label": "Slide",
+    "completed": 63,
+    "total": 63,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Natural Language Processing:",
+      "summary": "This lecture introduces Natural Language Processing, specifically focusing on lexical and compositional semantics within the H02B1A course at KU Leuven. The material is presented by Miryam de Lhoneux and adapts slides originally created by Nathan Schneider and colleagues from the Department of Computer Science. As a title slide, it establishes the core topics of word-level meaning (lexical) and how those meanings combine to form larger structures (compositional) without providing further definitions or examples in this section.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "summary": "This lecture introduces semantic processing in natural language processing, outlining key topics including lexical semantics, WordNet, word sense disambiguation, word sense induction, compositional semantics, PropBank, FrameNet, and semantic role labeling. The session concludes with a summary of these foundational concepts essential for understanding how machines interpret meaning.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "Introduction",
+      "summary": "Semantics is defined as the study of meaning, forming a core component of Natural Language Processing (NLP). Within NLP, semantic processing specifically addresses how machines interpret and derive meaning from language, distinguishing it from purely syntactic analysis. This foundational concept establishes the focus on understanding linguistic content rather than just structural form.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Introduction",
+      "summary": "Lexical semantics is the study of the meaning of individual words, focusing specifically on word senses. This concept serves as a foundational component within Natural Language Processing (NLP) for semantic processing tasks. Understanding how single words carry distinct meanings is essential before analyzing more complex sentence-level structures.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Introduction",
+      "summary": "Semantics is the study of meaning, divided into lexical semantics, which analyzes individual word senses like \"sink\" as a noun or verb, and compositional semantics, which examines how these meanings combine to form sentence-level interpretations. For instance, understanding \"the cat sat on the mat\" requires integrating the specific meanings of \"cat,\" \"sat,\" and \"on the mat.\" This compositional approach is essential for Natural Language Processing tasks, such as building question-answering systems that must accurately interpret complex user queries like \"who developed an algorithm for imaging black holes.\"",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 6,
+      "title": "Introduction",
+      "summary": "This section introduces semantic processing in Natural Language Processing (NLP) through the use case of building a question-answering system. Semantic processing focuses on understanding the meaning and intent behind text rather than just its syntactic structure, which is essential for systems that must interpret queries to provide accurate answers.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 7,
+      "title": "Introduction",
+      "summary": "In Question Answering (QA), simple queries like \"When was Barack Obama born?\" can often be resolved using only syntactic rules to convert questions into statements. However, semantic processing becomes essential when words share spelling but possess different meanings, such as distinguishing between a biological \"plant\" and an industrial \"chemical plant.\" Without analyzing these distinct senses, a system cannot correctly determine that a text about a factory does not answer a question about native flora.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Introduction",
+      "summary": "This introduction highlights the challenge of semantic ambiguity in question answering, illustrated by the word \"plant\" which can refer to either vegetation or an industrial facility. When a system encounters a query like \"What plants are native to Scotland?\" alongside text about a \"chemical plant,\" it must distinguish between these different senses to provide a correct answer. Consequently, effective natural language processing requires robust mechanisms for semantic disambiguation to resolve such polysemy.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Introduction",
+      "summary": "In semantic processing for Question Answering, systems must resolve synonymy where words share meaning but differ in form, such as matching \"vacation\" with \"holiday.\" This capability allows the system to determine that text stating \"David Cameron spent his holiday in Cornwall\" is relevant to the question \"Where did David Cameron go on vacation?\" by identifying these synonymous terms. Successfully matching such words is essential for disambiguating meaning and retrieving correct answers when exact lexical overlap is absent.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Introduction",
+      "summary": "Semantic processing in question answering must resolve relationships like hyponymy and gradation to match queries with relevant text. For instance, recognizing \"polar bears\" as a hyponym (subset) of \"animals\" allows the system to answer which animals swim, while identifying \"great\" as a higher grade than \"good\" addresses wine stain removal. An ontology serves as the essential database storing these subset-superset and intensity relationships to enable accurate semantic matching.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Introduction",
+      "summary": "This introduction presents a question-answering use case where recognizing semantic relationships is essential, such as linking \"remove\" in a query to \"eliminate\" in the text regarding wine stains. The primary challenge lies in identifying word connections beyond exact matches, including similarity and gradation. These difficulties define the scope of lexical semantics, which focuses on understanding how individual words relate to one another within natural language processing tasks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Introduction",
+      "summary": "This section introduces compositional semantics through a question-answering example where determining if Poland reduced carbon emissions requires inferring that Poland, as a Central European country, shares the region's post-1989 emission decline. Unlike previous problems involving lexical semantics and individual word meanings, this task demands reasoning across multiple sentences to derive an implicit conclusion. Consequently, the challenge lies in performing necessary inference rather than resolving word sense ambiguity.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics serves as the foundational introduction to semantic processing in natural language, focusing on the meaning of individual words and their relationships. This section outlines key topics including WordNet, word sense disambiguation, word sense induction, compositional semantics, PropBank, FrameNet, and semantic role labeling, before concluding with a summary. These concepts collectively establish the framework for analyzing how lexical units contribute to overall sentence meaning within NLP systems.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 14,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics studies individual word meanings using ontologies like WordNet, a hand-built English resource containing 117,000 synsets (sets of synonymous words). These synsets are linked by semantic relations including hyponymy/hypernymy (IS-A, e.g., chair is furniture), meronymy (PART-WHOLE, e.g., leg is part of a chair), and antonymy (OPPOSITES, e.g., good vs. bad). While global resources now cover over 50 languages, they remain a work in progress with variable quality, size, and licensing requirements compared to the well-documented English version.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics examines the meaning of individual words and their relationships within a language. This concept is illustrated through a specific WordNet entry for one sense of the word \"chair,\" demonstrating how semantic processing in natural language processing (NLP) organizes distinct word meanings into structured databases.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics faces challenges from homonymy, where completely different words share identical spellings but distinct meanings, such as \"bank\" referring to a financial institution versus a river edge, or \"can\" denoting ability versus a soda container. Conversely, polysemy occurs when a single word possesses multiple related or unrelated senses; for instance, \"chair\" can signify a piece of furniture, an academic professorship, or an electric chair.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics examines the meaning of individual words within natural language processing. This concept is illustrated through a specific example: a WordNet entry for the word \"chair,\" which demonstrates how lexical resources organize and define word meanings to support semantic analysis.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics utilizes resources like WordNet to represent words as graphs containing distinct senses for different parts of speech, such as \"chair\" functioning as both a noun (a seat) and a verb (to preside). This visualization allows users to expand specific senses to access semantic relations, including hypernyms and meronyms. The graph structure effectively maps these interconnected meanings, demonstrating how a single word form encompasses multiple definitions and their relationships within NLP semantic processing.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics examines how a single word can possess multiple distinct meanings, or senses, depending on context. The term \"interest\" illustrates this polysemy through seven different usages: financial charges, curiosity, ownership stakes, public welfare, personal concern, hobbies, and organized groups. Recognizing these varied senses is essential for natural language processing to accurately interpret semantic meaning beyond simple word matching.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 20,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics addresses the challenge of determining how many distinct senses a word like \"interest\" possesses, illustrated by its varied uses in financial, personal, and political contexts. When constructing semantic databases, designers must choose between lumping usages into a few coarse-grained senses or splitting them to reflect fine-grained distinctions. WordNet typically adopts the latter approach, defining seven specific senses for \"interest,\" while organizing these meanings into synsets that are distinct for each part of speech.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics examines the multiple meanings associated with a single word form, as demonstrated by the seven distinct senses of \"interest\" in WordNet. These range from abstract concepts like curiosity or attraction to concrete financial definitions such as borrowing charges or legal shares, and even extend to social groups with common aims. This polysemy highlights the necessity for semantic processing in NLP to distinguish between these varied meanings based on context.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics in WordNet relies on synsets (synonym sets) as its basic organizational unit, where each set is specific to a part of speech like nouns or verbs. Synonymous words such as \"car,\" \"auto,\" and \"automobile\" share a single synset, while polysemous words appear across multiple sets numbered by descending frequency; for instance, the common vehicle sense is more frequent than an elevator car. These synsets form a semantic network through relations like hypernymy (e.g., ambulance is-a car) and meronymy (e.g., car has-a auto accessory).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics examines the meaning of individual words and their relationships within a language. This concept is illustrated through a WordNet entry graph visualization for the specific sense \"car.01,\" which maps semantic connections between terms. As a core component of Natural Language Processing (NLP), lexical semantics enables systems to interpret word meanings beyond simple string matching by leveraging structured knowledge bases like WordNet.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Lexical semantics",
+      "summary": "Word sense disambiguation (WSD) is a lexical semantics task that identifies the correct meaning of a polysemous word within a specific context. Using sense-labeled training data, such as distinguishing \"interest\" as money in loans, curiosity regarding art, or a hobby like chess, this problem is treated as supervised classification. Linguists annotate these examples to teach models how to select the appropriate sense based on surrounding textual cues.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Lexical semantics",
+      "summary": "The lexical sample task in Word Sense Disambiguation focuses on a small, pre-selected set of target words, such as \"line\" or \"plant,\" rather than the entire vocabulary. Given an inventory of possible senses for each word, this approach treats disambiguation as supervised classification by training a distinct classifier for every target word. For instance, if \"line\" has three senses and \"plant\" has four, separate models are trained to differentiate among the specific senses of each individual word.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Lexical semantics",
+      "summary": "The all-words task in lexical semantics extends Word Sense Disambiguation (WSD) beyond restricted domains like healthcare by classifying every open-class word in an entire text. While this approach still requires an inventory of senses for each word, it avoids the expense of building individual classifiers by treating the problem as sequence tagging. For instance, given a sentence like \"an electric guitar bass player,\" the system identifies the correct sense for each content word—such as \"electric,\" \"guitar,\" and \"bass\"—simultaneously across the sequence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics employs a nearest-neighbour algorithm for Word Sense Disambiguation (WSD) by first training on a sense-tagged corpus to create contextualized embeddings, where each specific sense is represented as the average of its tagged word occurrences. During inference, a test sentence is encoded to generate word embeddings, which are then compared against these pre-computed sense vectors to identify the closest match. For instance, in the sentence \"I found the jar empty,\" the algorithm selects the correct sense for \"found\" by finding the nearest neighbour among its possible sense embeddings.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics addresses Word Sense Disambiguation (WSD), the task of determining the correct meaning of a word in context. A key approach discussed is the nearest neighbour algorithm for WSD, as described by Jurafsky and Martin (2025). This method identifies the most similar known instances to resolve ambiguity within semantic processing tasks in natural language processing.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 29,
+      "title": "Lexical semantics",
+      "summary": "In lexical semantics and word sense disambiguation, handling words unseen during training can be addressed by leveraging the hierarchical structure of WordNet. As demonstrated by Levine et al. (2020), this approach allows a specific term like \"wheelchair\" to be represented using the embedding of its hypernym, \"chair,\" thereby enabling semantic processing for out-of-vocabulary items through their established taxonomic relationships.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Lexical semantics",
+      "summary": "When annotated corpora are unavailable or too expensive for a specific domain, knowledge-based methods utilize ontologies to resolve Word Sense Disambiguation (WSD). The simplified Lesk algorithm addresses this by selecting the word sense whose gloss shares the most content words with the surrounding context, explicitly excluding function words. This approach allows systems to disambiguate terms like \"bank\" or represent unseen words via hypernyms without requiring extensive manual annotation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 31,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics addresses Word Sense Disambiguation (WSD), the task of determining which meaning of a word is intended in a specific context. This slide illustrates the simplified Lesk algorithm, a foundational method proposed by Jurafsky and Martin that resolves ambiguity by comparing the dictionary definitions of candidate senses to find the maximum overlap with surrounding words.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 32,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics evaluation for Word Sense Disambiguation (WSD) relies on word-level accuracy, where human agreement typically ranges from 75% to 80%. While a simple \"most frequent sense\" baseline achieves 60–65%, state-of-the-art models (Barba et al., 2021) reach 80–85% accuracy. Performance for non-English languages is generally lower by 5 to 10 percentage points due to limited data availability, with further datasets and results available through SemEval shared tasks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics addresses whether Word-Sense Disambiguation (WSD) is obsolete given that contextualized embeddings capture word meanings within specific contexts. For the polysemous word \"bank,\" vector representations in sentences about financial institutions are significantly more similar to each other than to a sentence describing a river bank, demonstrating that modern models inherently encode sense distinctions. This capability challenges traditional WSD approaches, which rely on static resources like WordNet that struggle with emerging senses and lack comprehensive coverage for non-English languages.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 34,
+      "title": "Lexical semantics",
+      "summary": "Although transformer-based representations capture word senses, sense-aware static embeddings remain valuable for information retrieval due to their superior indexability and searchability. Since IR queries are often underspecified—such as a user searching \"swine\" intending \"swine flu\"—sense-aware systems like SPIKE allow users to immediately disambiguate between potential meanings. This approach resolves ambiguity at the query stage, ensuring the retrieval system targets the specific sense the user intends rather than relying on context that may be absent in short queries.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 35,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics within Word Sense Induction (WSI) highlights significant limitations of the WordNet resource. Specifically, constructing and maintaining WordNet is expensive and time-consuming, while its static nature prevents it from effectively handling new word senses as they emerge in language.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 36,
+      "title": "Lexical semantics",
+      "summary": "Word Sense Induction (WSI) offers an unsupervised alternative to manual resources like WordNet by learning word senses without annotated data. It represents word tokens via their contexts using vectors from models like BERT, then clusters these representations so that each cluster corresponds to a distinct sense of a word type, as illustrated by the different meanings of \"bass.\" While this naive approach is inefficient due to storing numerous high-dimensional vectors for every token occurrence, more efficient solutions represent occurrences by their top-k substitutes derived from masked language model predictions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 37,
+      "title": "Lexical semantics",
+      "summary": "Lexical semantics is a core component of semantic processing in Natural Language Processing (NLP), focusing on the meaning of individual words. This section introduces Word Sense Induction (WSI), specifically contrasting naive approaches with methods proposed by Eyal et al. (2022). WSI aims to automatically discover and distinguish different meanings of ambiguous words within a text without relying on pre-existing lexical resources.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 38,
+      "title": "Lexical semantics",
+      "summary": "Word-Sense Induction (WSI) in lexical semantics is often inefficient because it requires storing a separate vector for every word type, resulting in high memory usage. To address this limitation, Eyal et al. (2022) propose an efficient solution that optimizes how these semantic representations are managed within natural language processing systems.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 39,
+      "title": "Lexical semantics",
+      "summary": "Scalable Word Sense Induction (WSI) represents each word occurrence by its top-k most probable substitutes, using only full vocabulary words rather than subwords and applying lemmatization to both the target and substitute terms. All lemmas are then clustered based on random samples of their occurrences. Finally, cluster representatives are compared against these top-k substitutes to assign specific clusters to individual words, providing a high-level overview where detailed mechanics are deferred to the original paper.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 40,
+      "title": "Lexical semantics",
+      "summary": "Word-sense induction (WSI) demonstrates competitive performance across multiple tasks, as shown by Eyal et al. (2022), confirming its continued relevance in current NLP applications. The algorithm effectively clusters word senses by identifying representative lemmas; for instance, it distinguishes \"Java\" as a geographical location versus a programming language, and separates \"train\" into its educational verb sense and the railway noun sense. These results illustrate how WSI successfully captures distinct semantic meanings within polysemous words.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 41,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics is the principle that the meaning of a complex expression is determined by the meanings of its constituent parts and the rules used to combine them. This concept serves as a central topic within the broader outline of semantic processing in natural language, following lexical semantics and preceding resources like PropBank and FrameNet. It distinguishes itself from word-level analysis by focusing on how individual words interact structurally to form sentence-level meaning.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 42,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics examines how individual word meanings combine to form sentence meaning, specifically determining \"who did what to whom.\" While syntax analysis can identify grammatical roles like subjects and objects, it is limited because it fails to capture semantic similarities across different syntactic structures. For instance, syntax treats the active sentence \"Mary loaded the truck with hay\" and its passive counterpart \"hay was loaded onto the truck by Mary\" as distinct, whereas compositional semantics reveals they share the same underlying meaning.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 43,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics addresses the limitation of syntactic analysis, which fails to capture commonalities in argument structure alternations. This is illustrated by the active sentence \"Mary loaded the truck with hay\" and its passive counterpart \"Hay was loaded onto the truck by Mary,\" where distinct syntactic dependencies obscure their shared underlying meaning.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 44,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics addresses argument-structure alternations, where sentences share identical meanings despite differing syntactic analyses. Examples include transitive-intransitive shifts like \"Mary opened the door\" versus \"The door opened,\" and complex restructurings such as \"Mary loaded the truck with hay\" appearing in four distinct forms. To capture these variations, semantic processing must identify consistent participant roles—such as agents or instruments—across different syntactic configurations, ensuring that the underlying event structure remains invariant regardless of surface-level grammatical changes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 45,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics utilizes semantic roles to define the function of participants in an event, such as agents or instruments. Two primary datasets annotate these roles: PropBank offers simpler annotations with more data, while FrameNet provides richer detail but less coverage. For instance, in the verb sense \"load,\" PropBank identifies consistent roles across syntactic variations; in both \"Mary loaded hay onto the truck\" and \"Mary loaded the truck with hay,\" Mary remains the agent, the truck is the bearer, and the hay is the cargo.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 46,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics utilizes PropBank to define a set of semantic roles for specific verb senses, such as *load.01* meaning \"cause to be burdened.\" This framework assigns arguments like Arg0 (agent/loader), Arg1 (bearer), and Arg2 (cargo) to sentence constituents, allowing the same underlying event structure to map onto different surface syntactic forms. For instance, in both \"Mary loaded hay onto the truck\" and \"Mary loaded the truck with hay,\" Mary remains the agent (Arg0), while the roles of cargo and bearer shift positions depending on the preposition used.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 47,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics in semantic processing utilizes the PropBank framework to map sentence arguments to specific semantic roles. For the predicate \"agree.01,\" Arg0 identifies the Agreer, Arg1 represents the Proposition being agreed upon, and Arg2 denotes the Other entity agreeing with the subject. This structure is illustrated by examples where \"The group\" (Arg0) agrees that \"it wouldn't make an offer\" (Arg1), or \"John\" (Arg0) agrees \"with Mary\" (Arg2) \"on everything\" (Arg1).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 48,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics utilizes the PropBank framework to map sentence elements to specific semantic roles, as illustrated by the predicate \"fall.01.\" In this schema, Arg1 represents the logical subject or patient (e.g., \"Sales\"), while Arg2 denotes the extent of the fall, Arg3 indicates the start point, and Arg4 specifies the end point or final state. The example \"[Arg1 Sales] fell [Arg4 to $25M] [Arg3 from $27M]\" demonstrates how these arguments structurally define the event's participants and boundaries within semantic processing.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 49,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics in PropBank assigns arguments based on general semantic roles rather than strict syntactic positions: Arg0 typically denotes the Proto-Agent, Arg1 the Proto-Patient, while Args 2–4 cover benefactives, instruments, attributes, start points, and end states. Although these patterns are consistent across predicates like \"AgreeR\" or \"Fall,\" specific argument definitions remain predicate-dependent. FrameNet addresses this limitation by attempting to capture these generalities more comprehensively than PropBank's predicate-level definitions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 50,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics, often analyzed using resources like FrameNet, asserts that the meaning of a complex expression is determined by the meanings of its constituent parts and their syntactic combination. This principle explains how sentences with different surface structures, such as \"James snapped a photo of me with Sheila\" and \"Sheila and me had our picture taken by James,\" can convey the same underlying event or semantic frame despite differing grammatical forms.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 51,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics utilizes FrameNet to capture semantic generalities beyond specific predicates, unlike PropBank which fails to link variations like \"snapped a photo\" and \"had our picture taken.\" FrameNet identifies that despite different verbs, the underlying roles—such as agent and patient—remain consistent across sentences. This approach defines frames containing elements like an action-cause arm with an agent, victim, body part, and instrument, exemplified by the sentence \"Brutus stabbed Caesar in the back with a knife.\"",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 52,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics utilizes FrameNet to represent meaning through reusable event structures called frames, such as a \"cutting\" event where an agent uses an instrument to divide an item into pieces. Each frame distinguishes between core elements that must occur (agent, item, pieces) and optional non-core elements like the instrument, manner, or result. This framework allows the same semantic structure to apply across different sentences; for instance, the roles of agent and victim remain consistent whether Brutus stabs Caesar with a knife or slaps him with a hand, demonstrating how lexical…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 53,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics includes Semantic Role Labelling (SRL), which identifies the semantic roles of every argument associated with each predicate in a sentence. This task is typically addressed through supervised learning methods that utilize resources such as FrameNet and PropBank to train models on these structural relationships.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 54,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics employs a feature-based algorithm for semantic role labeling, which identifies the roles of arguments relative to predicates in a sentence. The process involves parsing the sentence, traversing the resulting tree to locate all predicates, and then extracting features from each node to classify its semantic role. Crucially, a node's role may be classified as NONE if it does not participate in the specific predicate's frame, as demonstrated when identifying \"The San Francisco Examiner\" as the agent (arg0) of the verb \"issued.\"",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 55,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics analyzes how sentence meaning is constructed from the meanings of individual words and their syntactic arrangement. The slide illustrates this by parsing \"The San Francisco Examiner issued a special edition around noon yesterday\" into labeled constituents, identifying the subject (Arg0), the target verb (issued), the object (Arg1), and temporal modifiers (ArgM-TMP). This structured breakdown demonstrates how semantic roles are assigned to specific phrases within the sentence structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 56,
+      "title": "Compositional semantics",
+      "summary": "In compositional semantics, independent constituent-level classification risks inconsistencies, such as assigning the Arg0 label to multiple nodes simultaneously. To resolve this, a feature-based algorithm computes label probabilities per constituent and applies global decoding using Viterbi or CRFs to ensure valid label assignments across the structure. Alternatively, semantic labeling can be treated as sequence labeling using the BIO scheme (Beginning, Inner, Outer), similar to named entity recognition, to mark argument boundaries directly.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 57,
+      "title": "Compositional semantics",
+      "summary": "Neural Semantic Role Labeling (SRL) treats identifying \"who did what to whom\" as a sequence labeling task using the BIO scheme. The model concatenates token embeddings with a specific predicate embedding—often separated by a special token—to feed into a softmax classifier for each word. While decoding can optionally employ a Conditional Random Field (CRF) to consider tag dependencies, this offers little practical benefit given the power of modern feature representations. Evaluation relies on exact span matching to verify if predicted argument spans align with ground truth.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 58,
+      "title": "Compositional semantics",
+      "summary": "Compositional semantics in Neural Semantic Role Labeling (SRL) treats argument identification as a sequence labeling task using the BIO scheme. The model combines token embeddings with predicate embeddings and passes them through a softmax function to predict labels, optionally employing a Conditional Random Field (CRF) for decoding to ensure valid label sequences.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 59,
+      "title": "Compositional semantics",
+      "summary": "Semantic Role Labeling evaluation relies on exact span matching, a strict metric where partial matches receive zero credit. Human agreement ranges from 66% to 82%, while state-of-the-art English models achieve 85–89% accuracy compared to 70–87% for limited high-resource languages. This task remains heavily English-centric because non-English datasets are scarce and primarily consist of \"silver\" data—automatically predicted tags derived from English rather than manually validated ground truth.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 60,
+      "title": "Summary",
+      "summary": "This section summarizes the core topics of semantic processing in natural language, covering lexical semantics through resources like WordNet and tasks such as word sense disambiguation and induction. It further reviews compositional semantics, utilizing frameworks like PropBank and FrameNet to perform Semantic Role Labelling. These concepts collectively establish the foundation for understanding how meaning is derived from individual words and combined within sentence structures.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 61,
+      "title": "Summary",
+      "summary": "This lecture covered lexical semantics, the study of individual word meanings, utilizing WordNet as an English-centric ontology for tasks like Word Sense Disambiguation and the unsupervised alternative, Word Sense Induction. It also addressed compositional semantics, which examines how word meanings combine to form sentence meanings, relying on PropBank and FrameNet datasets for Semantic Role Labeling. A key limitation highlighted across these resources is their primary development for English, with very limited support for other languages.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 62,
+      "title": "Summary",
+      "summary": "This section concludes the lecture by acknowledging that the introductory, WordNet, Word Sense Disambiguation (WSD), and compositional semantics materials were largely inspired by Nathan Schneider's work, which itself builds upon slides by Sharon Goldwater and Philipp Koehn. These credits highlight the collaborative foundation of the semantic processing concepts presented in this NLP course.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 63,
+      "title": "Summary",
+      "summary": "This section provides a curated bibliography of foundational and contemporary research in semantic processing, specifically covering the Berkeley FrameNet project, word sense disambiguation, and semantic role labeling. Key resources include the Proposition Bank for annotated semantic roles, SenseBERT for integrating word sense into language models, and the third edition of Jurafsky and Martin's *Speech and Language Processing*. These references collectively support the study of frames, concept types, and neural approaches to understanding meaning in natural language.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

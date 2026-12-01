@@ -1,0 +1,496 @@
+{
+  "metadata": {
+    "source_file": "Lecture_06_Grammar_models_10_Nov_Slides.pdf",
+    "created_at": "2026-11-25T16:57:23.842005+00:00",
+    "slide_count": 54,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Computational Linguistics: Grammar",
+      "content": "Computational Linguistics: Grammar models H02B6A Miryam de Lhoneux Slides adapted from the 2023 lecture by Tim Van de Cruys Department of Computer Science KU Leuven",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "content": "Introduction Outline Introduction Parts of speech Grammar: two representations Constituency grammar Dependency grammar Summary 1 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Introduction",
+      "content": "Introduction Introduction • Past lectures: focus on statistical and neural approaches to language modelling • This lecture: symbolic approach Formal grammars • predict the acceptability of a sentence • assign structure to the sentence 2 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Introduction",
+      "content": "Introduction Well-formedness English speakers tend to agree on which of these sentences are well-formed: • she likes him • she him likes • likes she him • likes him she • him she likes • him likes she Formal grammars • Goal: formalize these intuitions as grammar rules. • Deﬁnition: A language is the set of all sentences that are well-formed according to the speakers of the language. 3 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Introduction",
+      "content": "Introduction Generative grammar • A generative grammar of a language L is a system that produces all and only the sentences that are well-formed in L. • Overgeneration: grammar generates sentences that are not grammatical • Undergeneration: grammar does not generate some sentences which are actually grammatical • We want to minimize both overgeneration and undergeneration. 4 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Introduction",
+      "content": "Introduction Lists as grammar • Enumerate all possible English sentences: 1. This is an English sentence. 2. This is another one, equally valid. 3. Some sentences go on and on and on and on and on and on and on.. . . 4. I really liked the apple that I ate while I was talking to my sister about the new Pearl Jam record that I had been listening to while I was . . . • Such a grammar can never be complete, possibilities are inﬁnite. • There is also no generalization, no patterns. 5 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Parts of speech",
+      "content": "Parts of speech Outline Introduction Parts of speech Grammar: two representations Constituency grammar Dependency grammar Summary 6 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Parts of speech",
+      "content": "Parts of speech Parts of speech • POS tags are grammatical descriptions of words: The unicorn plays DET NOUN VERB • We can deﬁne our grammar in terms of patterns using POS tags, e.g. 1. det noun verb 2. det noun verb det noun • Together with a lexicon, e.g. 1. determiners: a, the 2. nouns: cat, dog, unicorn 3. verbs: laugh, play 7 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Parts of speech",
+      "content": "Parts of speech Parts of speech • Grammar 1. det noun verb 2. det noun verb det noun • Lexicon 1. determiners: a, the 2. nouns: cat, dog, unicorn 3. verbs: laugh, play • Assigning tags and pRedicting acceptability: • The|DET unicorn|NOUN plays|VERB • The|DET plays|VERB unicorn|NOUN • Unicorn|NOUN a|DET Note, in this lecture we ignore that words can be ambiguous wrt tags - see the NLP course. 8 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Parts of speech",
+      "content": "Parts of speech POS tags 9 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Parts of speech",
+      "content": "Parts of speech POS tagsets • Many diﬀerent tagsets • Diﬀerent levels of granularity (size varies between 15 to 600) • Universal Dependencies (UD): • A cross-linguistic standard • Coarse-grained: 17 tags 10 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Parts of speech",
+      "content": "Parts of speech Open class Closed class Other ADJ ADP PUNCT ADV AUX SYM INTJ CCONJ X NOUN DET PROPN NUM VERB PART PRON SCONJ Tagset of UD POS. More information here. 11 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Parts of speech",
+      "content": "Parts of speech • POS-tag based mini-grammar captures some generalizations • Still unable to capture inﬁnite set of sentences • Tool to extend its descriptive power: regular expressions Regular expressions A formal language for specifying text strings. 12 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "Parts of speech",
+      "content": "Parts of speech Regular expressions • Kleene star ∗: repeat n ≥0 times • Some sentences go on and on [and on]∗. • And I sing sha la la la∗. • Kleene plus +: repeat n > 0 times • Some sentences go on [and on]+. • And I sing sha la [la]+. ⇒These allow capturing inﬁnitely long sentences 13 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Parts of speech",
+      "content": "Parts of speech Regular expressions • Optionality (), e.g. det noun verb (det noun) • The dog chased • The dog chased the cat • Alternatives |, e.g. det noun|adjective noun • The fun game • The board game 14 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Parts of speech",
+      "content": "Parts of speech Regular expressions in practice 1. The:DET quick:ADJ brown:ADJ fox:NOUN jumps:VERB over:PREP the:DET lazy:ADJ dog:NOUN 2. A:DET smart:ADJ gray:ADJ dog:NOUN crawls:VERB over:PREP the:DET goat:NOUN 3. The:DET lazy:ADJ fox:NOUN hops:VERB on:PREP a:DET quick:ADJ gray:ADJ cat:NOUN DET ADJ+ NOUN VERB PREP DET (ADJ)∗NOUN 15 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Parts of speech",
+      "content": "Parts of speech Regular expressions: problems Regular expressions fail to capture structure • Unable to cope with structural ambiguity: • The spy saw the astronomer with a telescope • The dog saw the astronomer with the telescope • The astronomer saw the star with the telescope • DET NOUN VERB DET NOUN PREP DET NOUN • Does not capture structural patterns: • I ate a duck • What did you eat? 16 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Grammar: two representations",
+      "content": "Grammar: two representations Outline Introduction Parts of speech Grammar: two representations Constituency grammar Dependency grammar Summary 17 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Grammar: two representations",
+      "content": "Grammar: two representations Grammar: two representations I love syntax nsubj obj A dependency tree S NP I VP V love NP syntax A constituency tree 18 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "Grammar: two representations",
+      "content": "Grammar: two representations Grammar: two representations Dependency Constituency I love syntax nsubj obj S NP I VP V love NP syntax Currently used more Historical importance Word order ﬂexibility More expressive Universal Dependencies (de Marneﬀe et al., 2021) Many original datasets, e.g. the Penn Treebank (PTB, Marcus et al. (1993)) 19 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Outline Introduction Parts of speech Grammar: two representations Constituency grammar Dependency grammar Summary 20 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Constituency • Certain groups of words behave as a single unit or phrase • e.g. Noun Phrases • Sherlock Holmes • January the ﬁrst • the fact that he’s out for a walk • This group of words is called a constituent 21 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Constituent phrases • Named after the word that heads the constituent: noun phrase NP the man from Brussels adjectival phrase AP exceptionally bright prepositional phrase PP through the window verb phrase VP ate an apple • Individual words can also act as phrases NP Joe makes coﬀee AP She is bright 22 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Constituency tree S NP She VP VP V eats NP Det a N ﬁsh PP P with NP Det a N fork Constituents combine together to form bigger constituents and eventually sentences. 23 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Context-Free Grammar (CFG) S NP She VP VP V eats NP Det a N ﬁsh PP P with NP Det a N fork S →NP VP VP →VP PP VP →V NP VP →eats PP →P NP NP →Det N NP →She V →eats P →with N →ﬁsh N →fork Det →a A context-free grammar is a set of rules which describes how these trees are formed. 24 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar CFG • Words in the lexicon form the set of terminals • Symbols representing phrases form the set of non-terminals • S is the start symbol S →NP VP VP →VP PP VP →V NP VP →eats PP →P NP NP →Det N NP →She V →eats P →with N →ﬁsh N →fork Det →a 25 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar CFG Putting it together G = ⟨T, N, S, R⟩ • T is a set of terminals (lexicon, i.e. words with grammatical category) • N is a set of non-terminals • S is a start symbol (one of the non-terminals) • R is a set of rules of the form X →γ, where X is a non-terminal and γ is a sequence of one or more non-terminals, or a terminal 26 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Recursion NP → (D) N PP PP → P NP NP D N PP P NP D N PP P NP D N 27 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Recursion NP PP NP PP NP N sister D my P of N neighbour D the P of N dog D the 28 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Recursion Recursion in a CFG allows to capture an inﬁnite set of sentences. 29 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Structural ambiguity • I saw the astronomer with the telescope • The dog saw the astronomer with the telescope • The astronomer saw the star with the telescope 30 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Structural ambiguity S NP D the N dog VP V saw NP D the N astronomer PP P with NP D a N telescope S NP D the N astronomer VP V saw NP D the N star PP P with NP D a N telescope 31 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Structural ambiguity A CFG can capture structural ambiguity. 32 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar What can we do with this grammar? • Generate language • Parse (analyse) language 33 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar CFG for generation S NP Det the N unicorn VP V smiles S →NP VP NP →Det N VP →V Det →the N →unicorn V →smiles Start with the S symbol 34 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar CFG for generation S NP Det the N unicorn VP V smiles S →NP VP NP →Det N VP →V Det →the N →unicorn V →smiles Apply rules until all subtrees end in a terminal 34 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar CFG for parsing Given a grammar and a sentence: • Is the sentence accepted by the grammar? • If it is: what are the possible syntactic structures? • the unicorn smiles • the smiles unicorn • the unicorn • a unicorn sleeps • turtle sleeps • a turtle smiles S →NP VP NP →Det N VP →V Det →the|a N →unicorn|turtle V →smiles|sleeps 35 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar CFG for parsing Adding one rule to our grammar, VP →smiles, leads to two possible trees. S NP Det the N unicorn VP V smiles S NP Det the N unicorn VP smiles 36 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Parsing Search problem • Syntactic analysis is a classic search problem • Search can start from start symbol (top-down) or from terminals (bottom-up) • Eﬃcient search algorithms use dynamic programming or chart parsing. E.g. CKY, Earley. • How to search for the best tree? Extend CFG with probabilities (PCFG). 37 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar Probabilistic Context Free Grammars (PCFG) Probabilistic Context-Free Grammar 1 S →NP VP 0.5 VP →VP PP 0.4 VP →V NP 0.1 VP →eats 1 PP →P NP 0.8 NP →Det N 0.2 NP →She 1 V →eats 1 P →with 0.5 N →ﬁsh 0.5 N →fork 1 Det →a 38 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 41,
+      "title": "Constituency grammar",
+      "content": "Constituency grammar PCFG • The probability of a given parse tree for a given sentence is the product of the probabilities of each rule used to form the tree. • These probabilities are estimated using an annotated corpus. 39 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 42,
+      "title": "Dependency grammar",
+      "content": "Dependency grammar Outline Introduction Parts of speech Grammar: two representations Constituency grammar Dependency grammar Summary 40 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 43,
+      "title": "Dependency grammar",
+      "content": "Dependency grammar Dependency Grammar I love syntax nsubj obj A dependency tree love I syntax nsubj obj Alternative illustration • Syntactic structure consists of binary, asymmetric relations between words: dependency relations • A dependency relation exists between a syntactically subordinate word (dependent) and its syntactic head 41 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 44,
+      "title": "Dependency grammar",
+      "content": "Dependency grammar Universal Dependencies UD v2.8: 114 languages Latest release (v2.16): 179 languages. UD: let’s annotate the same things the same way! 42 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 45,
+      "title": "Dependency grammar",
+      "content": "Dependency grammar Universal Dependencies A cat chases rats and mice det nsubj dobj cc conj En katt jagar råttor och möss DT SS CJ OO CJ En kat jager rotter og mus subj nobj dobj coord conj Dependency trees of sentences in English, Swedish and Danish in their original annotation scheme (Nivre, 2020). 42 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 46,
+      "title": "Dependency grammar",
+      "content": "Dependency grammar Universal Dependencies UD: let’s maximize parallelism across languages! English: the dog chased the cat from the room Finnish: koira jahtasi kissan huoneesta nsubj obj obl nsubj obj obl Example from Nivre (2020). 43 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 47,
+      "title": "Dependency grammar",
+      "content": "Dependency grammar Universal Dependencies the dog chased the cat from the room nsubj obj obl det det det case • Content words are linked by grammatical relations • Function words attach to the content word they modify 44 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 48,
+      "title": "Dependency grammar",
+      "content": "Dependency grammar Dependency parsing • Search for best tree for a given sentence • Two main methods: • Transition-based parsing • Graph-based parsing • Parsing models are trained using annotated treebanks 45 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 49,
+      "title": "Dependency grammar",
+      "content": "Dependency grammar Why is it useful? Question answering example 46 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 50,
+      "title": "Dependency grammar",
+      "content": "Dependency grammar Why is it useful? Who developed the algorithm for the black hole image nsubj root det obj case case det compound compound obl obl Who did what to whom: • The subject of the verb developed (nsubj →Who)) • Its object (obj →algorithm)) • black hole is a compound. • Part of the noun phrase (the black hole image) • This noun phrase modiﬁes the algorithm 47 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 51,
+      "title": "Dependency grammar",
+      "content": "Dependency grammar Implementations • Maltparser: https://www.maltparser.org • Spacy: https://spacy.io/ • Stanza: https://stanfordnlp.github.io/stanza/ 48 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 52,
+      "title": "Summary",
+      "content": "Summary Outline Introduction Parts of speech Grammar: two representations Constituency grammar Dependency grammar Summary 49 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 53,
+      "title": "Summary",
+      "content": "Summary • Formal grammars: assign structure to a sentence • POS tags and regular expressions allow to capture some surface patterns • Constituency and dependency grammars capture structural patterns • Context-free grammars for constituency analyses • Dependency grammar and Universal Dependencies 50 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 54,
+      "title": "Summary",
+      "content": "Summary References Mitchell P. Marcus, Beatrice Santorini, and Mary Ann Marcinkiewicz. 1993. Building a large annotated corpus of English: The Penn Treebank. Computational Linguistics, 19(2):313–330. Marie-Catherine de Marneﬀe, Christopher D. Manning, Joakim Nivre, and Daniel Zeman. 2021. Universal Dependencies. Computational Linguistics, 47(2):255–308. Joakim Nivre. 2020. Multilingual dependency parsing from universal dependencies to sesame street. Invited talk at CLIN 30. 51 CL: Grammar models",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

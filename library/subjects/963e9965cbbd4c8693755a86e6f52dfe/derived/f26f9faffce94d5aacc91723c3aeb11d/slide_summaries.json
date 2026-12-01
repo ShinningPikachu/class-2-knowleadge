@@ -1,0 +1,767 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 8: Markov Decision Processes (16 Nov)",
+    "section_label": "Slide",
+    "completed": 84,
+    "total": 84,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Fundamentals of Artificial Intelligence",
+      "summary": "This lecture introduces Markov Decision Processes (MDPs) as a framework for decision-making in non-deterministic environments, shifting from the multi-player games with uncertainty covered previously to single-agent scenarios. Unlike deterministic settings, MDPs address situations where actions do not guarantee specific outcomes due to inherent randomness, such as a robot attempting to move sideways but potentially slipping instead. This approach allows agents to reason about and plan within stochastic environments where the result of an action is probabilistic rather than certain.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Non-Deterministic Search",
+      "summary": "Non-deterministic search refers to algorithms where the next step in the exploration process is not uniquely determined by the current state, often involving random choices or multiple possible paths. Unlike deterministic methods that follow a fixed rule for every decision, these approaches introduce variability to explore the solution space more broadly or escape local optima. This concept is fundamental when dealing with problems where a single predictable path may fail to find an optimal or any valid solution efficiently.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "Example: Grid World",
+      "summary": "The Grid World is a maze-like environment where an agent navigates a grid blocked by walls or obstacles. Movement is stochastic due to noise: attempting to move North succeeds 80% of the time, while wheel slippage causes unintended West or East movement 10% each; if a wall blocks the intended or slipped direction, the agent stays put. The agent receives small \"living\" rewards at every step and large terminal rewards (e.g., +1 for a gem, -1 for a fire pit), with the goal of maximizing the total sum of these…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Grid World Actions",
+      "summary": "Grid world actions are categorized into deterministic and stochastic environments. In a deterministic grid world, each action leads to a single, predictable outcome. Conversely, in a stochastic grid world, actions result in probabilistic outcomes where the agent may not reach the intended state due to environmental uncertainty.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Markov Decision Processes",
+      "summary": "Markov Decision Processes (MDPs) formalize sequential decision making under uncertainty as non-deterministic search problems defined by states, actions, a transition function $T(s, a, s')$ representing the probability of reaching state $s'$ from $s$ via action $a$, and a reward function $R(s, a, s')$. While rewards can sometimes depend solely on the current or next state, defining them over the full transition tuple facilitates connections to reinforcement learning. MDPs include a start state and potentially a terminal state, though they may also represent infinite games, and are initially solvable using expectimax…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 6,
+      "title": "Real-life applications of MDPs?",
+      "summary": "Markov Decision Processes extend far beyond toy examples to critical real-world domains like agriculture, water resource management, finance, and robotics. In mining operations, for instance, agents must decide when to activate pumps to manage reservoir levels amidst uncertain rainfall and soil dynamics. Similarly, financial investment strategies involve buying or selling stocks based on market expectations while accounting for unpredictable environmental factors like executive behavior that influence rewards. These applications demonstrate how MDPs model sequential decision-making under uncertainty, serving as the theoretical foundation for Reinforcement Learning.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 7,
+      "title": "What is Markov about MDPs?",
+      "summary": "The \"Markov\" property in Markov Decision Processes signifies that action outcomes depend solely on the current state, rendering the future and past independent given the present. Named after Andrey Markov, this assumption implies that the current state contains all necessary information for decision-making, eliminating the need to track the history of previous actions. This concept mirrors search algorithms where the successor function relies exclusively on the current state rather than the sequence of steps taken to reach it.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Policies",
+      "summary": "Unlike deterministic search problems that seek a single action sequence from start to goal, Markov Decision Processes (MDPs) require an optimal policy $\\pi^*$ mapping every possible state to an action to maximize expected utility. This explicit policy functions as a reflex agent, where all computational effort is invested upfront to create a complete decision map, contrasting with Expectimax which computes only the immediate action for a single root state and discards the rest. Consequently, MDP solutions are practical primarily when the state space remains reasonably small enough to define an…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Optimal Policies",
+      "summary": "Optimal policies in noisy environments depend critically on the living reward cost per step. With a low cost (e.g., -0.01), it is optimal to safely bump against walls until slipping sideways allows access to goals, avoiding high penalties entirely. As the step cost increases (e.g., -0.03 or -0.4), the agent becomes risk-tolerant, preferring direct paths toward rewards despite a 10% chance of falling into hazards, because the cumulative penalty of slow, safe movement outweighs the expected loss from potential accidents.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Example: Racing",
+      "summary": "The racing example illustrates a scenario where multiple processes or threads compete for shared resources, potentially leading to unpredictable outcomes if synchronization is not properly managed. This concept highlights the critical need for coordination mechanisms to ensure that concurrent operations do not interfere with one another in ways that compromise data integrity or system correctness.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Example: Racing",
+      "summary": "The Racing example models a robot car aiming to travel far and quickly across three engine states: Cool, Warm, and Overheated (game over). The agent chooses between Slow and Fast actions; driving Slow from Cool guarantees staying Cool with a +1 reward, while driving Fast yields double the reward (+2) but introduces risk. Specifically, driving Fast from Cool has a 50% chance of overheating, whereas driving Fast from Warm guarantees an immediate Overheated state, illustrating the trade-off between higher immediate rewards and the probability of catastrophic failure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Example: Racing",
+      "summary": "The racing example illustrates a scenario where multiple processes or threads compete for shared resources, potentially leading to unpredictable outcomes if synchronization is not properly managed. This concept highlights the critical need for coordination mechanisms to ensure that concurrent operations do not interfere with each other in ways that compromise data integrity or system correctness.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Racing Search Tree",
+      "summary": "The Racing Search Tree is a specialized data structure or algorithmic approach introduced for managing search operations, though the provided materials do not detail its specific mechanics, construction rules, or application scenarios. As no accompanying transcript or expanded slide text clarifies its definition, operational logic, or advantages over standard search trees, this entry serves solely as a topic identifier within the lecture sequence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 14,
+      "title": "MDP Search Trees",
+      "summary": "Each Markov Decision Process (MDP) state projects an expectimax-like search tree where nodes represent states and actions, connected by transitions defined as $T(s,a,s') = P(s'|s,a)$ with associated rewards. For example, a robot starting with a cool engine can drive slow to remain cool with 100% probability or drive fast, resulting in a 50% chance of staying cool and a 50% chance of becoming warm. This structure creates alternating layers of decision and chance nodes, known as plies, allowing the application of expectimax algorithms to evaluate potential future outcomes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Utilities of Sequences",
+      "summary": "The section titled \"Utilities of Sequences\" introduces the topic of practical applications and benefits associated with sequences in computer science. As no specific definitions, examples, or detailed explanations were provided in the aligned transcript or slide text for this particular segment, it serves as a structural heading indicating that subsequent content will explore how sequences are utilized to solve problems or organize data efficiently.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Utilities of Sequences",
+      "summary": "Before defining the computational model, agents must establish preferences over reward sequences to quantify how good a series of actions is. Key decision criteria include whether more total reward is preferable to less and whether immediate rewards are valued higher than delayed ones. For instance, an agent must determine if it prefers a sequence like [2, 3, 4] over [1, 2, 2], or if receiving a reward now in [1, 0, 0] is better than waiting for a later payoff in [0, 0, 1].",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Discounting",
+      "summary": "Discounting addresses the need for agents to prefer immediate rewards over delayed ones, countering their inherent infinite patience by encoding time preference into algorithms. While maximizing the total sum of rewards is logical, real-world factors like uncertainty and the value of immediacy make waiting less desirable. This is implemented through exponential decay, where a reward's value is multiplied by a discount factor (gamma) for each step delayed; consequently, a reward received now holds full value, while one received in two steps is worth gamma squared times its original amount.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Discounting",
+      "summary": "Discounting reduces the value of future rewards by multiplying each reward by a factor $\\gamma$ raised to the power of its time step, reflecting that sooner rewards generally have higher utility than later ones. This mechanism also ensures algorithmic convergence by making distant returns exponentially less significant, eventually approaching zero at infinity. For instance, with a discount of 0.5, the sequence [1, 2, 3] yields a lower total utility than [3, 2, 1], demonstrating how immediate rewards are prioritized over delayed ones.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Stationary Preferences",
+      "summary": "Stationary preferences occur when adding the same immediate reward to two action sequences does not change their relative ranking. Under this assumption, a theorem proves that utility functions can only be defined in two ways: additive utility (summing rewards without discounting) or discounted utility (applying exponential decay via a factor $\\gamma$). This mathematical constraint ensures consistent decision-making where earlier rewards are weighted more heavily than later ones when maximizing expected utility.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 20,
+      "title": "Quiz: Discounting",
+      "summary": "This quiz analyzes optimal policies in a deterministic five-state world where agents move East or West toward terminal states A (reward +10) or E (reward +1), with no living rewards. When the discount factor $\\gamma=1$, the optimal policy is always to move toward state A, as the undiscounted sum of future rewards favors the larger payoff regardless of distance. However, with $\\gamma=0.1$, immediate proximity becomes critical; for instance, from state D, moving East yields a discounted utility of $0.1$ while moving West yields only $0.001$, reversing the preference. The final…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Infinite Utilities?!",
+      "summary": "Infinite utilities prevent comparing action sequences because all rewards become equally infinite, necessitating solutions like finite horizons, discounting, or absorbing states. A finite horizon terminates episodes after fixed steps but creates nonstationary policies where decisions depend on remaining time, such as avoiding solar panel investment if selling a house soon. Discounting with $0 < \\gamma < 1$ is more elegant, ensuring total utility remains bounded by $R_{max}/(1-\\gamma)$ regardless of infinite duration; smaller $\\gamma$ values prioritize immediate rewards and shorten the effective horizon.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Recap: Defining MDPs",
+      "summary": "A Markov Decision Process (MDP) comprises states, actions, transition probabilities, rewards, and a discount factor. Solving an MDP involves determining the optimal policy, which selects the best action for each state, by computing two key measures: the optimal value $V^*$, representing the expected discounted utility of starting in a state and acting optimally thereafter, and the Q-value, representing the expected utility of taking a specific action in a state before acting optimally.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Solving MDPs",
+      "summary": "This section introduces the topic of solving Markov Decision Processes (MDPs), which involves finding an optimal policy that maximizes expected cumulative reward. As no specific algorithms, definitions, or examples were provided in the aligned source material for this slide, it serves as a structural heading to transition into methods such as value iteration or policy iteration.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Optimal Quantities",
+      "summary": "Optimal quantities in Markov Decision Processes define the state value V*(s) as the expected utility from acting optimally starting in s, and the action-value Q*(s,a) as the expected utility after taking action a and then acting optimally. The optimal policy selects the best action based on these values, creating a circular dependency where determining the optimal policy requires knowing the optimal value, which itself depends on the policy. This interdependence represents the core mathematical challenge in solving MDPs, requiring specific algorithms to resolve the mutual reliance between value functions and…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Snapshot of Demo – Gridworld Q Values",
+      "summary": "This snapshot displays the Q-values for a Gridworld demonstration configured with specific hyperparameters: a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These settings define the environment's stochasticity, the agent's prioritization of future rewards over immediate ones, and the absence of a penalty or bonus for simply remaining alive in the grid.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Snapshot of Demo – Gridworld Q Values",
+      "summary": "This snapshot displays the Q-values for a Gridworld demonstration configured with specific hyperparameters: a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. The noise parameter introduces stochasticity into state transitions, while the discount factor determines the weight of future rewards relative to immediate ones. Setting the living reward to zero ensures that the agent receives no penalty or bonus for simply existing in non-terminal states, focusing the learning process entirely on reaching goal states efficiently.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Snapshot of Demo – Gridworld V Values",
+      "summary": "This snapshot displays the value function $V$ for a Gridworld demo under specific parameters: a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. The zero living reward implies that the agent receives no penalty or bonus for each step taken, focusing value accumulation solely on reaching terminal states. The discount factor of 0.9 indicates that future rewards are weighted slightly less than immediate ones, while the noise parameter introduces stochasticity into the agent's movement within the grid environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Values of States",
+      "summary": "The value of a state represents the expected utility under an optimal policy, calculated as the average sum of discounted rewards. This fundamental operation mirrors expectimax, where the state's value is the maximum among all possible action values, accounting for stochastic outcomes like wheel slippage that may reduce immediate returns (e.g., from 0.9 to 0.85). These relationships are formally defined by the recursive Bellman equations, which express the optimal state value ($V^*$) as the maximum of action values ($Q^*$), where $Q^*$ sums the probabilities of transitions multiplied by the immediate…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 29,
+      "title": "Racing Search Tree",
+      "summary": "The Racing Search Tree is a specialized data structure designed to efficiently manage and prioritize competing search paths, often used in scenarios where multiple potential solutions are explored simultaneously. By organizing these paths hierarchically, the structure allows algorithms to dynamically allocate resources to the most promising branches while discarding less viable options early in the process. This approach optimizes search performance by reducing redundant computations and focusing effort on areas with the highest probability of success.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Racing Search Tree",
+      "summary": "The provided sources contain only the title \"Racing Search Tree\" without any accompanying definitions, explanations, or examples. As no substantive content was supplied in either the slide text or the aligned transcript, no technical details regarding this concept can be summarized.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 31,
+      "title": "Racing Search Tree",
+      "summary": "Expectimax is inefficient for racing search trees because the Markov property causes states to repeat, leading to redundant computations of identical subtrees. Instead of expanding an infinite tree top-down, a bottom-up depth-limited approach computes values for the limited set of unique states (e.g., cool, warm, overheated) iteratively. This process increases depth until changes become negligible, relying on the discount factor γ < 1 to ensure deep tree parts eventually contribute insignificantly.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 32,
+      "title": "Computing Time-Limited Values",
+      "summary": "This section introduces the concept of computing time-limited values, a topic essential for understanding how financial or operational metrics are evaluated over specific durations. As no further details, definitions, or examples were provided in the aligned lecture materials, the core focus remains on recognizing this calculation method as a distinct analytical category within the broader curriculum.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Time-Limited Values",
+      "summary": "Time-limited values define $V_k(s)$ as the optimal value of state $s$ assuming the game terminates in exactly $k$ additional steps, equivalent to a depth-$k$ expectimax search. Computation proceeds bottom-up: starting with $V_0(s)=0$ where no actions remain, values for one action ($V_1$) are derived from zero-action values, and this process iterates for increasing step counts. The algorithm converges when successive values stabilize (e.g., $V_5 = V_4$), indicating that the optimal values and corresponding policy have been found.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 34,
+      "title": "k=0",
+      "summary": "The simulation configuration for the $k=0$ case sets the noise level to 0.2, the discount factor to 0.9, and the living reward to 0. These parameters define the environment's stochasticity, the weight given to future rewards versus immediate ones, and the penalty or gain associated with each time step taken, respectively.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 35,
+      "title": "k=1",
+      "summary": "The k=1 scenario is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions for this case, where the agent receives no immediate reward for simply existing while future rewards are weighted at 90% of their value. The presence of 0.2 noise indicates stochasticity in the environment's transitions or observations under these settings.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 36,
+      "title": "k=2",
+      "summary": "The scenario for $k=2$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where stochasticity is present, future rewards are heavily weighted relative to immediate ones, and no penalty or gain is accrued simply for continuing in the environment without reaching a terminal state.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 37,
+      "title": "k=3",
+      "summary": "The scenario for $k=3$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where actions have a 20% probability of deviating from the intended direction, future rewards are weighted at 90% of their immediate value, and no penalty or bonus is accrued for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 38,
+      "title": "k=4",
+      "summary": "The scenario for $k=4$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where actions have a 20% probability of stochastic deviation, future rewards are weighted at 90% of their immediate value, and no penalty or bonus is accrued for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 39,
+      "title": "k=5",
+      "summary": "The environment configuration for the k=5 scenario specifies a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters define the stochasticity of actions, the weight given to future rewards versus immediate ones, and the penalty or gain associated with each time step taken before reaching a terminal state.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 40,
+      "title": "k=6",
+      "summary": "The scenario is defined with a parameter $k=6$, a noise level of 0.2, and a discount factor of 0.9. Additionally, the living reward is set to 0, indicating that no reward is accumulated for each step taken within the environment under these specific conditions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 41,
+      "title": "k=7",
+      "summary": "The scenario for $k=7$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where stochasticity affects transitions, future rewards are weighted at 90% of their immediate value, and no penalty or bonus is accrued for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 42,
+      "title": "k=8",
+      "summary": "The environment configuration for the k=8 scenario specifies a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters define the stochasticity of actions, the weight given to future rewards versus immediate ones, and the penalty or gain received per time step while alive, respectively.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 43,
+      "title": "k=9",
+      "summary": "The scenario for $k=9$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where stochasticity affects transitions, future rewards are weighted at 90% of their immediate value, and no penalty or bonus is accrued for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 44,
+      "title": "k=10",
+      "summary": "This scenario defines a specific environment configuration where the parameter $k$ is set to 10, representing a key variable in the problem setup. The environment includes a noise level of 0.2, a discount factor of 0.9 for future rewards, and a living reward of 0, indicating that no reward is accumulated simply for existing at each time step. These parameters collectively establish the baseline conditions for analyzing agent behavior or value calculations in this specific instance.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 45,
+      "title": "k=11",
+      "summary": "The scenario for $k=11$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where stochasticity affects transitions, future rewards are weighted at 90% of their immediate value, and no cost or benefit is incurred for simply remaining in the environment without achieving a terminal goal.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 46,
+      "title": "k=12",
+      "summary": "The scenario for $k=12$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where stochasticity affects transitions, future rewards are weighted at 90% of their immediate value, and no penalty or bonus is accrued for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 47,
+      "title": "k=100",
+      "summary": "The scenario for $k=100$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where stochasticity is present, future rewards are heavily weighted but decay over time, and no immediate reward is received for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 48,
+      "title": "Value Iteration",
+      "summary": "Value Iteration is a dynamic programming algorithm used in reinforcement learning to compute the optimal value function by iteratively applying the Bellman optimality equation. Starting with an arbitrary initialization, the method updates the value of each state based on the maximum expected return achievable from that state, continuing until the values converge within a specified tolerance. This process effectively solves for the optimal policy without requiring explicit knowledge of the transition dynamics beyond what is needed to evaluate immediate rewards and future state values.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 49,
+      "title": "Value Iteration",
+      "summary": "Value Iteration computes optimal state values by initializing $V_0(s) = 0$ and iteratively applying a Bellman update that performs one ply of expectimax using values from the previous iteration ($V_k$). This process refines approximations until convergence, where values stabilize to a unique optimum, with each iteration requiring $O(S^2A)$ computations to evaluate all state-action-next-state combinations.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 50,
+      "title": "Example: Value Iteration",
+      "summary": "This example illustrates the Value Iteration algorithm using a grid of state values, including specific entries such as 0, 1, 2, 2.5, and 3.5. The calculation assumes no discount factor, explicitly setting gamma ($\\gamma$) to 1, which means future rewards are valued equally to immediate ones without decay. This setup demonstrates how value estimates propagate through the environment when long-term returns are fully considered.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 51,
+      "title": "By-hand computation (gamma=1)",
+      "summary": "To compute $V_1(\\text{cool})$ with $\\gamma=1$ and initial values $V_0=0$, evaluate the expected return for each action by summing over possible next states. Driving \"fast\" yields a value of 2, calculated as $0.5(2 + 1 \\cdot 0)$ for transitioning to \"cool\" plus $0.5(2 + 1 \\cdot 0)$ for \"warm\". Conversely, driving \"slow\" results in a value of 1, derived from the single outcome of staying \"cool\" with probability 1 ($1 \\cdot [1 + 1 \\cdot 0]$). The optimal value $V_1(\\text{cool})$ is therefore 2, selecting the \"fast\" action.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 52,
+      "title": "Bonus: V2(blue)",
+      "summary": "This slide demonstrates the Bellman update to calculate V2 for the \"blue\" state by evaluating actions \"fast\" and \"slow.\" Choosing \"fast\" yields an expected value of 3.5, derived from a 0.5 probability of transitioning to \"cool\" (value 2) and a 0.5 probability of transitioning to \"warm\" (value 1), both with immediate rewards of 2. Conversely, the \"slow\" action results in a value of 3 by deterministically staying \"cool\" with a reward of 1 plus the future value of 2. The optimal policy selects \"fast,\" establishing V2(blue) as 3.5.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 53,
+      "title": "Bonus2: V2(blue) if discount factor = 0.4",
+      "summary": "This calculation determines V2(blue) using a discount factor of 0.4 by evaluating expected returns for actions \"fast\" and \"slow.\" The \"fast\" action yields a total value of 2.6, derived from weighted outcomes of transitioning to \"cool\" (1.4) and \"warm\" (1.2), while the \"slow\" action results in only 1.8. Consequently, V2(blue) is assigned the maximum value of 2.6 corresponding to the \"fast\" action. The professor emphasizes that changing the discount factor alters only this multiplier within the formula's structure, leaving the calculation method unchanged while affecting the final values.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 54,
+      "title": "Convergence*",
+      "summary": "Value iteration converges in two scenarios: first, if the decision tree has a maximum depth $M$, where $V_M$ captures actual untruncated values; second, if the discount factor $\\gamma$ is strictly between 0 and 1. In the latter case, comparing $V_k$ and $V_{k+1}$ reveals that their difference stems only from the bottom layer's rewards versus zeros, bounded by $\\gamma^k \\max_s |R(s)|$. As $k$ increases, this discounted difference contracts toward zero, guaranteeing convergence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 55,
+      "title": "Policy Methods",
+      "summary": "The heading \"Policy Methods\" introduces a section dedicated to the specific techniques or approaches used to formulate, implement, or evaluate policies. As no accompanying explanatory text or professor commentary was provided for this slide, it serves solely as a structural marker indicating the upcoming discussion of these methodologies without defining them in this context.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 56,
+      "title": "Problems with Value Iteration",
+      "summary": "Value iteration suffers from three primary inefficiencies when repeatedly applying Bellman updates. First, it is computationally slow with a complexity of O(S²A) per iteration. Second, the optimal action selection (the \"max\" operation) at each state rarely changes between iterations. Third, and most significantly, the policy often converges to optimality long before the value estimates themselves fully stabilize, suggesting that waiting for full value convergence is unnecessary.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 57,
+      "title": "k=0",
+      "summary": "The simulation configuration for the $k=0$ case sets the noise level to 0.2, the discount factor to 0.9, and the living reward to 0. These parameters define the environment's stochasticity, the weight given to future rewards versus immediate ones, and the penalty or gain associated with each time step taken, respectively.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 58,
+      "title": "k=1",
+      "summary": "The scenario for $k=1$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where stochasticity is present, future rewards are heavily weighted relative to immediate ones, and no penalty or bonus is applied for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 59,
+      "title": "k=2",
+      "summary": "The scenario for $k=2$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where actions have a 20% probability of stochastic deviation, future rewards are weighted at 90% of their immediate value, and no penalty or gain is accrued simply for remaining in the environment without reaching a terminal state.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 60,
+      "title": "k=3",
+      "summary": "The scenario for $k=3$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where actions have stochastic outcomes, future rewards are weighted at 90% of their immediate value, and no penalty or bonus is accrued for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 61,
+      "title": "k=4",
+      "summary": "The scenario for $k=4$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where actions have a 20% probability of stochastic deviation, future rewards are weighted at 90% of their immediate value, and no penalty or bonus is accrued for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 62,
+      "title": "k=5",
+      "summary": "The environment configuration for the k=5 scenario specifies a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters define the stochasticity of actions, the weight given to future rewards versus immediate ones, and the penalty or gain associated with each time step taken before reaching a terminal state.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 63,
+      "title": "k=6",
+      "summary": "This configuration specifies a scenario with $k=6$, where the agent operates under a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. The noise parameter indicates stochasticity in action execution, while the discount factor determines the weight of future rewards relative to immediate ones. A living reward of zero implies that the agent receives no penalty or bonus for simply remaining active in the environment between reaching terminal states.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 64,
+      "title": "k=7",
+      "summary": "This configuration specifies a scenario with $k=7$, where the environment includes a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters define the stochasticity, future value weighting, and immediate cost per step for the agent's decision-making process in this specific setting.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 65,
+      "title": "k=8",
+      "summary": "This scenario defines a specific environment configuration where the parameter $k$ equals 8, representing a grid or state space dimension. The agent operates with a noise level of 0.2, indicating stochastic action execution, while future rewards are discounted by a factor of 0.9. Additionally, the living reward is set to 0, meaning the agent receives no immediate feedback for simply existing in a non-terminal state.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 66,
+      "title": "k=9",
+      "summary": "The environment configuration for $k=9$ specifies a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters define the stochasticity of actions, the weight given to future rewards versus immediate ones, and the penalty or gain received per time step while alive, respectively.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 67,
+      "title": "k=10",
+      "summary": "The scenario is defined with a horizon of $k=10$, a noise level of 0.2, and a discount factor of 0.9. The living reward is set to 0, indicating that no immediate reward is received for simply existing in the environment during each step. These parameters establish the specific conditions for evaluating agent performance under uncertainty over a finite time horizon.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 68,
+      "title": "k=11",
+      "summary": "The scenario for $k=11$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where actions have a 20% chance of stochastic deviation, future rewards are weighted at 90% of their immediate value, and no penalty or bonus is accrued for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 69,
+      "title": "k=12",
+      "summary": "The scenario for $k=12$ is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where stochasticity affects transitions, future rewards are weighted at 90% of their immediate value, and no penalty or gain is incurred for simply remaining in the environment without reaching a terminal state.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 70,
+      "title": "k=100",
+      "summary": "The scenario for k=100 is defined by a noise level of 0.2, a discount factor of 0.9, and a living reward of 0. These parameters establish the specific environmental conditions where stochasticity affects transitions, future rewards are weighted at 90% of their immediate value, and no continuous reward is accrued for simply remaining in the environment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 71,
+      "title": "Policy Iteration",
+      "summary": "Policy iteration offers an alternative to value iteration by alternating between evaluating a fixed policy until its utilities converge and improving it via one-step look-ahead. This approach exploits the observation that the optimal policy often stabilizes long before utility values fully converge, allowing for significantly faster computation in many scenarios. Despite starting with arbitrary or random policies, this iterative process guarantees convergence to the globally optimal policy.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 72,
+      "title": "Step 1: Policy Evaluation",
+      "summary": "Policy evaluation is the first step in policy iteration, where the value function for a fixed policy is computed. This process determines the expected return for each state under the current policy before any updates are made to the policy itself.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 73,
+      "title": "Fixed Policies",
+      "summary": "While standard expectimax trees maximize over all actions to find optimal values, fixing a policy $\\pi(s)$ simplifies the tree by removing the maximization step and selecting only the action prescribed by $\\pi$. In this fixed-policy evaluation, denoted as $V^\\pi(s)$, the agent still accounts for probabilistic transitions to successor states but strictly follows the policy's directive rather than choosing optimally. This reduction in complexity enables efficient policy evaluation, a core component of policy iteration that alternates between evaluating a fixed policy and improving it.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 74,
+      "title": "Utilities for a Fixed Policy",
+      "summary": "Computing the utility of a state $s$ under a fixed policy $\\pi$, denoted $V_\\pi(s)$, is a fundamental operation representing the expected total discounted reward starting from $s$ and following $\\pi$. This value satisfies a recursive one-step look-ahead relationship known as the Bellman equation, which expresses the utility of the current state in terms of immediate rewards and the utilities of subsequent states.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 75,
+      "title": "Example: Policy Evaluation",
+      "summary": "This example illustrates policy evaluation by comparing two deterministic strategies: \"Always Go Right\" and \"Always Go Forward.\" These policies represent specific decision rules where an agent consistently selects the same action regardless of the current state, serving as a baseline to demonstrate how different fixed behaviors are assessed within a reinforcement learning framework.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 76,
+      "title": "Example: Policy Evaluation",
+      "summary": "This example illustrates policy evaluation by comparing two deterministic strategies: \"Always Go Right\" and \"Always Go Forward.\" These policies represent specific decision rules where an agent consistently selects the same action regardless of the current state, serving as a baseline to demonstrate how different fixed behaviors are assessed within a reinforcement learning framework.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 77,
+      "title": "Policy Evaluation",
+      "summary": "Policy evaluation calculates the expected total discounted reward $V^\\pi(s)$ for a fixed policy $\\pi$ by solving Bellman equations without the maximization operator, as the action is predetermined. The first approach iteratively updates values using simplified Bellman equations until convergence, achieving $O(S^2)$ efficiency per iteration by summing over next states rather than actions. Alternatively, because the absence of the max operator renders the equations linear, they can be solved directly as a system of linear equations where each state value is a decision variable dependent on transition probabilities and rewards.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 78,
+      "title": "Policy Evaluation",
+      "summary": "Policy evaluation calculates state values for a fixed policy by solving a linear system derived from Bellman equations, removing the maximization operator. For example, with states \"cool\" and \"warm,\" specific transition probabilities and a discount factor of 0.5 generate simultaneous linear equations where each value depends on others. This approach is often preferred in practice for its efficiency when using standard linear solvers like those in Matlab or SciPy to determine the exact values before performing a one-step look-ahead to improve the policy.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 79,
+      "title": "Step 2: Policy Improvement using Policy Extraction",
+      "summary": "Step 2 of the policy iteration algorithm involves policy improvement through policy extraction, where a new policy is derived by selecting the action that maximizes the expected return based on the current value function. This greedy update ensures the policy moves toward optimality by exploiting the most valuable actions identified in the preceding evaluation phase.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 80,
+      "title": "Computing Actions from Values",
+      "summary": "Even with optimal state values $V^*(s)$, determining the best action is not immediate; it requires a process called policy extraction. This involves performing a one-step expectimax calculation where the agent selects the action that maximizes the expected sum of immediate rewards and the known values of resulting states. Because these future values are already computed, this non-recursive step directly yields the optimal policy without further iteration.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 81,
+      "title": "Policy Iteration",
+      "summary": "Policy Iteration is a fundamental dynamic programming algorithm used in reinforcement learning to find an optimal policy through alternating evaluation and improvement steps. Since no specific details, examples, or clarifications were provided in the aligned transcript for this section, the note reflects only the core concept presented on the slide title itself.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 82,
+      "title": "Putting it together, method 2: Policy Iteration",
+      "summary": "Policy iteration begins with an arbitrary policy and iterates until convergence by alternating between evaluation and improvement. During evaluation, values are computed for the fixed current policy using an update rule that requires no maximization. In the improvement step, a better policy is derived via policy extraction, which performs a one-step look-ahead using an argmax to select actions based on the fixed values. Although terms like policy evaluation and improvement sound similar, they represent distinct computational steps that ultimately converge to an optimal solution.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 83,
+      "title": "Comparison",
+      "summary": "Both value iteration and policy iteration compute identical optimal values and actions, differing primarily in their update mechanics. Value iteration updates values at every step, implicitly recomputing the policy by maximizing over all actions without explicitly tracking it. Conversely, policy iteration alternates between fast utility updates for a fixed policy and slower policy improvement steps; this process guarantees a strictly better policy or signals convergence when no improvement is possible.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 84,
+      "title": "Summary: MDP Algorithms",
+      "summary": "To solve Markov Decision Processes, select the algorithm based on your goal: use value iteration or policy iteration for optimal values, policy evaluation for a specific policy's values, and policy extraction (one-step lookahead) to derive a policy from values. These methods are fundamentally variations of Bellman updates that employ one-step lookahead expectimax fragments. They differ solely in whether they utilize a fixed policy or maximize over actions during the update step.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

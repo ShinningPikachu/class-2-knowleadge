@@ -77,6 +77,8 @@ class NativeBackend:
         self.library = LibraryStore(self.project_root / "library")
         self.manager = JobManager(self.project_root, autostart=True)
         self._write_lock = threading.Lock()
+        from src.thesis_companion import ThesisCompanion
+        self.companion = ThesisCompanion(self.project_root / "runs" / "thesis_companion")
 
     def close(self) -> None:
         server = getattr(self, "_socket_server", None)
@@ -580,6 +582,25 @@ class NativeBackend:
                 "codex_ready": codex_ready,
                 "codex_status": codex_status,
             }
+        if method == "companion.open":
+            if params.get("document_id"):
+                document = self.library.get_document(str(params["document_id"]))
+                path, name = document.stored_path, document.original_name
+            else:
+                path = Path(str(params.get("path", "")))
+                name = path.name
+            return _serialize(self.companion.open(path, self.config, name=name))
+        if method == "companion.ask":
+            from src.thesis_companion import explain_document
+            config = replace(self.config, **(params.get("config") or {}))
+            config.validate()
+            document = self.companion.get(
+                str(params.get("id", "")), name=str(params.get("name", "Document"))[:300]
+            )
+            return explain_document(
+                self._configured_agent(config), document, int(params.get("page", 1)),
+                str(params.get("selection", "")), str(params.get("question", "")), config,
+            )
         if method == "agent.ask":
             return self._ask_agent(params)
         if method == "agent.confirm_action":

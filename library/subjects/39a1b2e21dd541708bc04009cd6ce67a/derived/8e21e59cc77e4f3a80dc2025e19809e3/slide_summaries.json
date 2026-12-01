@@ -1,0 +1,308 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 9: Tabular data with pandas, part 1 (25 Nov)",
+    "section_label": "Slide",
+    "completed": 33,
+    "total": 33,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "faculty of arts",
+      "summary": "This lecture, part of the Faculty of Arts Scripting Languages course, introduces tabular data processing using the pandas library. Delivered by Tim Van de Cruys on November 25, 2026, this session marks the first installment in a two-part series dedicated to handling structured datasets within Python.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "summary": "This lecture introduces the concept of modules, building on previous discussions from Lecture 5 regarding libraries for natural language processing. It highlights that numerous modules with useful functions exist and briefly revisits Python's \"data science stack,\" which comprises specific modules essential for data analysis.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "The Python data science ecosystem",
+      "summary": "The Python data science ecosystem comprises specialized libraries for distinct analytical tasks. Jupyter provides interactive notebooks, while Spacy and NLTK handle natural language processing for production and education respectively. Data visualization is covered by Matplotlib for general plots and Seaborn for statistical graphics. Core analysis relies on Pandas for tabular data, Scikit-learn for machine learning classification and clustering, and Gensim for topic modeling using Latent Dirichlet Allocation (LDA).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Pandas",
+      "summary": "Pandas is a versatile Python library designed for comprehensive data analysis. It enables users to load and write tabular data from formats like CSV and Excel, manipulate and process datasets, perform analytical tasks such as calculating basic statistics, and generate plots to visualize data patterns and interactions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 5,
+      "title": "The main datastructures",
+      "summary": "The two primary data structures are the Series and the DataFrame. A Series is a one-dimensional, ordered array of numbers or strings that supports key-based lookups, combining list-like ordering with dictionary-like indexing. A DataFrame is a two-dimensional table composed of Series as columns, where rows represent individual instances or observations and columns represent specific features, functioning essentially as a programmable Excel spreadsheet.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 6,
+      "title": "Importing modules",
+      "summary": "Importing modules is the process of loading external libraries into a Python script to access their functionality. Standard practice involves importing specific packages like `pandas` and `seaborn` while assigning them shorter aliases, such as `pd` and `sns`, respectively, using the syntax `import <package> as <alias>`. This convention simplifies code readability and reduces typing effort when calling functions from these extensive libraries throughout the script.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 7,
+      "title": "Creating a Series",
+      "summary": "A pandas Series is created by passing a list of values to the `pd.Series()` constructor, as demonstrated by initializing a variable with the sequence `[0, 1, 2, 3, 4]`. This operation converts the standard Python list into a labeled one-dimensional array, which serves as the fundamental data structure for storing and manipulating single-column data in pandas.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 8,
+      "title": "A first plot",
+      "summary": "To generate an initial visualization, the `data.plot()` method is called on a dataset object. For inclusion in reports or external use, the plot must be saved by first assigning the returned axes object to a variable (e.g., `ax`) and then invoking `ax.figure.savefig('plot.pdf')` to export the figure as a PDF file.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Labeled data",
+      "summary": "Labeled data in pandas Series can be constructed by passing a list with an explicit `index` argument or by using a dictionary where keys serve as labels. Each datapoint is associated with a label stored in the `data.index` attribute, which allows for non-numeric identification of values. If no labels are supplied during creation, pandas automatically generates a numeric index to identify each element.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Keyword arguments",
+      "summary": "Keyword arguments are named parameters specified as `keyword=value` that must follow any required positional arguments. While positional arguments are typically required and order-dependent, keyword arguments are usually optional and their order does not matter. For instance, in `pd.Series([0, 1, 2], index=['a', 'b', 'c'])`, the list is a positional argument while `index` is a keyword argument passed after it to explicitly define the series labels.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 11,
+      "title": "From Series to DataFrames",
+      "summary": "While a pandas Series represents a single labeled column, a DataFrame is constructed by passing a dictionary where keys define column names and values provide the corresponding data lists. For instance, `pd.DataFrame({'A': [0, 1, 2], 'B': [2, 3, 4]}, index=['a', 'b', 'c'])` creates a two-column table with custom row labels. This structure organizes multiple Series into a unified tabular format, enabling simultaneous access to related data across different columns and indices.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 12,
+      "title": "The Palmer Penguins",
+      "summary": "The Palmer Penguins dataset is introduced as a key resource for the course, credited to Allison Horst and available via her GitHub repository. This dataset serves as a practical example within the context of scripting languages, providing real-world data for students to apply programming concepts.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Inspecting the data file",
+      "summary": "Inspecting the data file reveals a Comma-Separated Value (CSV) format where each row represents a single penguin and the first line defines column headers such as Species, Region, and Individual ID. The dataset includes specific attributes like study name, sample number, and clutch completion status, with \"NA\" explicitly used to mark missing values. This structure organizes observational data for Adelie Penguins across different islands and developmental stages into a tabular format suitable for scripting analysis.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 14,
+      "title": "Reading files with Pandas",
+      "summary": "Pandas provides built-in functions to load data from various file formats directly into a DataFrame object. The `pd.read_csv()` function reads comma-separated values, while adding the `sep='\\t'` argument allows it to parse tab-separated files; similarly, `pd.read_excel()` loads Excel spreadsheets. In all cases, the resulting variable is a DataFrame, which serves as the primary two-dimensional data structure for analysis in Pandas.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Writing data with Pandas",
+      "summary": "Pandas provides built-in methods to export DataFrames directly into external file formats. The `to_csv()` method writes data to a comma-separated values file, while `to_excel()` saves the data as an Excel workbook. Both functions accept a filename string argument to specify the output destination, enabling efficient persistence of processed datasets for further analysis or sharing.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Inspecting the shape and columns",
+      "summary": "To inspect a DataFrame's dimensions, use the `shape` attribute (not a function), which returns a tuple indicating the number of rows and columns, such as `(344, 17)`. Accessing the `columns` attribute reveals an Index object containing all column names; this Index is a specialized Pandas list structure that holds metadata like 'Species' or 'Body Mass (g)'. These attributes provide immediate structural overview without requiring function calls.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Looking at the first 5 rows: head()",
+      "summary": "The `head()` method is used to inspect the first five rows of a DataFrame, providing a quick preview of the dataset's structure and initial values. In Python code, this is executed by calling `df.head()`, where `df` represents the DataFrame object. This operation is essential for efficiently verifying data loading and understanding column contents without displaying the entire dataset.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Column types and missing values: info()",
+      "summary": "The `info()` method provides a concise overview of a DataFrame's structure, listing the total number of entries, column names, non-null counts, and data types. In this dataset of 344 entries across 17 columns, the output reveals that while most columns are complete, several numeric measurements like \"Culmen Length\" and categorical fields such as \"Sex\" contain missing values indicated by lower non-null counts. The summary at the bottom aggregates these findings, showing the distribution of data types: six float64 columns, one int64 column, and ten object columns.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Summary statistics",
+      "summary": "Summary statistics provide a quick overview of a dataset's distribution and central tendencies. In the pandas library, these metrics are generated by calling the `describe()` method on a DataFrame object (e.g., `df.describe()`), which automatically calculates key values such as count, mean, standard deviation, minimum, maximum, and quartiles for numerical columns.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 20,
+      "title": "Selecting a column",
+      "summary": "Selecting a single column from a DataFrame using bracket notation with the column name, such as `df['Species']`, returns a Series object rather than a DataFrame. This operation extracts the specific data values for that column along with its index, name, length, and data type information. The resulting Series represents a one-dimensional labeled array containing the selected column's entries.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Count penguin species",
+      "summary": "To count the occurrences of each penguin species in a dataset, use the `.value_counts()` method on the 'Species' column. This operation returns a frequency distribution showing 152 Adelie Penguins, 124 Gentoo Penguins, and 68 Chinstrap Penguins, with the resulting data type specified as `int64`.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Proportions instead of counts",
+      "summary": "To analyze relative frequencies rather than absolute counts, use the `value_counts()` method with the argument `normalize=True`. This setting returns proportions where each category's value represents its fraction of the total dataset, summing to 1.0, as demonstrated by the penguin species distribution showing Adelie at approximately 44%, Gentoo at 36%, and Chinstrap at 20%.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Sorting by a column",
+      "summary": "To sort a DataFrame by a specific column, use the `sort_values()` method with the column name as an argument. Setting the parameter `ascending=False` arranges the data from highest to lowest values, while the default behavior sorts in ascending order. Applying `.head()` immediately after sorting displays only the top rows of this reordered dataset, allowing for quick inspection of the largest entries.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Try it: sorting",
+      "summary": "This exercise requires filtering a dataset to display only the five lightest penguins. The output must be restricted to three specific columns: species, island, and body mass. This task demonstrates practical data manipulation by combining sorting records in ascending order of weight with column selection to isolate relevant attributes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Selecting slices of rows/columns",
+      "summary": "When selecting slices of rows and columns in pandas, the inclusion of the final element depends on the indexing method used. The `.loc` accessor selects by label and includes the last element of the slice range, whereas the `.iloc` accessor selects by integer location and excludes the last element, adhering to standard Python slicing conventions. This distinction is critical for accurately retrieving data subsets without unintentionally omitting or including boundary values.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Try it: slices",
+      "summary": "This exercise requires identifying which columns are selected by the integer-location slice `df.iloc[0:3, 9:13]` and verifying them using `df.columns`. Students must then replicate this selection of rows and columns using `loc`, which accesses data by label rather than integer position. This comparison highlights the fundamental difference between index-based and label-based slicing in pandas DataFrames.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Boolean operations",
+      "summary": "Boolean operations in pandas generate a Series of True and False values by applying a condition to each row, such as checking if the 'Sex' column equals 'MALE'. This resulting boolean mask identifies specific rows that satisfy the criteria, serving as a foundational step for filtering datasets. The output retains the original index and includes metadata like the total length and boolean data type.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Selecting particular rows with a boolean mask",
+      "summary": "Selecting specific rows in a DataFrame is achieved using a boolean mask, which filters data based on a logical condition. The expression `df['Sex'] == 'MALE'` generates a boolean Series that identifies matching rows, which are then accessed via `.loc[]` to retrieve the corresponding records. This method allows for precise row selection by evaluating conditions directly within the indexing operation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 29,
+      "title": "What are the averages for those penguins?",
+      "summary": "To calculate the average measurements for male penguins, the code filters the DataFrame using `df.loc[df['Sex'] == 'MALE', :]` and applies `.mean(numeric_only=True)` to compute statistics across all numeric columns. This operation returns a Series containing the mean values for specific attributes, including Sample Number (64.15), Culmen Length (45.85 mm), Flipper Length (204.51 mm), Body Mass (4545.68 g), and isotopic ratios like Delta 15 N (8.81) and Delta 13 C (-25.68).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Answering specific questions",
+      "summary": "To answer specific questions like finding the mean weight for male penguins, use boolean indexing with `df.loc` to filter rows where the 'Sex' column equals 'MALE' and select the 'Body Mass (g)' column. Applying the `.mean()` method to this filtered subset calculates the average, yielding a result of approximately 4545.68 grams for male penguins in the dataset.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 31,
+      "title": "Answering specific questions",
+      "summary": "To answer specific questions in pandas, use `.loc` with boolean conditions to filter rows before calculating statistics like the mean. For single criteria, such as finding the mean weight of male penguins, apply a direct condition; for complex selections involving multiple criteria, combine conditions using the ampersand (`&`) operator instead of `and`, ensuring each condition is enclosed in parentheses. This syntax correctly retrieves values, such as the mean weight of male penguins from Torgersen island, by strictly adhering to these logical formatting rules.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 32,
+      "title": "Try it: selecting penguins",
+      "summary": "This exercise challenges learners to apply data selection techniques by answering two specific questions about a penguin dataset: determining the total population on Dream Island and calculating the mean flipper length for Gentoo penguins. These tasks require filtering records by location and species, then aggregating counts or averages accordingly.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Practical session / reading",
+      "summary": "Students should complete Practical Session 8 and study the \"10 minutes to pandas\" tutorial available at the official pandas documentation link. The lecture's code-along notebook is hosted on Toledo for students to re-run examples independently, reinforcing the material covered. Next week's session will continue with Part 2 of pandas, focusing specifically on data visualization and exploratory data analysis techniques.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

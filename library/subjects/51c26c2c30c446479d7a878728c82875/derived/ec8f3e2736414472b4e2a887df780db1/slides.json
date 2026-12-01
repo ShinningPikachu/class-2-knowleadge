@@ -1,0 +1,487 @@
+{
+  "metadata": {
+    "source_file": "Lecture_08_Linguistics_24_Nov_Slides.pdf",
+    "created_at": "2026-11-25T20:31:21.517332+00:00",
+    "slide_count": 53,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "faculty of arts",
+      "content": "faculty of arts Computational Linguistics Lecture 8: Linguistics? Tim Van de Cruys Tuesday 24 November 2026",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Three paradigms",
+      "content": "Three paradigms • symbolic approach • rule-based approach to language modeling • handcrafted dictionaries and grammars • statistical approach • statistics and machine learning • large annotated corpora, handcrafted features • neural approach • neural networks • large annotated corpora, no feature engineering 2/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Linguistics",
+      "content": "Linguistics Symbolic approach • Explicit formalization of linguistics • Grammar rules in Context-Free Grammar • Linguistic theory plays key role 3/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Linguistics",
+      "content": "Linguistics Statistical approach • Machine learning • No explicit modeling of linguistics within the model • Often, models based on unannotated texts • n-gram language models • word space models based on co-occurrence • But we do make use of features based on linguistic annotations • Features based on POS • Features based on syntax • etc. • Linguistic theory plays supporting role but is still important 4/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Linguistics",
+      "content": "Linguistics Neural approach • Models constructed from raw, textual input without linguistic annotations • Words (or subtokens) modeled as embeddings, randomly initialized and optimized for the data/task • Linguistic theory is more often than not completely absent 5/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "The role of linguistics",
+      "content": "The role of linguistics • Throughout the history of natural language processing, role of linguistics seems to be diminishing • Neural paradigm: current models without linguistic input • Two questions: • Do neural models implicitly learn linguistic notions themselves? • Linguistic prediction tests • Linguistic probing • Adversarial analysis • Analysis of attention • Is there still a need for explicit linguistic information? • What is missing from state of the art neural approaches? 6/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Linguistic prediction tests",
+      "content": "Linguistic prediction tests • Use neural network model to predict correct subject–verb agreement (i.e. language model prediction) • Use neural network model to judge grammaticality of a sentence (i.e. language model score) (1) a. The key to the lockers was on the table. b. *The key to the lockers were on the table. (2) a. The firemen who the pianist sees are laughing. b. *The firemen who the pianist sees is laughing. 7/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Linguistic prediction tests",
+      "content": "Linguistic prediction tests • Use recurrent neural network (LSTM) for language modeling • Use prediction scores for singular/plural form • the key to the cabinets … p(was) > p(were) ? 8/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Linzen, Dupoux & Goldberg (2016), TACL – image: Tal Linzen",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Linguistic prediction tests (LSTM)",
+      "content": "Linguistic prediction tests (LSTM) (3) a. The author laughs. b. *The author laugh. 9/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Marvin and Linzen (2018), EMNLP",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Linguistic prediction tests (LSTM)",
+      "content": "Linguistic prediction tests (LSTM) (4) a. The mechanics said the security guard laughs. b. *The mechanics said the security guard laugh. 10/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Marvin and Linzen (2018), EMNLP",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Linguistic prediction tests (LSTM)",
+      "content": "Linguistic prediction tests (LSTM) (5) a. The authors who the banker sees are tall. b. *The authors who the banker sees is tall. 11/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Marvin and Linzen (2018), EMNLP",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Linguistic prediction tests (BERT)",
+      "content": "Linguistic prediction tests (BERT) (5) a. The authors who the banker sees are tall. b. *The authors who the banker sees is tall. 12/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Goldberg (2019), Assessing BERT’s Syntactic Abilities",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Linguistic prediction tests (BERT)",
+      "content": "Linguistic prediction tests (BERT) (5) a. The authors who the banker sees are tall. b. *The authors who the banker sees is tall. BERT 12/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Goldberg (2019), Assessing BERT’s Syntactic Abilities",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "Linguistic prediction tests",
+      "content": "Linguistic prediction tests Summary • RNNs are sequential models • Good at prediction, but does not necessarily model hierarchical, syntactic structure • Transformers are parallel models • Parallel encoding of sentence representation • Seem to be better at capturing hierarchical structure (based on linguistic prediction tests) • Linguistic prediction tests tell us whether models capture syntactic structure, but not how 13/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Prediction tests at LLM scale",
+      "content": "Prediction tests at LLM scale • BLiMP: 67 grammatical phenomena, 1000 minimal pairs each (agreement, binding, negative polarity, …) • Score: proportion of pairs in which the grammatical sentence receives the higher probability 5-gram LSTM Transformer-XL GPT-2 humans overall 60.5 68.9 68.7 80.1 88.6 • Current LLMs: close to the human level on agreement; other phenomena such as negative polarity remain harder • Asking the model for a judgment in a prompt gives lower scores than comparing probabilities 14/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Warstadt et al. (2020), BLiMP; Hu and Levy (2023)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Language models and language acquisition",
+      "content": "Language models and language acquisition • Children hear fewer than 100 million words by age 13; LLMs are trained on trillions • BabyLM challenge (since 2023): pretrain on 10 or 100 million words of child-directed speech, transcripts and children’s books • Evaluation with BLiMP-style minimal pairs and understanding tasks • 100 million words suffice for much of English grammar; knowledge-heavy tasks still favour large models • An LLM is not a model of the child: different input, no interaction 15/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Warstadt et al. (2023), Findings of the BabyLM Challenge",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing • Are linguistic notions of structure encoded within the internal representations of neural architectures? • parts of speech • syntactic labels • named entity information • etc. • Probing procedure • Choose a syntactic prediction task (e.g. part of speech classification) • Add a simple classification layer on top of the network representation (e.g. logistic regression) • Train the classifier to predict the labels from the representation • Test on separate test set • No fine-tuning of the model itself! 16/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing ELMO LSTM LSTM LSTM LSTM LSTM LSTM LSTM LSTM I am watching television LSTM LSTM LSTM LSTM LSTM LSTM LSTM LSTM 17/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing ELMO LSTM LSTM LSTM LSTM LSTM LSTM LSTM LSTM I am watching television LSTM LSTM LSTM LSTM LSTM LSTM LSTM LSTM probe probe probe probe probe probe probe probe PRP VBP VBG NN 17/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing ELMO LSTM LSTM LSTM LSTM LSTM LSTM LSTM LSTM I am watching television LSTM LSTM LSTM LSTM LSTM LSTM LSTM LSTM probe probe probe probe probe probe probe probe nsubj aux ROOT dobj 17/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing ELMO LSTM LSTM LSTM LSTM LSTM LSTM LSTM LSTM I am watching television LSTM LSTM LSTM LSTM LSTM LSTM LSTM LSTM probe probe probe probe probe probe probe probe nsubj aux ROOT dobj 17/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing ELMO LSTM LSTM LSTM LSTM LSTM LSTM LSTM LSTM I am watching television LSTM LSTM LSTM LSTM LSTM LSTM LSTM LSTM probe probe probe probe probe probe probe probe nsubj aux ROOT dobj 17/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing BERT I am television watching [CLS] [SEP] 18/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing BERT I am television watching [CLS] [SEP] probe probe probe probe probe probe probe probe PRP VBP VBG NN 18/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing BERT I am television watching [CLS] [SEP] probe probe probe probe probe probe probe probe PRP VBP VBG NN 18/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing BERT I am television watching [CLS] [SEP] probe probe probe probe probe probe probe probe PRP VBP VBG NN 18/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Results 19/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Liu et al. (2019), Linguistic Knowledge and Transferability of Contextual Representations",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Layer-wise performance 20/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Liu et al. (2019), Linguistic Knowledge and Transferability of Contextual Representations",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Structural probe • Simple probing tasks can be used to recover single linguistic features • Can we also recover larger, syntactic structures? • Structural probing: try to recover syntactic tree from the geometry of the word representations • Distance in syntactic tree ≈distance in vector space • Depth of word in syntactic tree ≈vector length • Structural property of the word vector space (similar to analogy computations using embeddings) 21/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Hewitt and Manning (2019), A Structural Probe for Finding Syntax in Word Representations",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Structural probe • Neural networks encode a lot of different information in the representations (not just syntax) • Distance computations on original vectors is not necessarily indicative of syntactic distance • syntactic distance hypothesis: there exists a linear transformation B of the word representation space under which vector distance encodes syntactic trees • Similarly, syntactic depth hypothesis: vector length within transformed word representation space encodes depth within syntactic tree • Linear transformation is learned on human annotated syntactic trees • Once learned, it can be used to model new trees 22/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Structural probe 23/37 — Computational Linguistics — tim.vandecruys@kuleuven.be images: John Hewitt",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Structural probe 23/37 — Computational Linguistics — tim.vandecruys@kuleuven.be images: John Hewitt",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Structural probe 23/37 — Computational Linguistics — tim.vandecruys@kuleuven.be images: John Hewitt",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Structural probe 23/37 — Computational Linguistics — tim.vandecruys@kuleuven.be images: John Hewitt",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Structural probe 24/37 — Computational Linguistics — tim.vandecruys@kuleuven.be images: John Hewitt",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Structural probe 24/37 — Computational Linguistics — tim.vandecruys@kuleuven.be images: John Hewitt",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "Linguistic probing",
+      "content": "Linguistic probing Summary • Linguistic probes provide evidence that linguistic information is indeed encoded in the neural representations • Most prominent within transformer architectures • Even structural information (syntactic trees) can be recovered • Some insight in the network’s encoding process (where is linguistic structure encoded?) • Still, probing results can be difficult to interpret • Supervised classifiers are powerful learners • How much does the classification tell you about the actual representation? 25/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "Adversarial analysis",
+      "content": "Adversarial analysis • Indirect analysis of linguistic capabilities • Original example might lead us to believe system has properly analyzed the text in order to provide the correct answer • Additional adversarial sentence indicates that system is sensitive to cues it should not be sensitive to 26/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Jia and Liang (2017), Adversarial Examples for Evaluating Reading Comprehension Systems",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "Analysis of attention",
+      "content": "Analysis of attention • In previous lectures, we saw that we can use attention as a basic form of neural network interpretability • Analysis of transformer’s self-attention is particularly amenable to linguistic interpretability • Do head words attend to their dependents? • Do coreferent mentions attend to their antecedents? • Some evidence that separate attention heads specialize in specific syntactic relations • When comparing self-attention to a syntactically annotated corpus, we can also quantify the relationship • For a particular attention head, how often is the most-attended-to word linguistically relevant? 27/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "Analysis of attention",
+      "content": "Analysis of attention 28/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Clark et al. (2019), What does BERT look at?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 41,
+      "title": "Analysis of attention",
+      "content": "Analysis of attention 29/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Clark et al. (2019), What does BERT look at?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 42,
+      "title": "Analysis of attention",
+      "content": "Analysis of attention 30/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Clark et al. (2019), What does BERT look at?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 43,
+      "title": "Formal and functional competence",
+      "content": "Formal and functional competence • Formal linguistic competence: the rules and regularities of a language (grammar, vocabulary, constructions) • Functional linguistic competence: using language in the world (reasoning, world knowledge, situation tracking, pragmatics) • In the human brain, the language network is distinct from the networks for reasoning and social cognition • The two dissociate: aphasia with intact reasoning, fluent language with impaired thought 31/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 44,
+      "title": "Formal and functional competence",
+      "content": "Formal and functional competence Large language models • Formal competence: close to human (agreement, hierarchical structure, constructions) • Functional competence: inconsistent • broad world knowledge • unreliable reasoning, situation tracking and pragmatics • Mastery of linguistic form does not imply mastery of language use 32/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 45,
+      "title": "The role of linguistics",
+      "content": "The role of linguistics • Current NLP researchers sometimes make the somewhat exaggerated claim that their systems perform human-analogous natural language understanding • However, ample evidence that ‘understanding’ is based on the detection of statistical correlations, rather than actual understanding (cfr. adversarial analysis) • More fundamentally: can our models really ‘understand’ language using the data they are trained on? 33/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 46,
+      "title": "The octopus thought experiment",
+      "content": "The octopus thought experiment 34/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Bender and Koller (2020), Climbing towards NLU",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 47,
+      "title": "The octopus thought experiment",
+      "content": "The octopus thought experiment 34/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Bender and Koller (2020), Climbing towards NLU",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 48,
+      "title": "The octopus thought experiment",
+      "content": "The octopus thought experiment 34/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Bender and Koller (2020), Climbing towards NLU",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 49,
+      "title": "The octopus thought experiment",
+      "content": "The octopus thought experiment 34/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Bender and Koller (2020), Climbing towards NLU",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 50,
+      "title": "The octopus thought experiment",
+      "content": "The octopus thought experiment 34/37 — Computational Linguistics — tim.vandecruys@kuleuven.be Bender and Koller (2020), Climbing towards NLU",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 51,
+      "title": "The octopus thought experiment",
+      "content": "The octopus thought experiment • A and B have communicative intents, the meaning of which is expressed through linguistic form • In order to retrieve the meaning, A and B hypothesize and test the communicative intent • The octopus has learned the form, but has no means to learn the meaning • The octopus will never retrieve the communicative intent, and as such will not be able to genuinely understand 35/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 52,
+      "title": "The debate revisited",
+      "content": "The debate revisited • Models are still trained on form, without a built-in commitment to truth; hallucination is the predicted failure • Fluent output still leads to over-attribution of understanding • Models’ capabilities (instruction following, translation, coding) seem to go further than one would expect from form alone • Form does seem to encode a lot about meaning (distributional semantics) 36/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 53,
+      "title": "The role of linguistics",
+      "content": "The role of linguistics • Linguistics has a long history of analyzing linguistic form and its relation to meaning and communicative intent • The resulting linguistic theories might help to constrain and inform neural networks in order to produce sensible outputs • But more importantly, the role of linguistics should be to • reflect on the conditions and prerequisites for genuine language understanding • provide a top-down view • point out the limitations of datasets • reflect on tasks that focus on a genuine understanding of communicative intent 37/37 — Computational Linguistics — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

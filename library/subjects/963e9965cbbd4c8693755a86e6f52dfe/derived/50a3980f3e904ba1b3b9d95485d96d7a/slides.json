@@ -1,0 +1,370 @@
+{
+  "metadata": {
+    "source_file": "Lecture_09_SAT_solving_and_propositional_logic_23_Nov_Slides.pdf",
+    "created_at": "2026-11-25T17:18:28.865450+00:00",
+    "slide_count": 40,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Fundamentals of Artificial Intelligence",
+      "content": "Fundamentals of Artificial Intelligence Prof. Tias Guns Lecture 09, 2026-27 Propositional Logic Based on the slides of CS188 @ Berkeley and Prof. De Raedts’ AI course",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "FAI: Reasoning & decisions",
+      "content": "FAI: Reasoning & decisions L01: Mon 21/09, 10:35 -- 12:30, Intro AI L02: Mon 28/09, 10:35 -- 12:30, Agents + Search (1/2) L03: Mon 05/10, 10:35 -- 12:30, Search (2/2) HS1: Mon 05/10, 17:00 -- 18:30, #Project hackerspace 1: get rollin’ L04: Mon 12/10, 10:35 -- 12:30, Informed Search L05: Mon 19/10, 10:35 -- 12:30, Constraint Satisfaction Problems L06: Mon 26/10, 10:35 -- 12:30, Game trees HS2: Fri 06/11, 12:35 -- 14:00, #Project hackerspace 2: last resort L07: Mon 09/11, 10:35 -- 12:30, Uncertainty in Game Trees L08: Mon 16/11, 10:35 -- 12:30, Markov Decision Processes L09: Mon 23/11, 10:35 -- 12:30, SAT Solving + Logic L10: Mon 30/11, 10:35 -- 12:30, 1st order Logic + Planning LXX: Mon 07/12, 10:35 -- 12:30, Exam info + Q&A LGG: Thu 17/12, 13:00 – 16:00, Guest Lecture: Ethics in AI Algorithmic fundamentals of search Applications of search in deterministic environments Applications of search in stochastic env. Implications of AI",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Solvers in AI",
+      "content": "Solvers in AI Some practical problem Encode in formalism Highly efficient solver, formalism as input Search Solver Solution Decode Problem Solution",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Solvers in AI",
+      "content": "Solvers in AI Some practical problem Encode in formalism Highly efficient solver, formalism as input Solver Solution Decode Problem Solution Map Coloring CSP CSP solver Solver does backtracking with AC3 and value/var heuristics WA=1, NT=2, SA=3, Q=1, NSW=2, V=1, T=3 Examples: - CSP with CSP solver - CNF with SAT solver (this lecture) - STRIPS with Planning solver (next lecture) - First Order Logic with Prolog solver - Mixed Integer Programming with MIP solver - ...",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Solvers in AI",
+      "content": "Solvers in AI Very effective approach, if  solver is highly optimized  encoding/decoding to formalism is efficient (e.g. polynomial time/space) Often outperforms custom algorithms! (because of solver engineering effort, if problem fits formalism well) Key questions in this lecture: 1) What formalism to encode our problem knowledge into? 2) How can we infer/prove new knowledge?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Formalism: Conjunctive Normal Form (CNF)",
+      "content": "Formalism: Conjunctive Normal Form (CNF) A symbol (a, bla, ce…) takes value true(=1) or false(=0) A literal is a symbol (a) or its negation (¬a) A clause is a disjunction (or) of literals (¬a ∨ b ∨ e) A CNF sentence is a conjunction (and) of clauses ( (¬a ∨ b ∨ e) ∧ (¬b) ∧ (a ∨ c ∨ ¬d) ∧ (a ∨ b ∨ c ∨ d ∨ e) ) ( (Mayonnnaise ∨ Ketchup) ∧ (¬Samurai ∨ Ketchup) ∧ (¬Andalouse ∨ ¬Ketchup ∨ ¬Samurai) ∧ (¬Mayonnnaise ∨ Samurai) )",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Formalism: Conjunctive normal form (CNF)",
+      "content": "Formalism: Conjunctive normal form (CNF) A symbol (a, bla, ce…) takes value true(=1) or false(=0) A literal is a symbol (a) or its negation (¬a) A clause is a disjunction (or) of literals (¬a ∨ b ∨ e) A CNF sentence is a conjunction (and) of clauses ( (¬a ∨ b ∨ e) ∧ (¬b) ∧ (a ∨ c ∨ ¬d) ∧ (a ∨ b ∨ c ∨ d ∨ e) ) ( (Mayonnnaise ∨ Ketchup) ∧ (¬Samurai ∨ Ketchup) ∧ (¬Andalouse ∨ ¬Ketchup ∨ ¬Samurai) ∧ (¬Mayonnnaise ∨ Samurai) ) Simplest form of CSP: - Decision variables (a, bla, ce…) - Domains: {0,1} – only Boolean variables - Constraints: – only clauses (each constraint is a disjunction of variables and negated variables)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "https://people.cs.kuleuven.be/~tias.guns/frietkot/",
+      "content": "https://people.cs.kuleuven.be/~tias.guns/frietkot/",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "SAT solver applications",
+      "content": "SAT solver applications SAT = Boolean satisfiability problem, with CNF as an input format. Circuit verification: does this VLSI circuit compute the right answer? Software verification: does this program compute the right answer? Software synthesis: what program computes the right answer? Protocol verification: can this security protocol be broken? Protocol synthesis: what protocol is secure for this task? Lots of combinatorial problems: what is the solution? Can even encode CSPs (over integers) into CNF and use SAT solver... => all of the above: encode into logic and compute what follows from it",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Efficient SAT solvers, CNF input",
+      "content": "Efficient SAT solvers, CNF input DPLL (Davis-Putnam-Logemann-Loveland) is the basis of modern SAT solvers Recursive depth-first search over (partial) assignments with some extras: Early termination: stop if all clauses are satisfied; e.g., (A B) (A ¬C) ∨ ∧ ∨ is satisfied by {A=true} any clause is falsified; e.g., (A B) (B ¬C) ∨ ∧ ∨ is falsified by {A=false,B=false} Pure literals: if all occurrences of a symbol in as-yet-unsatisfied clauses have the same sign, then give the symbol that value E.g., A is pure and positive in (A B) (A ¬C) (C ¬B) ∨ ∧ ∨ ∧ ∨ so set it to true Unit clauses: if a clause is left with a single literal, set symbol to satisfy clause E.g., if A=false, (A ∨ B) ∧ (A ∨ ¬C) becomes (false ∨ B) ∧ (false ∨ ¬C), i.e. (B) ∧ (¬C) so (B) is a unit clause and by unit propagation B=true, and similarly for (¬C) hence C=false Satisfying the unit clauses often leads to further propagation, new unit clauses, etc.",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "DPLL algorithm",
+      "content": "DPLL algorithm Partmodel = partial assignment to the symbols function DPLL(clauses,symbols,partmodel={}) – returns true or false if every clause in clauses is true in partmodel then return true if some clause in clauses is false in partmodel then return false P,value ←FIND-PURE-SYMBOL(symbols,clauses,partmodel) if P is not empty then return DPLL(clauses, symbols–P, partmodel {P=value} ∪ ) P,value ←FIND-UNIT-CLAUSE(clauses,model) if P is not empty then return DPLL(clauses, symbols–P, partmodel {P=value} ∪ ) P ← First(symbols); rest ← Rest(symbols) return or(DPLL(clauses,rest,partmodel {P=true} ∪ ), DPLL(clauses,rest,partmodel {P=false} ∪ ))",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Efficiency",
+      "content": "Efficiency Naïve implementation of DPLL: solve ~100 variables Extras: Smart variable and value ordering Preprocessing and inprocessing Caching unsolvable subcases as extra clauses to avoid redoing them (CDCL) Indexing and incremental recomputation tricks so that every step of the DPLL algorithm is efficient (typically O(1)) Index of clauses in which each variable appears +ve/-ve Keep track of number of satisfied clauses, update when variables assigned Keep track of number of remaining literals in each clause Real implementation of DPLL with CDCL: solve ~100.000.000 variables",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Logics: syntax & semantics",
+      "content": "Logics: syntax & semantics Syntax: What sentences are allowed? For CNF (Conjunctive Normal Form): Either a single literal C (or a literal ¬C) Or a single clause (disjunction of literals) (¬A ∨ B ∨ ...) Or a conjunction of clauses (¬A ∨ B) ∧ (C) ∧ ...",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "Logics: syntax & semantics",
+      "content": "Logics: syntax & semantics Syntax: What sentences are allowed? Example in CNF: (¬A ∨ B) ∧ (C) Semantics: What are the possible worlds? All assignments of True/False to the symbols Ex: [A=true,B=true,C=false] and [A=true,B=true,C=true] are ‘worlds’ Which sentences are true in which worlds? (i.e., definition of truth) Ex: (¬A ∨ B) ∧ (C) is true in [A=true,B=true,C=true]",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Propositional logic",
+      "content": "Propositional logic While SAT solvers only accept CNF as input, we typically want a richer, more convenient logic to express our knowledge in: Propositional logic Syntax examples: (¬A ∨ B) ∧ (C) (CNF sentences are valid propositional logic sentences) P ∨ ¬(Q R) ∧ X1 (Raining ¬Sunny) ⇔ ⇒",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Logics: syntax & semantics",
+      "content": "Logics: syntax & semantics Syntax: What sentences are allowed? Semantics: What are the possible worlds? Which sentences are true in which worlds? (i.e., definition of truth) For propositional logic?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Propositional logic syntax",
+      "content": "Propositional logic syntax Given: a set of proposition symbols {X1,X2,…, Xn} (we often add True and False for convenience) Symbol Xi is a sentence Atomic sentence: simplest sentence the logic allows Here: a single proposition (hence propositional logic)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Propositional logic syntax",
+      "content": "Propositional logic syntax Given: a set of proposition symbols {X1,X2,…, Xn} (we often add True and False for convenience) Symbol Xi is a sentence If α is a sentence then ¬α is a sentence If α and β are sentences then α v β is a sentence If α and β are sentences then α ∧ β is a sentence If α and β are sentences then α ⇒ β is a sentence If α and β are sentences then α ⇔ β is a sentence And p.s. there are no other sentences!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Propositional logic semantics",
+      "content": "Propositional logic semantics Let m be a model assigning true or false to {X1,X2,…, Xn} (in CSP called: an assignment of values to the symbols/variables) If α is a proposition symbol, then its truth value is given in m ¬α is true in m iff α is false in m α v β is true in m iff α is true in m or β is true in m α ∧ β is true in m iff α is true in m and β is true in m α ⇒ β is true in m iff α is false in m or β is true in m α ⇔ β is true in m iff α ⇒ β is true in m and β ⇒ α is true in",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "Propositional logic semantics",
+      "content": "Propositional logic semantics Let m be a model assigning true or false to {X1,X2,…, Xn} (in CSP called: an assignment of values to the symbols/variables) If α is a proposition symbol, then its truth value is given in m ¬α is true in m iff α is false in m α v β is true in m iff α is true in m or β is true in m α ∧ β is true in m iff α is true in m and β is true in m α ⇒ β is true in m iff α is false in m or β is true in m α ⇔ β is true in m iff α ⇒ β is true in m and β ⇒ α is true in",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Propositional Logic to CNF",
+      "content": "Propositional Logic to CNF Every sentence in propositional logic, can be translated into an equivalent CNF sentence! With a sequence of standard transformations, e.g.: At_11_0 ⇒ (Wall_01 ⇔ Blocked_W_0) At_11_0 ⇒ ((Wall_01 ⇒ Blocked_W_0) (Blocked_W_0 ∧ ⇒Wall_01)) ¬At_11_0 v ((¬Wall_01 v Blocked_W_0) (¬Blocked_W_0 v Wall_01)) ∧ (¬At_11_0 v ¬Wall_01 v Blocked_W_0) ∧ (¬At_11_0 v ¬Blocked_W_0 v Wall_01) So use a SAT solver for reasoning in propositional logic! Replace biconditional by two implications Replace α ⇒ β by ¬α v β Distribute v over ∧",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Propositional Logic to CNF",
+      "content": "Propositional Logic to CNF Distributivity: (A v B) C ∧ equals (A C) v (B C) ∧ ∧ (I’m in FAI or I’m in CoS) and I’m awake (I’m in FAI and I’m awake) or (I’m in CoS and I’m awake) (A B) v C ∧ equals (A v C) (B v C) ∧ Also for negation, inverses both operator and arguments: ¬(A v B) equals (¬A ¬B) ∧ Not (awake and hungry) equals not awake, or not hungry ¬(A B) ∧ equals (¬A v ¬B)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Propositional Logic to CNF",
+      "content": "Propositional Logic to CNF Every sentence in propositional logic, can be translated into an equivalent CNF sentence! With a sequence of standard transformations, e.g.: At_11_0 ⇒ (Wall_01 Blocked_W_0) ⇔ … (¬At_11_0 v ¬Wall_01 v Blocked_W_0) ∧ (¬At_11_0 v ¬Blocked_W_0 v Wall_01) So use a SAT solver for reasoning in propositional logic!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Is SAT an easy problem?",
+      "content": "Is SAT an easy problem? SAT (Boolean SATisfiability) is an NP-Complete problem! This means it is at least as hard as the hardest problems in NP. P = Polynomial time solvable (on a deterministic Turing Machine) NP = Non-deterministic Polynomial time solvable Can verify a solution in polynomial time (“easy to check”) Non-Deterministic: branch over all possible paths at once (in theory) P NP: poly-time solvable means poly-time verifiable ⊆ P=NP? A major open question in computer science... No known polynomial-time algorithm exists to solve SAT for all instances (unless = ) 𝑃 𝑁𝑃 But extremely efficient solvers exist (e.g. for most instances)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Automated reasoning in propositional logic",
+      "content": "Automated reasoning in propositional logic Satisfiability: A sentence is satisfiable if it is true in at least one world Every sentence in propositional logic, can be translated into an equivalent CNF sentence SAT solvers (DPLL & CDCL) use depth-first search to find a possible model (world in which sentence is true), or prove that there is none Entailment: In logic, we often want to prove that one sentence (α) is a logical consequence of a complex sentence (KB): KB |= α E.g. KB |= s for some Knowledge Base (KB) and statement (s)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Inference: entailment",
+      "content": "Inference: entailment Entailment: KB |= α (“KB entails α” or “α follows from KB”) iff in all worlds where KB is true, α is also true KB ⇒ α is true iff there is one world (model m) where KB is false or α is true KB |= α is true iff KB ⇒ α is true in all worlds",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Inference: entailment",
+      "content": "Inference: entailment α2 α1 Entailment: KB |= α (“KB entails α” or “α follows from KB”) iff in all worlds where KB is true, α is also true I.e., the KB-worlds are a subset of the α-worlds [models(KB) ⊆models(α)] In the example, α1 |= α2 (Say α1 is ¬Q ∧ R ∧ S ∧ W α2 is ¬Q )",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Inference: proofs",
+      "content": "Inference: proofs A proof is a demonstration of entailment between KB and α Sound algorithm: everything it claims to prove is in fact entailed Complete algorithm: everything that is entailed can be proved",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "Inference: proofs",
+      "content": "Inference: proofs Proving entailment: KB |= α Method 1: model-checking For all possible worlds, if KB is true make sure that α is true too",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Entailment, method 1: model checking",
+      "content": "Entailment, method 1: model checking A sentence is satisfiable if it is true in at least one world Suppose we have a hyper-efficient SAT solver (but: NP-COMPLETE); how can we use it to test entailment? KB |= α iff KB ⇒ α is true in all worlds (a SAT solver searches one world, insufficient) iff ¬(KB ⇒ α) is false in all worlds iff KB ∧ ¬α is false in all worlds, (i.e., a SAT solver finds no world) So, add the negated conclusion to what you know, test for (un)satisfiability; also known as reductio ad absurdum (proof by contradiction)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Inference: proofs",
+      "content": "Inference: proofs Proving entailment: KB |= α Method 1: model-checking For all possible worlds, if KB is true make sure that α is true too Check that KB ∧ ¬α is unsatisfiable using a SAT solver Method 2: theorem-proving E.g., from P and (P ⇒ Q), infer Q by Modus Ponens More generally: search for a sequence of proof steps (applications of inference rules) leading from KB to α",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Entailment, method 2: theorem proving",
+      "content": "Entailment, method 2: theorem proving We want a way to derive new formulae at the syntactic level KB |= α, if we can derive α from KB, we are done Equivalently, if we can derive failure from KB ∧ ¬α, we are done Resolution rule:",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Entailment, method 2: theorem proving",
+      "content": "Entailment, method 2: theorem proving Resolution rule This is an inference rule, read as: ”if top-part applies, then bottom part can be derived from it” We assume CNF and represent clauses as sets of literals a ∨ ¬b ∨ c is set: {a, ¬b, c} {l} means l is always a single literal a ∨ ¬b ∨ c is also: {a, ¬b} ∪{c} as well as: {a, c} ∪{¬b} etc {a, ¬b, c} ∪{a, d} is clause: a ∨ ¬b ∨ c ∨ d",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "Entailment, method 2: theorem proving",
+      "content": "Entailment, method 2: theorem proving Resolution rule (assume CNF, represent a clause as a set) Ex1: KB = ( (a ∨ b ∨ c) ∧ (a ∨ e ∨ ¬c) ∧ ...) c and ¬c are the complementary literals So l=c, C1={a,b}, C2={a,e} We derive {a,b} { ∪a,e} = what clause? (a ∨ b ∨ e) is called the resolvent, the resulting clause",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "Entailment, method 2: theorem proving",
+      "content": "Entailment, method 2: theorem proving Resolution rule (assume CNF, represent a clause as a set): Ex2: KB = ( (a ∨ b ∨ c) ∧ (¬a ∨ e ∨ ¬c) ∧ ...) Then l=c, C1={a,b}, C2={¬a,e} and we derive {a,¬a,b,e}: (a ∨ ¬a ∨ b ∨ e) ALSO l=a, C1={b,c}, C2={e,¬c} and we derive {b,c,¬c,e}: (b ∨ c ∨ ¬c ∨ e) (both are a tautology: p ∨ ¬p is true in every possible interpretation)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "Entailment, method 2: theorem proving",
+      "content": "Entailment, method 2: theorem proving Resolution rule (assume CNF, represent a clause as a set): Ex3: KB = ( (a) ∧ (¬a) ) Then l=a, C1={}, C2={} and we derive {}: () empty clause! An empty clause is unsatisfiable, false in every interpretation",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "Entailment, method 2: theorem proving",
+      "content": "Entailment, method 2: theorem proving Resolution Algorithm: Answers ‘yes’ iff KB |= α Proof by contradiction!",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "Entailment, method 2: theorem proving",
+      "content": "Entailment, method 2: theorem proving Resolution Algorithm: Answers ‘yes’ iff KB |= α Proof by contradiction! Answers ‘yes’ iff KB ∧ ¬α unsatisfiable (empty clause derived)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "Inference: proofs",
+      "content": "Inference: proofs A proof is a demonstration of entailment between KB and α Sound algorithm: everything it claims to prove is in fact entailed Complete algorithm: everything that is entailed can be proved For propositional logic, the resolution algorithm is sound and complete! (but exponential time...) The ground resolution theorem: (proof omitted) If a group of clauses is unsatisfiable, the empty clause is included in the resolution closure of those clauses.",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "The story so far:",
+      "content": "The story so far: Inference in propositional logic: Inference algorithms determine whether KB |= α Model checkers (such as SAT solvers) enumerate models to establish entailment directly Theorem provers apply inference rules to construct proofs DPLL finds a possible model (or proves there are none) via recursive depth-first search Even though propositional logic KBs are often very large, modern solvers are usually very efficient in practice Note: best current solvers (CDCL) actually combine DPLL with resolution! (to simplify conflicts and ‘learn’ new clauses)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

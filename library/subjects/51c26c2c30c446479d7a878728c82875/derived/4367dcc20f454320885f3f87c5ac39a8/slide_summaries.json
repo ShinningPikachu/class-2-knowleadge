@@ -1,0 +1,497 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 6: Grammar models (10 Nov)",
+    "section_label": "Slide",
+    "completed": 54,
+    "total": 54,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Computational Linguistics: Grammar",
+      "summary": "This lecture introduces Computational Linguistics with a specific focus on grammar models, presented as course H02B6A at KU Leuven's Department of Computer Science. The material is delivered by Miryam de Lhoneux and adapts content from Tim Van de Cruys's 2023 lectures. As an introductory title slide, it establishes the course scope without providing specific definitions or technical details regarding grammar modeling in this section.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "summary": "This lecture introduces the study of grammar models, outlining a progression from parts of speech to two primary grammatical representations: constituency grammar and dependency grammar. The session concludes with a summary of these core concepts.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "Introduction",
+      "summary": "While previous lectures examined statistical and neural approaches to language modeling, this session shifts focus to the symbolic approach using formal grammars. These grammar models serve two primary functions: predicting whether a sentence is acceptable within a language and assigning a specific structural representation to that sentence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Introduction",
+      "summary": "Formal grammars use symbolic methods to predict sentence acceptability and assign structure by formalizing speakers' shared intuitions about well-formedness. While English speakers largely agree that \"she likes him\" is correct while permutations like \"she him likes\" are not, a language is defined as the set of all sentences deemed well-formed by its speakers. The goal is to capture these intuitive judgments through explicit grammar rules, enabling applications such as grammar correction and sentence ranking based on acceptability.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Introduction",
+      "summary": "A generative grammar is a system designed to produce all and only the well-formed sentences of a language, aiming to minimize both overgeneration (producing ungrammatical sentences) and undergeneration (failing to produce grammatical ones). Defining a grammar as a simple list of sentences is impossible because languages contain infinite possibilities, whereas lists are inherently finite. Furthermore, enumeration fails to capture the underlying patterns and generalizations that characterize linguistic structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 6,
+      "title": "Introduction",
+      "summary": "Treating a language's grammar as a simple list of all possible sentences is fundamentally flawed because the set of valid sentences is infinite and cannot be exhaustively enumerated. This approach fails to capture the underlying generalizations and patterns that allow speakers to generate and understand novel, complex structures. Consequently, effective grammatical models must rely on rules rather than mere enumeration to account for the limitless possibilities of human language.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 7,
+      "title": "Parts of speech",
+      "summary": "This section introduces parts of speech as a foundational concept within the broader study of grammar models. The lecture outlines that grammatical structure can be represented through two primary frameworks: constituency grammar and dependency grammar, which will be explored in subsequent sections before concluding with a summary.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Parts of speech",
+      "summary": "Parts of speech (POS) tags are grammatical descriptions of words that enable the definition of sentence patterns, such as \"determiner noun verb,\" to predict acceptability and assign structure when paired with a lexicon. POS categories are divided into open classes, which provide semantic content and allow for new word creation, and closed classes, which serve fixed grammatical functions with a limited set of words. While this pattern-based approach improves upon simple sentence listing, it remains finite and cannot fully capture the infinite nature of language generation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Parts of speech",
+      "summary": "Parts of speech categorize words into determiners (e.g., \"a\", \"the\"), nouns (e.g., \"cat\", \"unicorn\"), and verbs (e.g., \"laugh\", \"play\") to form grammatical structures. Grammar models assign these tags to predict sentence acceptability, distinguishing valid sequences like \"The unicorn plays\" from invalid ones such as \"The plays unicorn.\" This lecture simplifies analysis by ignoring lexical ambiguity, where a single word might function as multiple parts of speech, deferring that complexity to the NLP course.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Parts of speech",
+      "summary": "Parts of speech are fundamental categories used in grammar models to classify words based on their function within a sentence. In computational linguistics, these categories are often represented as Part-of-Speech (POS) tags, which enable automated systems to analyze and understand linguistic structure. This slide identifies the existence of nine specific POS tags utilized by these grammar models for text processing.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Parts of speech",
+      "summary": "Parts of speech (POS) tagsets vary significantly in granularity, with sizes ranging from approximately 15 to 600 tags depending on the level of sub-categorization, such as distinguishing verb tenses. The lecture focuses on Universal Dependencies (UD), a cross-linguistic standard that employs a coarse-grained approach with only 17 tags. This simplified set includes common categories like nouns, verbs, adjectives, adverbs, prepositions, auxiliaries, and determiners to facilitate consistent analysis across many languages.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Parts of speech",
+      "summary": "The Universal Dependencies (UD) tagset categorizes parts of speech into three groups: open class, closed class, and other. Open classes include content words like nouns, verbs, adjectives, and adverbs that readily accept new members, while closed classes consist of function words such as determiners, pronouns, prepositions, and conjunctions with fixed membership. The \"Other\" category encompasses punctuation, symbols, interjections, and unknown tokens, providing a comprehensive framework for grammatical analysis within the UD model.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Parts of speech",
+      "summary": "A parts-of-speech (POS) tag-based mini-grammar captures linguistic generalizations but remains unable to describe the infinite set of possible sentences. To extend this descriptive power, regular expressions serve as a formal language specifically designed for specifying text strings. This combination addresses the limitations of simple POS tagging by providing a more robust mechanism for pattern matching within grammar models.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 14,
+      "title": "Parts of speech",
+      "summary": "Regular expressions extend mini-grammars to capture infinite sets of sentences by enabling repetition through the Kleene star (∗) and Kleene plus (+). The Kleene star allows a sequence, such as \"and on,\" to repeat zero or more times ($n \\ge 0$), whereas the Kleene plus requires at least one occurrence ($n > 0$). These operators can be applied at both the word and part-of-speech tag levels, providing the descriptive power necessary to model infinitely long sentence structures that standard coarse tags cannot handle.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Parts of speech",
+      "summary": "Regular expressions model parts of speech using optionality and alternatives to capture variable sentence structures. Optionality, denoted by parentheses, allows elements like a determiner-noun phrase to be omitted, matching both \"the dog chased\" and \"the dog chased the cat.\" Alternatives, marked by a pipe symbol, permit different word classes in the same position, enabling patterns to match \"the fun game\" (adjective) and \"the board game\" (noun). For this lecture, words are treated as having a single, manually defined part-of-speech tag assigned by linguists, ignoring cases where words like \"bank\" or…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Parts of speech",
+      "summary": "Parts of speech (POS) tags can be combined into regular expression patterns to create mini-grammars that capture sentence structures, such as `DET ADJ+ NOUN VERB PREP DET (ADJ)* NOUN`. Using quantifiers like `+` for one or more adjectives and `*` for optional ones makes these patterns more efficient than listing every tag sequentially. While this approach is simple and useful for matching specific sequences, it cannot resolve structural ambiguity, as demonstrated by the sentence \"The spy saw the astronomer with a telescope,\" where the attachment of the prepositional phrase remains…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Parts of speech",
+      "summary": "Regular expressions fail to capture linguistic structure because they cannot resolve structural ambiguity or distinguish different sentence patterns. For instance, sentences like \"The dog saw the astronomer with a telescope\" and \"The astronomer saw the star with a telescope\" share an identical linear sequence of parts of speech (DET NOUN VERB DET NOUN PREP DET NOUN), even though world knowledge dictates that the telescope belongs to the astronomer in both cases. Consequently, this POS-based linear grammar assigns the same structure regardless of interpretation, rendering it unable to differentiate between these…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Grammar: two representations",
+      "summary": "Grammar is analyzed through two primary representations: constituency grammar and dependency grammar. These distinct models offer different frameworks for understanding the structural relationships between words within a sentence, serving as foundational concepts in computational linguistics. The course will explore how each approach parses linguistic data to reveal underlying syntactic patterns.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Grammar: two representations",
+      "summary": "Grammar is represented through two primary models: constituency trees and dependency trees. A constituency tree structures sentences hierarchically using phrase categories like noun phrases (NP) and verb phrases (VP), as seen in the breakdown of \"I love syntax.\" In contrast, a dependency tree focuses on direct relationships between words, labeling connections such as subject (nsubj) and object (obj) to show how terms depend on one another.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 20,
+      "title": "Grammar: two representations",
+      "summary": "Formal syntax uses two primary representations: dependency grammars, which link words directly via relations like subject and object, and constituency grammars, which group adjacent words into hierarchical phrases. While constituency trees are more expressive by capturing intermediate phrase structures, they are rigid to word order; dependency trees handle flexible word orders more cleanly and are currently dominant in NLP. Although historically significant datasets like the Penn Treebank used constituency analysis, modern resources such as Universal Dependencies increasingly favor dependency representations.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar is one of the two primary representations of grammar, alongside dependency grammar. This section serves as an outline introducing parts of speech and distinguishing between these two fundamental grammatical modeling approaches within computational linguistics.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar observes that certain groups of words function as a single unit, known as a constituent, such as noun phrases like \"Sherlock Holmes\" or \"the fact that he's out for a walk.\" These constituents can often be exchanged for one another and serve specific grammatical roles, such as acting as the subject of a sentence. A phrase is named after its head—the most important word that other words modify or depend on; for instance, \"man\" heads the noun phrase \"the man from Brussels,\" while \"bright\" heads the adjectival phrase…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar organizes language into constituent phrases named after their head word, such as the noun in \"the man from Brussels\" or the verb in \"ate an apple.\" Individual words can also function as complete phrases, like \"Joe\" acting as a noun phrase. These constituents combine hierarchically to form subtrees that eventually build full sentences, a structural process defined by Context-Free Grammar (CFG) rules that describe how these trees are constructed.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar models sentence structure as a hierarchy where smaller units, called constituents, combine to form larger constituents until a complete sentence is reached. This hierarchical organization is visualized through constituency trees, which map phrases like noun phrases (NP) and verb phrases (VP) to their specific components, such as determiners, nouns, and prepositional phrases.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar utilizes Context-Free Grammar (CFG) to describe the formation of syntactic parse trees through a specific set of production rules. These rules define how non-terminal symbols, such as sentence (S), noun phrase (NP), and verb phrase (VP), recursively expand into terminal words or other constituents. For instance, the sentence \"She eats a fish with a fork\" is structured by rules like S → NP VP and VP → V NP, systematically breaking down the sentence into its hierarchical components.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar, implemented as a Context-Free Grammar (CFG), defines sentence structure using terminals for lexical words and non-terminals for phrase symbols, with S serving as the start symbol. The provided rules illustrate how these components combine hierarchically; for instance, a sentence (S) expands into a noun phrase (NP) and verb phrase (VP), which further decompose into specific words like \"She,\" \"eats,\" and \"fork\" or prepositional phrases such as \"with fish.\" This formalism models the recursive relationships between parts of speech and larger syntactic units.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Constituency grammar",
+      "summary": "A constituency grammar is formally defined as a tuple $G = \\langle T, N, S, R \\rangle$, where $T$ represents terminals (the lexicon mapping words to categories), $N$ contains non-terminal phrase symbols, and $S$ is the mandatory start symbol required for any valid parse tree. The rule set $R$ consists of productions $X \\to \\gamma$, where the left-hand side is always a non-terminal and the right-hand side expands into either a terminal or a sequence of terminals and non-terminals. This structure allows the grammar to capture the infinite generative capacity…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar employs recursion to generate complex noun phrases, where a noun phrase (NP) can contain another prepositional phrase (PP), and that PP in turn contains an NP. This recursive structure is defined by the rules NP → (D) N PP and PP → P NP, allowing for theoretically infinite expansion of phrases like \"the dog in the house on the hill.\" The notation indicates that a determiner (D) is optional within the noun phrase construction.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 29,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar models sentence structure through hierarchical grouping, where phrases like noun phrases (NP) and prepositional phrases (PP) nest within one another. This framework demonstrates recursion, allowing a phrase to contain another instance of the same type, as illustrated by the sequence \"my sister of the neighbour of the dog.\" In this example, determiners (D), nouns (N), and prepositions (P) combine recursively to form complex structures that extend indefinitely while maintaining grammatical validity.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar utilizes Context-Free Grammars (CFGs) to model recursion, enabling the generation of an infinite set of sentences from finite rules. This recursive property allows a non-terminal symbol, such as a Noun Phrase (NP), to be defined in terms of itself through intermediate structures like prepositional phrases. Consequently, simple phrases like \"the dog\" can expand indefinitely into complex constructions like \"the neighbor of my sister,\" capturing the inherent infinity of natural language while also addressing structural ambiguity.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 31,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar resolves structural ambiguity by analyzing how phrases group within sentences, as demonstrated by variations of \"saw the astronomer with the telescope.\" While some sentences allow two distinct syntactic analyses depending on whether a prepositional phrase modifies the verb or the noun, others permit only one interpretation. Specifically, when the telescope belongs to the astronomer, the structure consists of a determiner and noun phrase followed by a verb phrase that includes the prepositional phrase attached to the noun rather than the action.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 32,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar captures structural ambiguity by showing how different parse trees alter meaning, as seen when a prepositional phrase attaches to a noun phrase versus a verb phrase. In the example \"the astronomer saw the star with a telescope,\" attaching the phrase to the noun implies the astronomer possesses the telescope, while attaching it to the verb implies the action of seeing used the instrument. To generate valid sentences using this context-free grammar, one must start with the sentence symbol 'S' and apply rules until a complete tree rooted in…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar utilizes Context-Free Grammars (CFGs) to represent the hierarchical structure of sentences, enabling the modeling of structural ambiguity. This capability allows a single sentence to be parsed into multiple distinct syntactic trees, each reflecting a different valid interpretation of its constituent parts. By capturing these alternative structures, CFGs provide a formal mechanism for resolving or representing cases where surface-level word sequences correspond to deeper, conflicting grammatical relationships.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 34,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar serves two primary functions in computational linguistics: generating language and parsing, or analyzing, existing language. These capabilities allow the grammar model to construct valid sentences from structural rules or decompose input text into its constituent parts for interpretation. This dual utility highlights how formal grammatical models operate as both generative systems for creating output and analytical tools for understanding linguistic structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 35,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar employs a Context-Free Grammar (CFG) to generate sentences by recursively expanding non-terminal symbols into terminal words. Starting from the root symbol S, the sentence \"the unicorn smiles\" is derived through specific production rules: S expands to NP and VP; NP further breaks down into Det (\"the\") and N (\"unicorn\"); and VP reduces to V (\"smiles\"). This hierarchical structure demonstrates how complex sentences are constructed from smaller constituent parts using defined grammatical relationships.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 36,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar utilizes Context-Free Grammars (CFG) to generate sentences by applying production rules that expand non-terminal symbols into constituent parts. As illustrated by the example \"the unicorn smiles,\" rules such as $S \\to NP\\ VP$ and $NP \\to Det\\ N$ are recursively applied until all subtrees terminate in terminal words like \"the,\" \"unicorn,\" and \"smiles.\" This process demonstrates how hierarchical phrase structures are systematically derived from a start symbol to form complete sentences.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 37,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar uses Context-Free Grammars (CFG) to determine if a sentence is accepted by a set of rules and, if so, to identify its possible syntactic structures. While the provided mini-grammar illustrates this with simple examples like \"the unicorn smiles,\" real grammars are larger and often yield multiple valid parse trees for a single sentence. Consequently, assigning a specific syntactic structure to a sentence is fundamentally a search problem where the goal is to find valid derivations within the grammar's constraints.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 38,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar uses Context-Free Grammars (CFG) for parsing, where adding a specific rule such as VP → smiles can generate multiple valid parse trees for the same sentence. This ambiguity is illustrated by the phrase \"the unicorn smiles,\" which allows for two distinct structural interpretations: one where the verb \"smiles\" is grouped under a VP node containing a V child, and another where \"smiles\" functions directly as the VP without an intermediate V node.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 39,
+      "title": "Constituency grammar",
+      "summary": "Syntactic analysis is a search problem where parsing can proceed top-down from the start symbol or bottom-up from terminals, though both naive approaches are inefficient due to redundant rule applications or constructing invalid structures. Efficient algorithms like CKY and Earley resolve this using dynamic programming and chart parsing to store intermediate results and avoid duplication. To identify the optimal parse tree among multiple possibilities, Context-Free Grammars (CFG) are extended with probabilities to form Probabilistic Context-Free Grammars (PCFG).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 40,
+      "title": "Constituency grammar",
+      "summary": "Constituency grammar utilizes Probabilistic Context-Free Grammars (PCFGs) to model sentence structure by assigning probabilities to production rules, such as $S \\to NP\\ VP$ with a probability of 0.5. These grammars define how non-terminal symbols like noun phrases (NP) and verb phrases (VP) expand into terminals or other constituents, incorporating specific lexical items like \"She,\" \"eats,\" and \"fork\" with their respective likelihoods to resolve syntactic ambiguity.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 41,
+      "title": "Constituency grammar",
+      "summary": "To identify the best parse tree among many possibilities for a sentence, context-free grammars are extended into Probabilistic Context-Free Grammars (PCFGs). In a PCFG, each production rule is assigned a probability such that all rules sharing the same left-hand side sum to one; these values are estimated by counting occurrences in annotated corpora like treebanks. The probability of an entire parse tree is calculated as the product of the probabilities of every rule used to construct it.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 42,
+      "title": "Dependency grammar",
+      "summary": "Dependency grammar is one of the two primary grammatical representations, alongside constituency grammar, used to model sentence structure. This approach focuses on the direct relationships between words rather than hierarchical phrase groupings. As a core component of grammar models, it provides an alternative framework for analyzing linguistic dependencies within sentences.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 43,
+      "title": "Dependency grammar",
+      "summary": "Dependency grammar models syntactic structure through binary, asymmetric relations between words rather than hierarchical phrases. Each relation connects a syntactically subordinate word (the dependent) to its governing word (the head), as illustrated by the sentence \"I love syntax\" where \"I\" functions as a subject dependent of the head \"love.\" This framework represents sentences as dependency trees defined entirely by these direct word-to-word connections.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 44,
+      "title": "Dependency grammar",
+      "summary": "Dependency grammar utilizes Universal Dependencies (UD), a cross-linguistic standard designed to ensure consistent annotation across languages by addressing the inconsistency of previous \"fantasy grammar\" approaches. While UD aims to annotate similar structures uniformly, its treebank collection exhibits a clear Eurocentric bias despite covering 179 to 193 languages globally. This standardized framework organizes sentences into trees rooted in main words, providing a unified method for representing grammatical relationships across diverse linguistic contexts.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 45,
+      "title": "Dependency grammar",
+      "summary": "Dependency grammar illustrates how syntactic structures vary across languages even when sentences are semantically equivalent, as shown by English, Swedish, and Danish translations of \"a cat chases rats and mice.\" While original annotation schemes assign different grammatical roles to identical words—such as varying the object or subject relationships—the Universal Dependencies framework standardizes these annotations. This cross-linguistic consistency allows researchers to treat parallel sentences uniformly, facilitating shared learning across different language models.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 46,
+      "title": "Dependency grammar",
+      "summary": "Universal Dependencies (UD) aims to maximize syntactic parallelism across languages by linking grammatical relations directly between content words rather than function words. This approach resolves cross-linguistic discrepancies, such as English prepositions versus Finnish case markings, by treating functional elements as dependents of the nouns they modify. Consequently, UD creates consistent treebank guidelines that enable parsers to be trained effectively on multiple languages simultaneously.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 47,
+      "title": "Dependency grammar",
+      "summary": "Dependency grammar, specifically within the Universal Dependencies framework, represents sentence structure by linking content words through direct grammatical relations while attaching function words to the specific content words they modify. In the example \"the dog chased the cat from the room,\" core arguments like subjects and objects connect directly to the verb, whereas determiners and case markers attach to their respective nouns or prepositions. This model emphasizes that syntactic structure is defined by these asymmetric dependencies between heads and dependents rather than hierarchical phrase constituents.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 48,
+      "title": "Dependency grammar",
+      "summary": "Dependency parsing assigns structure to a sentence by searching for the best dependency tree, with models trained on annotated treebanks. Two primary methods exist: transition-based parsing, which constructs trees bottom-up as a sequence classification task moving words between a stack and buffer, and graph-based parsing, which factorizes the tree score into the scores of its constituent subtrees to find the optimal structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 49,
+      "title": "Dependency grammar",
+      "summary": "Dependency grammar is a grammatical framework that models sentence structure through direct relationships between words, serving as a key component within broader grammar models. Its primary utility lies in applications such as question answering, where understanding these word-to-word dependencies enables systems to accurately interpret and respond to queries based on syntactic connections rather than just linear word order.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 50,
+      "title": "Dependency grammar",
+      "summary": "Dependency grammar analyzes sentence structure by identifying direct relationships between words to determine \"who did what to whom,\" which is essential for tasks like question answering. In the example \"Who developed the algorithm for the black hole image?\", parsing identifies \"Who\" as the subject (nsubj) of \"developed,\" \"algorithm\" as the object, and \"black hole\" as a compound within the noun phrase modifying the algorithm. This syntactic breakdown captures critical semantic roles that surface patterns alone cannot resolve.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 51,
+      "title": "Dependency grammar",
+      "summary": "Dependency grammar implementations are commonly realized through specific software tools, including Maltparser, spaCy, and Stanza. These systems provide practical frameworks for parsing sentences into dependency structures, where words are linked by directed relationships indicating grammatical roles. The listed resources serve as standard libraries for applying these grammar models in natural language processing tasks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 52,
+      "title": "Summary",
+      "summary": "This section summarizes the lecture's progression from an introduction and parts of speech to the two primary grammatical representations: constituency grammar and dependency grammar. These models form the core framework for understanding how linguistic structure is analyzed within computational linguistics. The outline confirms that these concepts conclude the unit on grammar models.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 53,
+      "title": "Summary",
+      "summary": "Formal grammars assign structure to sentences, distinguishing between surface-level patterns captured by POS tags and regular expressions, and deeper structural patterns modeled by constituency and dependency grammars. Specifically, context-free grammars are used for constituency analysis, while dependency grammar frameworks include Universal Dependencies.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 54,
+      "title": "Summary",
+      "summary": "This section summarizes key references for grammar models, specifically the Penn Treebank corpus and Universal Dependencies framework. The notes cite foundational work by Marcus et al. (1993) on building large annotated English corpora, de Marneffe et al. (2021) on Universal Dependencies, and Nivre (2020) regarding multilingual dependency parsing. These sources provide the essential data structures and theoretical basis for the syntactic analysis methods discussed in the course.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

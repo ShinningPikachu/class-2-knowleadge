@@ -513,6 +513,55 @@ Grounded content.
         self.assertIn("## Important concepts\n- Grounded concept.", bounded)
         self.assertIn("## Exam points\n- Grounded exam point.", bounded)
 
+    def test_concise_note_retains_content_with_alternate_model_headings(self) -> None:
+        for response in (
+            "### Concise Summary\nA policy maps states to actions.",
+            "## Concise summary:\nA policy maps states to actions.",
+            "## Policy\nA policy maps states to actions.",
+            "```markdown\n## Concise summary\nA policy maps states to actions.\n```",
+        ):
+            with self.subTest(response=response):
+                self.assertEqual(LectureAgent.concise_summary(response), "A policy maps states to actions.")
+
+    def test_placeholder_checkpoint_is_regenerated_while_valid_notes_are_reused(self) -> None:
+        agent = LectureAgent.__new__(LectureAgent)
+        agent.config = PipelineConfig()
+        slides = [
+            {"slide": 1, "title": "Policy", "content": "Maps states to actions."},
+            {"slide": 2, "title": "Reward", "content": "Immediate feedback."},
+        ]
+        alignment = {"slides": [{"slide": 1, "paragraphs": []}, {"slide": 2, "paragraphs": []}]}
+        generated = []
+        def generate(slide, *_args):
+            generated.append(slide["slide"])
+            return "## Concise summary\nA policy maps states to actions."
+        agent._generate_slide = generate
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for slide, content in zip(slides, (
+                "## Concise summary\nNo concise source-grounded summary is available for this slide.",
+                "## Concise summary\nRewards provide immediate feedback.",
+            )):
+                signature = agent._slide_checkpoint_signature(slide, {"paragraphs": []}, "Slide")
+                agent._save_checkpoint(root / f"slide_{slide['slide']:04d}.json", "slide", signature, content)
+            notes = agent.generate_lecture_notes(slides, alignment, checkpoint_dir=root)
+        self.assertEqual(generated, [1])
+        self.assertIn("A policy maps states to actions.", notes)
+        self.assertIn("Rewards provide immediate feedback.", notes)
+        self.assertNotIn("No concise", notes)
+
+    def test_fast_note_retries_a_placeholder_before_checkpointing(self) -> None:
+        agent = LectureAgent.__new__(LectureAgent)
+        agent.config = PipelineConfig()
+        agent.rag = SimpleNamespace(search=lambda *args, **kwargs: [])
+        responses = iter([
+            "## Concise summary\nNo concise source-grounded summary is available for this slide.",
+            "## Concise summary\nA policy maps states to actions.",
+        ])
+        agent._chat = lambda prompt: next(responses)
+        result = agent._generate_slide({"slide": 1, "title": "Policy", "content": "Maps states to actions."}, {"paragraphs": []}, "Slide")
+        self.assertIn("A policy maps states to actions.", result)
+
     def test_lecture_agent_does_not_wrap_a_safe_stop_as_an_ollama_failure(self) -> None:
         class StopForLater(TaskControlSignal):
             pass

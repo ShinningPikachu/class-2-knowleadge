@@ -1,0 +1,307 @@
+{
+  "metadata": {
+    "source_file": "Lecture_09_Tabular_data_with_pandas_part_1_25_Nov_Slides.pdf",
+    "created_at": "2026-11-26T11:18:19.032157+00:00",
+    "slide_count": 33,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "faculty of arts",
+      "content": "faculty of arts Scripting languages Lecture 9: Tabular data with pandas (part 1) Tim Van de Cruys Wednesday 25 November 2026",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "content": "Introduction • In lecture 5, we talked about modules • We’ve already looked at modules/libraries for natural language processing • Many different modules with useful functions exist • We briefly touched upon Python’s ‘data science stack’: different modules that are useful for data analysis 2/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "The Python data science ecosystem",
+      "content": "The Python data science ecosystem Jupyter interactive notebooks Spacy Natural Language processing (NLP) NLTK Natural language processing (education) Matplotlib general plots/visualization Seaborn statistical data visualization Pandas tabular data analysis Scikit-learn Machine learning: classification, clustering Gensim Topic modeling (LDA) 3/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Pandas",
+      "content": "Pandas Pandas: versatile data analysis tool • Load/write tabular data (csv, excel) • Manipulate/process data • Analyze: e.g., basic statistics • Plot: look at data, interactions, etc. 4/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "The main datastructures",
+      "content": "The main datastructures Series: one-dimensional, indexed array of numbers or strings • ordered (like list) • indexed: lookup items by key (like dict) DataFrame: two-dimensional table with Series as columns. • Rows are instances (observations, individuals, etc.) • Columns are features (e.g., age, length, etc.) • Like a programmable excel table 5/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Importing modules",
+      "content": "Importing modules import pandas as pd import seaborn as sns 6/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Creating a Series",
+      "content": "Creating a Series data = pd.Series([0, 1, 2, 3, 4]) 7/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "A first plot",
+      "content": "A first plot data.plot() 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 Saving the plot (e.g., to include in a report): ax = data.plot() ax.figure.savefig('plot.pdf') 8/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Labeled data",
+      "content": "Labeled data Two ways: In: data = pd.Series([0, 1], index=['a', 'b']) In: data = pd.Series({'a': 0, 'b': 1}) In: data Out: a 0 b 1 dtype: int64 • Each datapoint will have a label, stored in data.index. • If no labels are supplied, a numeric index is automatically created 9/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Keyword arguments",
+      "content": "Keyword arguments • A named keyword argument keyword=value may be given after required positional arguments. Example: pd.Series([0, 1, 2], index=['a', 'b', 'c']) Positional arguments: typically required, order matters, must come before keywords Keyword arguments: typically optional, order does not matter, must come after positional arguments 10/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "From Series to DataFrames",
+      "content": "From Series to DataFrames A series: pd.Series([0, 1, 2], index=['a', 'b', 'c']) A DataFrame can be created from a dictionary of columns: In: pd.DataFrame({'A': [0, 1, 2], 'B': [2, 3, 4]}, index=['a', 'b', 'c']) A B a 0 2 b 1 3 c 2 4 11/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "The Palmer Penguins",
+      "content": "The Palmer Penguins Dataset credit: https://github.com/allisonhorst/palmerpenguins 12/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Inspecting the data file",
+      "content": "Inspecting the data file • Comma-Separated Value (CSV) file: \"studyName\",\"Sample Number\",\"Species\",\"Region\",\"Island\",\"Stage\",\"Individual ID\",\"Clutch Completion\",\"Date ... \"PAL0708\",1,\"Adelie Penguin (Pygoscelis adeliae)\",\"Anvers\",\"Torgersen\",\"Adult, 1 Egg Stage\",\"N1A1\",\"Yes\", ... \"PAL0708\",2,\"Adelie Penguin (Pygoscelis adeliae)\",\"Anvers\",\"Torgersen\",\"Adult, 1 Egg Stage\",\"N1A2\",\"Yes\", ... \"PAL0708\",3,\"Adelie Penguin (Pygoscelis adeliae)\",\"Anvers\",\"Torgersen\",\"Adult, 1 Egg Stage\",\"N2A1\",\"Yes\", ... \"PAL0708\",4,\"Adelie Penguin (Pygoscelis adeliae)\",\"Anvers\",\"Torgersen\",\"Adult, 1 Egg Stage\",\"N2A2\",\"Yes\", ... \"PAL0708\",5,\"Adelie Penguin (Pygoscelis adeliae)\",\"Anvers\",\"Torgersen\",\"Adult, 1 Egg Stage\",\"N3A1\",\"Yes\", ... \"PAL0708\",6,\"Adelie Penguin (Pygoscelis adeliae)\",\"Anvers\",\"Torgersen\",\"Adult, 1 Egg Stage\",\"N3A2\",\"Yes\", ... • One row per penguin; the first line holds the column names; NA marks a missing value 13/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "Reading files with Pandas",
+      "content": "Reading files with Pandas df = pd.read_csv('data.csv') df = pd.read_csv('data.tsv', sep='\\t') df = pd.read_excel('data.xlsx') • df is a DataFrame object 14/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Writing data with Pandas",
+      "content": "Writing data with Pandas df.to_csv('foo.csv') df.to_excel('foo.xlsx') 15/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Inspecting the shape and columns",
+      "content": "Inspecting the shape and columns In: df.shape # NB: shape is an attribute, not a function (344, 17) Our data has 344 rows, 17 columns In: df.columns Index(['studyName', 'Sample Number', 'Species', 'Region', 'Island', 'Stage', 'Individual ID', 'Clutch Completion', 'Date Egg', 'Culmen Length (mm)', 'Culmen Depth (mm)', 'Flipper Length (mm)', 'Body Mass (g)', 'Sex', 'Delta 15 N (o/oo)', 'Delta 13 C (o/oo)', 'Comments'], dtype='object') • Index is a Pandas object which is a special kind of list 16/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Looking at the first 5 rows: head()",
+      "content": "Looking at the first 5 rows: head() In: df.head() 17/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Column types and missing values: info()",
+      "content": "Column types and missing values: info() In: df.info() RangeIndex: 344 entries, 0 to 343 Data columns (total 17 columns): # Column Non-Null Count Dtype --- ------ -------------- ----- 0 studyName 344 non-null object 1 Sample Number 344 non-null int64 2 Species 344 non-null object 3 Region 344 non-null object 4 Island 344 non-null object 5 Stage 344 non-null object 6 Individual ID 344 non-null object 7 Clutch Completion 344 non-null object 8 Date Egg 344 non-null object 9 Culmen Length (mm) 342 non-null float64 10 Culmen Depth (mm) 342 non-null float64 11 Flipper Length (mm) 342 non-null float64 12 Body Mass (g) 342 non-null float64 13 Sex 333 non-null object 14 Delta 15 N (o/oo) 330 non-null float64 15 Delta 13 C (o/oo) 331 non-null float64 16 Comments 54 non-null object dtypes: float64(6), int64(1), object(10) 18/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Summary statistics",
+      "content": "Summary statistics In: df.describe() 19/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "Selecting a column",
+      "content": "Selecting a column In: df['Species'] 0 Adelie Penguin (Pygoscelis adeliae) 1 Adelie Penguin (Pygoscelis adeliae) 2 Adelie Penguin (Pygoscelis adeliae) 3 Adelie Penguin (Pygoscelis adeliae) 4 Adelie Penguin (Pygoscelis adeliae) ... 339 Chinstrap penguin (Pygoscelis antarctica) 340 Chinstrap penguin (Pygoscelis antarctica) 341 Chinstrap penguin (Pygoscelis antarctica) 342 Chinstrap penguin (Pygoscelis antarctica) 343 Chinstrap penguin (Pygoscelis antarctica) Name: Species, Length: 344, dtype: object Selecting a column returns a Series object 20/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Count penguin species",
+      "content": "Count penguin species In: df['Species'].value_counts() Adelie Penguin (Pygoscelis adeliae) 152 Gentoo penguin (Pygoscelis papua) 124 Chinstrap penguin (Pygoscelis antarctica) 68 Name: Species, dtype: int64 21/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Proportions instead of counts",
+      "content": "Proportions instead of counts In: df['Species'].value_counts(normalize=True) Adelie Penguin (Pygoscelis adeliae) 0.441860 Gentoo penguin (Pygoscelis papua) 0.360465 Chinstrap penguin (Pygoscelis antarctica) 0.197674 Name: Species, dtype: float64 22/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Sorting by a column",
+      "content": "Sorting by a column In: df.sort_values('Body Mass (g)', ascending = False).head() • ascending = False to sort from high to low 23/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Try it: sorting",
+      "content": "Try it: sorting 1 Show the five lightest penguins, with their species, island and body mass only 24/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Selecting slices of rows/columns",
+      "content": "Selecting slices of rows/columns • Selecting rows, columns by label: In: df.loc[0:5, 'Species':'Stage'] NB: last element of slice is included! • Selecting rows, columns by integer location: In: df.iloc[0:5, 2:5] NB: last element of slice excluded as usual with Python 25/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Try it: slices",
+      "content": "Try it: slices 1 Which columns does df.iloc[0:3, 9:13] select? Check with df.columns 2 Select the same rows and columns with loc, by label 26/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Boolean operations",
+      "content": "Boolean operations Which rows are male penguins? In: df['Sex'] == 'MALE' 0 True 1 False 2 False 3 False 4 False ... 339 True 340 False 341 True 342 True 343 False Name: Sex, Length: 344, dtype: bool 27/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Selecting particular rows with a boolean mask",
+      "content": "Selecting particular rows with a boolean mask In: df.loc[df['Sex'] == 'MALE', :].head() 28/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "What are the averages for those penguins?",
+      "content": "What are the averages for those penguins? In: df.loc[df['Sex'] == 'MALE', :].mean(numeric_only=True) Sample Number 64.148810 Culmen Length (mm) 45.854762 Culmen Depth (mm) 17.891071 Flipper Length (mm) 204.505952 Body Mass (g) 4545.684524 Delta 15 N (o/oo) 8.805398 Delta 13 C (o/oo) -25.684425 dtype: float64 29/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Answering specific questions",
+      "content": "Answering specific questions What is the mean weight for male penguins? In: df.loc[df['Sex'] == 'MALE', 'Body Mass (g)'].mean() 4545.684523809524 30/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Answering specific questions",
+      "content": "Answering specific questions What is the mean weight for male penguins? In: df.loc[df['Sex'] == 'MALE', 'Body Mass (g)'].mean() 4545.684523809524 More complex selection: What is the mean weight of male penguins from Torgersen island? In: df.loc[ (df['Sex'] == 'MALE') & (df['Island'] == 'Torgersen'), 'Body Mass (g)' ].mean() 4034.782608695652 • Note the required parentheses • Note the ampersand (&) instead of and 30/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Try it: selecting penguins",
+      "content": "Try it: selecting penguins 1 How many penguins live on Dream island? 2 What is the mean flipper length of the Gentoo penguins? 31/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Practical session / reading",
+      "content": "Practical session / reading • Practical session 8 • Read: 10 minutes to pandas https: //pandas.pydata.org/pandas-docs/stable/user_guide/10min.html • The code-along notebook of this lecture is on Toledo: re-run the examples at home • Next week: pandas part 2, on visualization and exploratory data analysis 32/32 — Scripting languages — tim.vandecruys@kuleuven.be",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

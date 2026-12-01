@@ -489,6 +489,8 @@ For a title-only or administrative page, give only its useful title."""
         if cached is None:
             return None
         cached = cls._ensure_concise_summary(cached)
+        if cls._is_placeholder_summary(cls.concise_summary(cached)):
+            return None
         try:
             cls._require_headings(
                 cached,
@@ -701,7 +703,16 @@ other sections or fields.
 
 SOURCES:
 {context}"""
-            return self._concise_only(self._chat(prompt))
+            for attempt in range(2):
+                response = self._concise_only(self._chat(prompt))
+                if not self._is_placeholder_summary(self.concise_summary(response)):
+                    return response
+                prompt += (
+                    "\n\nThe previous response contained no usable note. Return the actual "
+                    "source-grounded explanation after '## Concise summary', without any "
+                    "other heading or code fence. For a title-only page, use its title."
+                )
+            raise AgentError(f"Slide {slide_number} returned no usable concise note after two attempts.")
 
         prompt = f"""Deeply review {section_label} {slide_number}: {slide.get('title', '')}.
 Use only the sources below. Return exactly these Markdown sections, in this order:
@@ -796,13 +807,26 @@ DRAFT TO AUDIT:
     @classmethod
     def concise_summary(cls, markdown: str) -> str:
         """Extract the model's concise per-slide summary from a note body."""
-        marker = "## Concise summary"
-        start = markdown.find(marker)
-        if start < 0:
-            return clean_text(markdown.split("##", 1)[0])
-        remainder = markdown[start + len(marker) :].lstrip("\n ")
-        end = remainder.find("\n## ")
-        return remainder[:end].strip() if end >= 0 else remainder.strip()
+        markdown = markdown.strip()
+        if markdown.startswith("```"):
+            markdown = re.sub(r"^```[^\n]*\n", "", markdown)
+            markdown = re.sub(r"\n```\s*$", "", markdown)
+        heading = re.search(r"^#{1,6}\s+concise summary\s*:?[ \t]*$", markdown, re.MULTILINE | re.IGNORECASE)
+        if heading:
+            remainder = markdown[heading.end():].strip()
+        else:
+            # A model can use a topic heading instead of the requested field.
+            # Preserve its paragraph instead of silently converting it to a placeholder.
+            remainder = re.sub(r"^#{1,6}\s+[^\n]*\n+", "", markdown)
+        return re.split(r"\n#{1,6}\s+", remainder, maxsplit=1)[0].strip()
+
+    @staticmethod
+    def _is_placeholder_summary(summary: str) -> bool:
+        normalized = " ".join(summary.casefold().split())
+        return not normalized or normalized.startswith((
+            "no concise source-grounded summary is available",
+            "a combined slide-and-lecture note has not been generated",
+        ))
 
     @classmethod
     def _concise_only(cls, markdown: str) -> str:

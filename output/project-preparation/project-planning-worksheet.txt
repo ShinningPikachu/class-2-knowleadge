@@ -1,0 +1,132 @@
+SIX CREDIT PROJECT PLANNING WORKSHEET
+Scripting Languages and Foundations of Computational Linguistics
+Prepared 25 November 2026. Fill this in after checking the current Toledo briefs.
+
+1. COURSE ADMINISTRATION
+Scripting exact deadline and time:
+Scripting upload location and format:
+Scripting full rubric location:
+Scripting exam date / allowed resources / AI policy:
+CL deadline: Tuesday 12 January 2027 (course slides); exact time:
+CL upload location and format:
+CL detailed rubric / extension guidance:
+Current brief version or announcement date:
+If reusing data or code between courses, instructor's answer and date:
+
+2. SCRIPTING LANGUAGES PROPOSAL
+Working title:
+One-sentence research question:
+Why the question matters:
+Dataset source / version / access link:
+What one row represents:
+IDs, columns, units and meanings:
+Missing values / duplicates / implausible values to check:
+Permissions or redistribution conditions:
+Two or three planned summaries or plots:
+Functions to write:
+Useful class and its role, if applicable:
+Regex or text processing that serves the question:
+Expected errors and how to handle them:
+How to independently check a result:
+One useful extension beyond core practical work:
+Definition of a finished, small project:
+
+Suggested notebook outline:
+Question -> data dictionary -> loading/checks -> cleaning -> functions/class ->
+exploration -> checks -> findings/limitations -> AI disclosure and sources.
+
+3. COMPUTATIONAL LINGUISTICS PROPOSAL
+Working title:
+Task / research question:
+Dataset source and version:
+Unit of analysis / number of examples:
+Label definitions:
+Binary, multiclass or multilabel:
+Label counts and ambiguous cases:
+Existing train/dev/test splits or planned split rule:
+Potential duplicate / author / thread / time leakage:
+Seed and stored split IDs:
+Baseline (separate from both models):
+Model A and paradigm:
+Model B and different paradigm:
+What will be learned from training data only:
+Development choices to compare:
+Primary metric and why:
+Other metrics / supports / confusion matrix:
+How the models will use the same examples and metrics:
+When the models and settings will be frozen:
+Final test evaluation plan:
+
+6-credit route (choose one):
+[ ] Deeper linguistic interpretability
+[ ] Thorough application to digital humanities research
+Extension research question:
+Linguistic categories or humanities construct definitions:
+Annotation or close-reading protocol:
+Sampling method and planned size (justify; no fixed number in slides):
+Tables / outputs that will support the discussion:
+Concrete examples to analyze:
+Limitations and validity threats to examine:
+
+Suggested notebook outline:
+Question -> data/labels -> fixed splits -> baseline -> model A -> model B ->
+development comparison -> freeze settings -> final test comparison -> test error
+analysis -> 6-credit extension -> discussion -> AI disclosure and sources.
+
+4. DATA PREPARATION RECORD (repeat for each dataset)
+Source / version / date accessed:
+Language / genre / time period / collection process:
+Unit of analysis and stable ID:
+Rows before checks:
+Missingness and invalid values:
+Duplicate definition and count:
+Cleaning operation and reason:
+Rows after operation:
+Manual spot check and outcome:
+Effect on important group or label counts:
+
+5. EXPERIMENT LOG (repeat each development experiment)
+Date / run name:
+Question or hypothesis:
+Data version and split IDs:
+Preprocessing / feature settings:
+Model settings and seed:
+Development metrics and class supports:
+Observed errors or issues:
+Decision and justification:
+Evidence output location:
+Test data accessed? If yes, why and at what stage:
+
+6. ERROR ANALYSIS RECORD (repeat for each example)
+Example ID / split:
+Text or appropriate excerpt:
+Gold label and any ambiguity:
+Baseline / model A / model B predictions:
+Linguistic category (categories may overlap):
+Which rule fired or which model evidence is available:
+What the example supports:
+What it cannot establish:
+
+Use development errors for improvements. After final test evaluation, analyze test
+errors for the report without tuning on them. Keep category denominators and
+sampling rules visible; examples alone do not show how frequent a pattern is.
+
+7. AI ASSISTANCE LOG (repeat as needed)
+Date / tool and model:
+Task assisted (include planning or explanation where applicable):
+Code or text substantially assisted:
+Data shared, if any:
+What was accepted, modified or rejected:
+How the result was checked:
+Final one-paragraph disclosure:
+
+8. NEXT ACTIONS
+Next three small tasks:
+1.
+2.
+3.
+Next study session:
+Scripting working draft target:
+CL development comparison target:
+CL freeze and final test target:
+Submission receipts saved at:

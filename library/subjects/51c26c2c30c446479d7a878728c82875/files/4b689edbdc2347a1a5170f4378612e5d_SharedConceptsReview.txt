@@ -1,0 +1,69 @@
+COMPUTATIONAL LINGUISTICS: SHARED CONCEPTS REVIEW
+Sequence labelling and experimental evaluation
+Reviewed 25 November 2026
+
+This review combines the main information from 22 text-identical slide pages found in the current Lecture 02 and Lecture 03 decks. Repeated examples and incremental slide reveals appear once. It uses slide evidence only; it does not claim to reproduce either recording. The two sessions and their recordings remain separate.
+
+1. Linguistic labels and named entities
+
+Part-of-speech tags group words by grammatical behaviour and provide useful context for language-processing systems. Named entity recognition finds text spans and assigns types such as person, location, organisation or date.
+
+IOB encoding turns entity recognition into sequence labelling: O marks a token outside an entity, B-TYPE begins an entity, and I-TYPE continues it. A new B tag distinguishes adjacent entities even when they share a type.
+
+Sources: Lecture 02 pages 65, 67-69; identical pages in Lecture 03: 20, 22-24.
+
+2. Features and sequence decisions
+
+A token classifier can use the current word, neighbouring words, character substrings, word shape, part-of-speech annotations and context labels. The slides illustrate how hyphenation, capitalisation and grammatical context help identify a location name.
+
+Sequence tagging combines observed word features with predicted labels for preceding words. Making a series of locally best decisions does not guarantee the best overall label sequence. Retaining multiple candidate answers allows a search for a better global sequence.
+
+Sources: Lecture 02 pages 73-75, 77-79; identical Lecture 03 pages 28-30, 32-34.
+
+3. Experimental design and leakage
+
+Compare competing systems through an experiment. The examples contrast handwritten sentiment rules, naive Bayes and logistic regression.
+
+Use training data to estimate parameters, development data to choose features, smoothing, thresholds and other hyperparameters, and a separate test set for the final reported result. An 80/10/10 split is one example. With limited data, cross-validation can use the training portion while the test set remains untouched.
+
+Leakage makes evaluation too optimistic by letting test information influence training or selection. Examples include repeatedly selecting settings using test performance, building the vocabulary before splitting, and putting duplicate reviews or texts by the same author into both training and test data.
+
+Sources: Lecture 02 pages 80-82; identical Lecture 03 pages 35-37.
+
+4. Baselines, upper bounds and metrics
+
+Interpret a score against a simple baseline and a realistic upper bound. A majority-class classifier may achieve 95% accuracy when 95% of comments are non-toxic while detecting no toxic comments. Human agreement provides context for the reliability of the gold standard, especially on subjective tasks.
+
+For a target class:
+  Precision = TP / (TP + FP)
+  Recall = TP / (TP + FN)
+  F1 = 2 * Precision * Recall / (Precision + Recall)
+
+Here TP means true positives, FP false positives and FN false negatives. The always-non-toxic baseline has zero recall and F1 for the toxic class despite high overall accuracy.
+
+For multiple classes, micro-averaging pools decisions and is influenced most by frequent classes. Macro-averaging gives each class equal weight. Their difference matters when classes are imbalanced.
+
+For named entities, evaluate complete entities rather than individual tokens. Both the span boundaries and entity type must be correct. Recognising only part of a person's name or assigning a location type to an organisation is incorrect. Token accuracy can look misleadingly high because most tokens are outside entities.
+
+Sources: Lecture 02 pages 83-87; identical Lecture 03 pages 38-42.
+
+5. Thresholds, uncertainty and error analysis
+
+A probability-based classifier needs a decision threshold. Lowering it trades precision for recall; raising it trades recall for precision. Select the threshold on development data.
+
+A small score difference does not by itself establish that one model is better. Report test-set size and variation across seeds or folds; use an appropriate significance test, such as McNemar's test or paired bootstrap, when assessing a claimed improvement.
+
+Inspect and categorise errors on development data to understand recurring patterns and identify useful changes. A score measures how often errors occur; error analysis helps explain why.
+
+Sources: Lecture 02 pages 88-90; identical Lecture 03 pages 43-45.
+
+REVISION CHECKLIST
+Keep a separate test set; avoid leakage; compare with a baseline; choose metrics suited to the task and class distribution; select thresholds and other settings on development data; report uncertainty; analyse errors; and support claims with experimental results.
+
+Source: Lecture 02 page 91; identical Lecture 03 page 46.
+
+SOURCE IDENTIFIERS
+Lecture 02 folder: 67ddb4de6bb24ad0a0c20cda96940cdc
+Lecture 03 folder: d7e61f1ea17b4c2eac57033a26b82618
+Subject: Foundations of Computational Linguistics
+The page numbers above are physical PDF pages, including incremental slide reveals.

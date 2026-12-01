@@ -933,8 +933,8 @@ class JobManager:
         A retry is deliberately a new job: the failed run, its error, and its
         processing timeline remain available for diagnosis. Lecture inputs are
         copied into the new job's storage so each queued attempt remains
-        independently runnable. A cleanup failure also reuses its saved run,
-        allowing verified cleanup checkpoints to continue without retranscribing.
+        independently runnable. Saved lecture runs are reused so verified
+        transcripts and note checkpoints continue without repeating completed work.
         """
         failed_job = self.get_job(job_id)
         if failed_job.status != "failed":
@@ -954,7 +954,7 @@ class JobManager:
                 payload["audio_path"] = str(stored_audio) if stored_audio else None
                 payload["presentation_path"] = str(stored_presentation) if stored_presentation else None
                 saved_run = str(failed_job.result.get("run_dir", "")).strip()
-                if failed_job.stage == "cleanup" and not payload.get("resume_run_directory") and saved_run:
+                if not payload.get("resume_run_directory") and saved_run:
                     saved_run_path = Path(saved_run).expanduser().resolve()
                     if self._is_relative_to(saved_run_path, self.project_root) and saved_run_path.is_dir():
                         payload["resume_run_directory"] = str(saved_run_path)
@@ -995,6 +995,7 @@ class JobManager:
                     data={
                         "priority": failed_job.priority_label,
                         "retried_from_job_id": failed_job.id,
+                        "resumes_run_checkpoints": bool(payload.get("resume_run_directory")),
                         "resumes_cleanup_checkpoints": bool(payload.get("resume_run_directory"))
                         and failed_job.stage == "cleanup",
                     },

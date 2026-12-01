@@ -1,0 +1,766 @@
+{
+  "metadata": {
+    "source_file": "Lecture_08_Markov_Decision_Processes_16_Nov_Slides.pdf",
+    "created_at": "2026-11-25T16:46:06.824655+00:00",
+    "slide_count": 84,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Fundamentals of Artificial Intelligence",
+      "content": "Fundamentals of Artificial Intelligence Prof. Tias Guns Lecture 08, 2026-27 Markov Decision Processes Based on the slides of CS188 @ Berkeley",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Non-Deterministic Search",
+      "content": "Non-Deterministic Search",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Example: Grid World",
+      "content": "Example: Grid World  A maze-like problem  The agent lives in a grid  Walls block the agent’s path  Noisy movement: actions do not always go as planned  80% of the time, the action North takes the agent North (if there is no wall there)  10% of the time, North takes the agent West; 10% East  If there is a wall in the direction the agent would have been taken, the agent stays put  The agent receives rewards each time step  Small “living” reward each step (can be negative)  Big rewards come at the end (good or bad)  Goal: maximize sum of rewards",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Grid World Actions",
+      "content": "Grid World Actions Deterministic Grid World Stochastic Grid World",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Markov Decision Processes",
+      "content": "Markov Decision Processes An MDP is defined by: A set of states s S ∈ A set of actions a A ∈ A transition function T(s, a, s’) Probability that a from s leads to s’, i.e., P(s’| s, a) Also called the model or the dynamics A reward function R(s, a, s’) Sometimes just R(s) or R(s’) A start state Maybe a terminal state Sequential decision making under uncertainty MDPs are non-deterministic search problems One way to solve them is with expectimax search We’ll have a new tool soon",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Real-life applications of MDPs?",
+      "content": "Real-life applications of MDPs? https://stats.stackexchange.com/questions/145122/real-life-examples-of-markov-decision-processes  D. J. White, Interfaces 1985: Real Applications of Markov Decision Processes  Agriculture: how much to plant based on weather and soil state.  Water resources: keep the correct water level at reservoirs.  Inspection, maintenance and repair: when to replace/inspect based on age, condition, etc.  Purchase and production: how much to produce based on demand states.  Queues: reduce waiting time.  …  Finance: deciding how much to invest in stock  Robotics:  A dialogue system to interact with people.  Robot bartender.  Robot exploration for navigation.  .. MDPs are the theoretical basis for Reinforcement Learning (for partially observable MDPs)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "What is Markov about MDPs?",
+      "content": "What is Markov about MDPs? “Markov” generally means that given the present state, the future and the past are independent For Markov decision processes, “Markov” means action outcomes depend only on the current state This is just like search, where the successor function could only depend on the current state (not the history) Andrey Markov (1856-1922)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Policies",
+      "content": "Policies Optimal policy when R(s, a, s’) = -0.03 for all non-terminals s In deterministic single-agent search problems, we wanted an optimal plan, or sequence of actions, from start to a goal For MDPs, we want an optimal policy π*: S → A A policy π gives an action for each state An optimal policy is one that maximizes expected utility if followed An explicit policy defines a reflex agent Expectimax didn’t compute entire policies It computed the action for a single state only",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Optimal Policies",
+      "content": "Optimal Policies R(s) = -2.0 R(s) = -0.4 R(s) = -0.03 R(s) = -0.01 Noisy movement: actions do not always go as planned 80% of the time, the action North takes the agent North (if there is no wall there) 10% of the time, North takes the agent West; 10% East If there is a wall in the direction the agent would have been taken, the agent stays put",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Example: Racing",
+      "content": "Example: Racing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Example: Racing",
+      "content": "Example: Racing  A robot car wants to travel far, quickly  Three states: Cool, Warm, Overheated  Two actions: Slow, Fast  Going faster gets double reward Cool Warm Overheated Fast Fast Slow Slow 0.5 0.5 0.5 0.5 1.0 1.0 +1 +1 +1 +2 +2 -10",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Example: Racing",
+      "content": "Example: Racing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Racing Search Tree",
+      "content": "Racing Search Tree",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "MDP Search Trees",
+      "content": "MDP Search Trees Each MDP state projects an expectimax-like search tree a s s ’ s, a (s,a,s’) called a transition T(s,a,s’) = P(s’|s,a) R(s,a,s’) s,a,s’ s is a state (s, a) is a q-state",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Utilities of Sequences",
+      "content": "Utilities of Sequences",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Utilities of Sequences",
+      "content": "Utilities of Sequences What preferences should an agent have over reward sequences? More or less? Now or later? [1, 2, 2] [2, 3, 4] or [0, 0, 1] [1, 0, 0] or",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Discounting",
+      "content": "Discounting It’s reasonable to maximize the sum of rewards It’s also reasonable to prefer rewards now to rewards later One solution: values of rewards decay exponentially Worth Now Worth Next Step Worth In Two Steps",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Discounting",
+      "content": "Discounting How to discount? Each time we descend a level, we multiply in the discount once Why discount? Sooner rewards probably do have higher utility than later rewards Also helps our algorithms converge Example: discount of 0.5 U([1,2,3]) = 1*1 + 0.5*2 + 0.25*3 U([1,2,3]) < U([3,2,1])",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Stationary Preferences",
+      "content": "Stationary Preferences Theorem: if we assume stationary preferences: Then: there are only two ways to define utilities (proof: out of scope) Additive utility: Discounted utility:",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "Quiz: Discounting",
+      "content": "Quiz: Discounting Given: Actions: East, West, and Exit (only available in exit states a, e) Transitions: deterministic Rewards: +10 in a, +1 in e, no living reward Quiz 1: For g = 1, what is the optimal policy? Quiz 2: For g = 0.1, what is the optimal policy? Quiz 3: For which g are West and East equally good when in state d?",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Infinite Utilities?!",
+      "content": "Infinite Utilities?! Problem: What if the game lasts forever? Do we get infinite rewards? Solutions: Finite horizon: (similar to depth-limited search) Terminate episodes after a fixed T steps (e.g. life) Gives nonstationary policies (p depends on time left) Discounting: use 0 < g < 1 Smaller g means smaller “horizon” – shorter term valuations Absorbing state: guarantee that for every policy, a terminal state (like “overheated”) will eventually be reached",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Recap: Defining MDPs",
+      "content": "Recap: Defining MDPs Markov decision processes: Set of states S Start state s0 Set of actions A Transitions P(s’|s,a) (or T(s,a,s’)) Rewards R(s,a,s’) (and discount γ) MDP quantities so far: Policy = Choice of action for each state Utility = sum of (discounted) rewards a s s, a s,a,s’ s’",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Solving MDPs",
+      "content": "Solving MDPs",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Optimal Quantities",
+      "content": "Optimal Quantities The value (utility) of a state s: V*(s) = expected utility starting in s and acting optimally The value (utility) of a q-state (s,a): Q*(s,a) = expected utility starting out having taken action a from state s and (thereafter) acting optimally The optimal policy: p*(s) = optimal action from state s a s s’ s, a (s,a,s’) is a transition s,a,s’ s is a state (s, a) is a q-state",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Snapshot of Demo – Gridworld Q Values",
+      "content": "Snapshot of Demo – Gridworld Q Values Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Snapshot of Demo – Gridworld Q Values",
+      "content": "Snapshot of Demo – Gridworld Q Values Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Snapshot of Demo – Gridworld V Values",
+      "content": "Snapshot of Demo – Gridworld V Values Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Values of States",
+      "content": "Values of States Fundamental operation: compute the (expectimax) value of a state Expected utility under optimal action Average sum of (discounted) rewards This is just what expectimax computed! Recursive definition of value (Bellman equations): a s s, a s,a,s’ s ’",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "Racing Search Tree",
+      "content": "Racing Search Tree",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Racing Search Tree",
+      "content": "Racing Search Tree",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Racing Search Tree",
+      "content": "Racing Search Tree We’re doing way too much work with expectimax! Problem: States are repeated Idea: Only compute needed quantities once Problem: Tree goes on forever Idea: Do a depth-limited computation, but with increasing depths until change is small Note: deep parts of the tree eventually don’t matter if γ < 1",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Computing Time-Limited Values",
+      "content": "Computing Time-Limited Values",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Time-Limited Values",
+      "content": "Time-Limited Values Key idea: time-limited values Define Vk(s) to be the optimal value of s if the game ends in k more time steps Equivalently, it’s what a depth-k expectimax would give from s [Demo – time-limited values (L8D6)]",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "k=0",
+      "content": "k=0 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "k=1",
+      "content": "k=1 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "k=2",
+      "content": "k=2 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "k=3",
+      "content": "k=3 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "k=4",
+      "content": "k=4 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "k=5",
+      "content": "k=5 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "k=6",
+      "content": "k=6 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 41,
+      "title": "k=7",
+      "content": "k=7 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 42,
+      "title": "k=8",
+      "content": "k=8 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 43,
+      "title": "k=9",
+      "content": "k=9 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 44,
+      "title": "k=10",
+      "content": "k=10 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 45,
+      "title": "k=11",
+      "content": "k=11 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 46,
+      "title": "k=12",
+      "content": "k=12 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 47,
+      "title": "k=100",
+      "content": "k=100 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 48,
+      "title": "Value Iteration",
+      "content": "Value Iteration",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 49,
+      "title": "Value Iteration",
+      "content": "Value Iteration Start with V0(s) = 0: no time steps left means an expected reward sum of zero Given vector of Vk(s) values, do one ply of expectimax from each state: From Bellman equation to Bellman update Repeat until convergence Complexity of each iteration: O(S2A) Theorem: will converge to unique optimal values Basic idea: approximations get refined towards optimal values a Vk+1(s) s, a s,a,s’ Vk(s’)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 50,
+      "title": "Example: Value Iteration",
+      "content": "Example: Value Iteration 0 0 0 2 1 0 3.5 2.5 0 Assume no discount! (γ=1)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 51,
+      "title": "By-hand computation (gamma=1)",
+      "content": "By-hand computation (gamma=1)  s’=cool 0.5 [ 2 + 1 * 0 ] = 1  a=fast sum_s’ sum= 2  s’=warm 0.5 [ 2 + 1 * 0 ] = 1 V1( ) ← max_a max=2 (a=fast)  s’=cool 1 [ 1 + 1 * 0 ] = 1  a=slow sum_s’ sum= 1  s’=warm 0 [ ...irrelevant… ] = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 52,
+      "title": "Bonus: V2(blue)",
+      "content": "Bonus: V2(blue)  s’=cool 0.5 [ 2 + 1 * 2 ] = 2  a=fast sum_s’ sum= 3.5  s’=warm 0.5 [ 2 + 1 * 1 ] = 1.5 V2( ) ← max_a max=3.5 (a=fast)  s’=cool 1 [ 1 + 1 * 2 ] = 3  a=slow sum_s’ sum= 3  s’=warm 0 [ ...irrelevant… ] = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 53,
+      "title": "Bonus2: V2(blue) if discount factor = 0.4",
+      "content": "Bonus2: V2(blue) if discount factor = 0.4  s’=cool 0.5 [ 2 + 0.4 * 2 ] = 1.4  a=fast sum_s’ sum= 2.6  s’=warm 0.5 [ 2 + 0.4 * 1 ] = 1.2 V2( ) ← max_a max=2.6 (a=fast)  s’=cool 1 [ 1 + 0.4 * 2 ] = 1.8  a=slow sum_s’ sum= 1.8  s’=warm 0 [ ...irrelevant… ] = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 54,
+      "title": "Convergence*",
+      "content": "Convergence*  How do we know the Vk vectors are going to converge?  Case 1: If the tree has maximum depth M, then VM holds the actual untruncated values  Case 2: If the discount is less than 1 Sketch: For any state Vk and Vk+1 can be viewed as depth k+1 expectimax, results in nearly identical search trees The difference is that on the bottom layer, Vk+1 has actual rewards while Vk has zeros That last layer is at best all RMAX It is at worst RMIN (can be negative) But everything is discounted by γk that far out So Vk and Vk+1 are at most γk max_s|R(s)| different So as k increases, with 0 < γ < 1, the difference becomes smaller (contraction) and hence the values converge",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 55,
+      "title": "Policy Methods",
+      "content": "Policy Methods",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 56,
+      "title": "Problems with Value Iteration",
+      "content": "Problems with Value Iteration Value iteration repeats the Bellman updates: Problem 1: It’s slow – O(S2A) per iteration Problem 2: The “max” at each state rarely changes Problem 3: The policy often converges long before the values a s s, a s,a,s’ s’",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 57,
+      "title": "k=0",
+      "content": "k=0 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 58,
+      "title": "k=1",
+      "content": "k=1 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 59,
+      "title": "k=2",
+      "content": "k=2 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 60,
+      "title": "k=3",
+      "content": "k=3 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 61,
+      "title": "k=4",
+      "content": "k=4 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 62,
+      "title": "k=5",
+      "content": "k=5 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 63,
+      "title": "k=6",
+      "content": "k=6 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 64,
+      "title": "k=7",
+      "content": "k=7 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 65,
+      "title": "k=8",
+      "content": "k=8 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 66,
+      "title": "k=9",
+      "content": "k=9 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 67,
+      "title": "k=10",
+      "content": "k=10 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 68,
+      "title": "k=11",
+      "content": "k=11 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 69,
+      "title": "k=12",
+      "content": "k=12 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 70,
+      "title": "k=100",
+      "content": "k=100 Noise = 0.2 Discount = 0.9 Living reward = 0",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 71,
+      "title": "Policy Iteration",
+      "content": "Policy Iteration Alternative approach to compute optimal values: Step 1: Policy evaluation: calculate utilities for some fixed policy (not optimal utilities!) until convergence Step 2: Policy improvement: update policy using one-step look-ahead with resulting converged (but not optimal!) utilities as future values Repeat steps until policy converges This is policy iteration It’s still optimal! Can converge (much) faster under some conditions",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 72,
+      "title": "Step 1: Policy Evaluation",
+      "content": "Step 1: Policy Evaluation",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 73,
+      "title": "Fixed Policies",
+      "content": "Fixed Policies Expectimax trees max over all actions to compute the optimal values If we fixed some policy π(s), then the tree would be simpler – only one action per state … though the tree’s value would depend on which policy we fixed a s s, a s,a,s’ s’ π(s) s s, π(s) s, π(s),s’ s’ Do the optimal action Do what π says to do",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 74,
+      "title": "Utilities for a Fixed Policy",
+      "content": "Utilities for a Fixed Policy A basic operation: compute the utility of a state s under a fixed (generally non-optimal) policy Define the utility of a state s, under a fixed policy p: Vp(s) = expected total discounted rewards starting in s and following p Recursive relation (one-step look-ahead / Bellman equation): p(s) s s, p(s) s, p(s),s’ s’",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 75,
+      "title": "Example: Policy Evaluation",
+      "content": "Example: Policy Evaluation Always Go Right Always Go Forward",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 76,
+      "title": "Example: Policy Evaluation",
+      "content": "Example: Policy Evaluation Always Go Right Always Go Forward",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 77,
+      "title": "Policy Evaluation",
+      "content": "Policy Evaluation How do we calculate the V’s for a fixed policy π? Idea 1: Turn recursive Bellman equations into updates (like value iteration) Efficiency: O(S2) per iteration Idea 2: Without the maxes, the Bellman equations are just a linear system (see next slide) p(s) s s, p(s) s, p(s),s’ s’",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 78,
+      "title": "Policy Evaluation",
+      "content": "Policy Evaluation How do we calculate the V’s for a fixed policy π? Idea 2: Without the maxes, the Bellman equations are just a linear system Assume policy(cool) = Slow, policy(warm)= Slow, gamma=0.5: V(cool) = 1 [1 + 0.5 V(cool)] V(warm) = 0.5 [1 + 0.5 V(cool)] + 0.5 [1 + 0.5 V(warm)] Rewrite is linear system with a decision variable for every V(s) (c=V(cool), w=V(warm)): c = 1 + 0.5c w = 1 + 0.25c + 0.25w Highly efficient implementations in Matlab, SciPy, ... p(s) s s, p(s) s, p(s),s’ s’",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 79,
+      "title": "Step 2: Policy Improvement using Policy Extraction",
+      "content": "Step 2: Policy Improvement using Policy Extraction",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 80,
+      "title": "Computing Actions from Values",
+      "content": "Computing Actions from Values Let’s imagine we have the optimal values V*(s) How should we act? It’s not obvious! We need to do a tiny expectimax (one step) This is called policy extraction, since it gets the policy implied by the values",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 81,
+      "title": "Policy Iteration",
+      "content": "Policy Iteration",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 82,
+      "title": "Putting it together, method 2: Policy Iteration",
+      "content": "Putting it together, method 2: Policy Iteration Start from some (random, non-optimal) policy Until policy converges: Evaluation: For fixed current policy p, find values with policy evaluation: E.g. with idea 1, iterate this update rule until values converge (no max needed!): Improvement: For fixed values, get a better policy using policy extraction One-step look-ahead (uses an argmax!): p(s) s s, p(s) s, p(s),s’ s’",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 83,
+      "title": "Comparison",
+      "content": "Comparison Both value iteration and policy iteration compute the same thing (all optimal values) In value iteration: Every iteration updates both the values and (implicitly) the policy We don’t track the policy, but taking the max over actions implicitly recomputes it In policy iteration: We do several passes that update utilities with fixed policy (each pass is fast because we consider only one action, not all of them) After the policy is evaluated, a new policy is chosen (slow like a value iteration pass) The new policy will be better (or we’re done)",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 84,
+      "title": "Summary: MDP Algorithms",
+      "content": "Summary: MDP Algorithms So you want to…. Compute optimal values: use value iteration or policy iteration Compute values for a particular policy: use policy evaluation Turn your values into a policy: use policy extraction (one-step lookahead) These all look the same! They basically are – they are all variations of Bellman updates They all use one-step lookahead expectimax fragments They differ only in whether we plug in a fixed policy or max over actions",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

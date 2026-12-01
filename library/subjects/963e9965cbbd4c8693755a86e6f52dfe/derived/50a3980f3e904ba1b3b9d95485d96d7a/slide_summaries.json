@@ -1,0 +1,371 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 9: SAT solving and propositional logic (23 Nov)",
+    "section_label": "Slide",
+    "completed": 40,
+    "total": 40,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Fundamentals of Artificial Intelligence",
+      "summary": "This lecture introduces the fundamentals of artificial intelligence, specifically focusing on propositional logic as a core reasoning mechanism. The session is led by Professor Tias Guns for Lecture 09 in the 2026-27 academic year and utilizes foundational materials from UC Berkeley's CS188 course and Professor De Raedts' AI curriculum. Propositional logic serves as the primary framework for representing knowledge and performing logical inference within this module.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "FAI: Reasoning & decisions",
+      "summary": "The \"FAI: Reasoning & decisions\" course schedule outlines ten lectures covering algorithmic search fundamentals, constraint satisfaction, game trees, Markov decision processes, and logic-based planning. Key milestones include two project hackerspaces for practical application and a final guest lecture on AI ethics. The curriculum progresses from deterministic search applications to stochastic environments, culminating in an exam information session before the course concludes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "Solvers in AI",
+      "summary": "Solvers in AI represent existing algorithmic approaches that extend beyond basic search methods by utilizing a formal encoding process. A practical problem is first translated into a specific formalism, which serves as input for a highly efficient solver to generate a solution through search. This output is then decoded back into the original problem domain, providing a structured method to compute required outputs from given inputs using specialized algorithms.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Solvers in AI",
+      "summary": "Solvers in AI address practical problems by encoding them into a specific formalism accepted by a highly efficient solver, which then produces a solution to be decoded back into the original domain. This approach leverages optimized algorithms, such as CSP solvers using backtracking with AC3 and heuristics for map coloring, or SAT solvers for CNF formulas. The method is effective when a problem can be efficiently encoded into a formalism like STRIPS, First-Order Logic, or Mixed Integer Programming, allowing researchers to utilize existing high-performance solver technology rather than building custom…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Solvers in AI",
+      "summary": "Solvers in AI are highly effective when the solver is optimized and problem encoding into a formalism is efficient, specifically requiring polynomial time or space rather than exponential growth. Due to extensive engineering efforts, these solvers often outperform custom algorithms if the problem fits the chosen formalism well. This lecture addresses two key questions: selecting the appropriate formalism to encode problem knowledge and determining how to infer or prove new knowledge from that encoding.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 6,
+      "title": "Formalism: Conjunctive Normal Form (CNF)",
+      "summary": "Conjunctive Normal Form (CNF) is a logical representation where symbols take true or false values, and literals are either symbols or their negations. A clause consists of a disjunction (OR) of literals, which evaluates to true if at least one literal is true, while a CNF sentence is a conjunction (AND) of these clauses. This structure allows real-world constraints, such as friends agreeing on fry sauces like mayonnaise or ketchup, to be formally expressed as a series of required conditions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 7,
+      "title": "Formalism: Conjunctive normal form (CNF)",
+      "summary": "Conjunctive Normal Form (CNF) represents the simplest Constraint Satisfaction Problem using Boolean variables where constraints are clauses, defined as disjunctions of literals (symbols or their negations). A CNF sentence is a conjunction of these clauses, such as requiring specific sauce combinations to satisfy preferences. This formalism enables efficient analysis before search; specifically, unit clauses containing a single literal immediately force that variable's value, allowing the solver to simplify remaining constraints by removing falsified literals and propagating implications.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 8,
+      "title": "https://people.cs.kuleuven.be/~tias.guns/frietkot/",
+      "summary": "The provided source material for Slide 8 contains only a URL and lacks substantive text, definitions, or lecture content. Consequently, no academic concepts, examples, or clarifications can be extracted to form a study note. As the slide appears to be a title-only or administrative page without explanatory details in the available sources, no further summary is possible.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 9,
+      "title": "SAT solver applications",
+      "summary": "SAT solvers address the Boolean satisfiability problem using Conjunctive Normal Form (CNF) to verify or synthesize solutions across diverse domains. Key applications include circuit and software verification (ensuring correct outputs), synthesis (constructing programs or secure protocols that meet specifications), and solving combinatorial problems or integer Constraint Satisfaction Problems by encoding them into propositional logic. Fundamentally, these solvers operate by translating real-world constraints into logical clauses to compute what necessarily follows, effectively scaling simple unit propagation techniques to massive, complex systems.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Efficient SAT solvers, CNF input",
+      "summary": "The DPLL algorithm underpins modern SAT solvers by performing recursive depth-first search with optimizations for early termination when all clauses are satisfied or any single clause is falsified. It employs pure literal elimination, assigning a symbol the value that satisfies all its occurrences if they share the same sign, which simplifies the problem without risking contradiction. Additionally, unit propagation forces symbols to satisfy clauses reduced to a single literal, often triggering further constraint propagation to efficiently resolve the formula.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 11,
+      "title": "DPLL algorithm",
+      "summary": "The DPLL algorithm recursively determines satisfiability by first checking for immediate success or failure in the partial model, then simplifying the problem via pure symbol elimination and unit clause propagation. If no simplifications remain, it branches on an unassigned variable by testing both true and false assignments, returning immediately if a satisfying path is found to optimize performance. While this naive approach handles roughly 100 variables, practical implementations use heuristics for variable selection and iterative loops for inference steps.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Efficiency",
+      "summary": "Modern CDCL SAT solvers achieve massive scalability, solving hundreds of millions of variables compared to the ~100 handled by naïve DPLL, through smart heuristics and optimizations. Efficiency is gained via preprocessing and in-processing simplifications, caching unsolvable subcases as learned clauses, and indexing tricks that maintain pointers for literals to enable O(1) incremental updates rather than scanning the entire clause database. These techniques allow solvers to quickly identify pure literals and satisfied clauses by tracking pointer counts during the search.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Logics: syntax & semantics",
+      "summary": "The syntax of Conjunctive Normal Form (CNF) defines the allowed sentence structures, which include a single literal, a unit clause, or a disjunction of literals forming a single clause. A complete CNF formula consists of a conjunction of such clauses. While CNF is highly efficient for solvers handling millions of variables, converting real-world problems into this format often generates a large number of symbols and clauses, creating a trade-off between solver efficiency and the complexity of the initial encoding.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 14,
+      "title": "Logics: syntax & semantics",
+      "summary": "Logic distinguishes between syntax, which defines allowed sentence structures like the conjunction of clauses in Conjunctive Normal Form (CNF), and semantics, which determines truth through possible worlds. A possible world is simply an assignment of True or False to every symbol, independent of any specific sentence. Semantics then evaluates which sentences are true within those worlds; for instance, the CNF sentence (¬A ∨ B) ∧ C is true only in worlds where the assignment satisfies all its clauses, such as when A, B, and C are all True.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Propositional logic",
+      "summary": "While SAT solvers require input in Conjunctive Normal Form (CNF), propositional logic offers a richer, more convenient syntax for expressing knowledge. Unlike CNF, which restricts negation to individual symbols and requires a conjunction of clauses, propositional logic permits negation before any complex expression and introduces implication ($\\Rightarrow$) and equivalence ($\\Leftrightarrow$) operators. Consequently, all valid CNF sentences are also valid propositional logic sentences, but the latter supports greater structural flexibility for problem representation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Logics: syntax & semantics",
+      "summary": "Logic distinguishes between syntax, which defines allowed sentences and symbols, and semantics, which establishes possible worlds and the definition of truth within them. In propositional logic, all logical combinations are syntactically permitted, though specific concepts like counting require first-order logic unless manually expanded into conjunctions and disjunctions. Semantically, this involves determining which sentences hold true across different interpretations of propositional symbols, such as variables a through f.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Propositional logic syntax",
+      "summary": "Propositional logic syntax begins with a set of proposition symbols {X1, ..., Xn}, often augmented by True and False for convenience. An atomic sentence, the simplest form allowed, consists of a single symbol Xi representing a proposition. From these atoms, complex sentences are constructed recursively: if α is a valid sentence, its negation ¬α is also valid, and if both α and β are valid sentences, their disjunction (α ∨ β) forms another valid sentence.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Propositional logic syntax",
+      "summary": "Propositional logic syntax defines valid sentences starting from a set of proposition symbols {X1, ..., Xn}, often augmented with the constants True and False. Any individual symbol constitutes a sentence, and complex sentences are recursively formed by applying logical operators: negation (¬), disjunction (∨), conjunction (∧), implication (⇒), and biconditional (⇔) to existing sentences. Crucially, these rules are exhaustive, meaning no other structures qualify as valid sentences within this formal system.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Propositional logic semantics",
+      "summary": "Propositional logic semantics defines truth values using a model $m$, which assigns true or false to each symbol (analogous to an assignment in CSPs). While atomic symbols take their value directly from $m$, compound sentences follow specific rules: negation flips the value, disjunction is true if either operand is true, and conjunction requires both. Crucially, implication ($\\alpha \\Rightarrow \\beta$) is false only when $\\alpha$ is true and $\\beta$ is false; it is defined as true whenever $\\alpha$ is false to ensure logical solving mechanisms function correctly. Equivalence holds only when…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 20,
+      "title": "Propositional logic semantics",
+      "summary": "Propositional logic semantics defines truth relative to a model $m$, which assigns true or false values to proposition symbols (equivalent to variable assignments in CSP). The truth of compound formulas depends on these assignments: negation flips the value, disjunction requires at least one true operand, and conjunction requires both. Implication ($\\alpha \\Rightarrow \\beta$) is true unless $\\alpha$ is true and $\\beta$ is false, while biconditional ($\\alpha \\Leftrightarrow \\beta$) holds only when both implications between the operands are true.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Propositional Logic to CNF",
+      "summary": "Every propositional logic sentence can be translated into an equivalent Conjunctive Normal Form (CNF) using standard transformations to enable SAT solver reasoning. The process begins by replacing biconditionals with two implications and converting remaining implications ($\\alpha \\Rightarrow \\beta$) into disjunctions ($\\neg\\alpha \\lor \\beta$). Finally, the distributive law applies OR over AND to structure the sentence as a conjunction of clauses, typically processing inner expressions before distributing outer operators.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Propositional Logic to CNF",
+      "summary": "Converting propositional logic to Conjunctive Normal Form (CNF) relies on distributivity and De Morgan's laws. Distributivity allows moving conjunctions over disjunctions, such as transforming \"(A or B) and C\" into \"(A and C) or (B and C),\" illustrated by the example of being in FAI or CoS while awake. Additionally, negation distributes by inverting both operators and arguments: \"not (A or B)\" becomes \"not A and not B,\" while \"not (A and B)\" becomes \"not A or not B.\"",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Propositional Logic to CNF",
+      "summary": "Every sentence in propositional logic can be translated into an equivalent Conjunctive Normal Form (CNF) sentence through a sequence of standard transformations. For instance, the implication $At_{11\\_0} \\Rightarrow (Wall_{01} \\land Blocked\\_W_0)$ converts into the conjunction of two clauses: $(\\neg At_{11\\_0} \\lor \\neg Wall_{01} \\lor Blocked\\_W_0) \\land (\\neg At_{11\\_0} \\lor \\neg Blocked\\_W_0 \\lor Wall_{01})$. This conversion enables the use of SAT solvers for efficient reasoning in propositional logic.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Is SAT an easy problem?",
+      "summary": "SAT (Boolean Satisfiability) is an NP-Complete problem, meaning it is at least as hard as the hardest problems in NP and no known polynomial-time algorithm exists to solve all instances unless P equals NP. While solving SAT is difficult, verifying a proposed solution is efficient; one can check if an assignment satisfies all clauses in polynomial time relative to the input size. This distinction defines NP (Non-deterministic Polynomial), where solutions are easy to verify even if finding them requires exploring all possible search paths simultaneously on a theoretical non-deterministic machine.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Automated reasoning in propositional logic",
+      "summary": "Automated reasoning in propositional logic relies on satisfiability, where a sentence is true in at least one possible world, and the fact that every such sentence can be translated into an equivalent Conjunctive Normal Form (CNF). SAT solvers like DPLL and CDCL employ depth-first search to either find a model satisfying the sentence or prove none exists. This capability supports entailment, allowing systems to determine if a statement α is a logical consequence of a Knowledge Base (KB), denoted as KB |= α.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Inference: entailment",
+      "summary": "Entailment, denoted as $KB \\models \\alpha$, means that $\\alpha$ logically follows from the knowledge base $KB$ if and only if $\\alpha$ is true in every possible world where $KB$ is true. This differs from material implication ($KB \\Rightarrow \\alpha$), which holds in a single model whenever $KB$ is false or $\\alpha$ is true. Consequently, entailment is established precisely when the implication $KB \\Rightarrow \\alpha$ is valid across all possible worlds.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Inference: entailment",
+      "summary": "Entailment (KB |= α) holds if and only if statement α is true in every possible world where the knowledge base KB is true, meaning the set of models for KB is a subset of the models for α. In the provided example, α1 entails α2 because α1 (¬Q ∧ R ∧ S ∧ W) is more specific than α2 (¬Q); consequently, any world satisfying the conjunction of ¬Q, R, S, and W necessarily satisfies ¬Q alone.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Inference: proofs",
+      "summary": "A proof serves as a formal demonstration that a knowledge base (KB) entails a specific sentence α. An inference algorithm is sound if every statement it proves is actually entailed by the KB, ensuring no false conclusions are drawn. Conversely, an algorithm is complete if it can successfully prove every statement that is logically entailed by the KB, guaranteeing that no valid conclusions are missed.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 29,
+      "title": "Inference: proofs",
+      "summary": "Proving entailment ($KB \\models \\alpha$) involves verifying that $\\alpha$ holds in every possible world where the knowledge base $KB$ is true. Model-checking achieves this by searching for a counterexample—a scenario where $KB$ is true but $\\alpha$ is false; finding no such solution confirms entailment via proof by contradiction, often implemented by adding the negated conclusion ($\\neg \\alpha$) to the system. Alternatively, theorem proving actively constructs a derivation sequence from known facts to reach the conclusion.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Entailment, method 1: model checking",
+      "summary": "Model checking tests entailment ($KB \\models \\alpha$) by verifying that $KB \\land \\neg\\alpha$ is unsatisfiable, meaning no world exists where the knowledge base is true and the conclusion false. Although SAT solvers are NP-complete and typically find just one satisfying world, they can confirm entailment if they fail to find any world for this negated conjunction. This approach, known as *reductio ad absurdum* or proof by contradiction, transforms the universal requirement of entailment into a satisfiability check that returns false when the conclusion logically follows from the premises.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 31,
+      "title": "Inference: proofs",
+      "summary": "Proving entailment (KB |= α) involves two primary methods: model-checking and theorem-proving. Model-checking verifies that α holds in all possible worlds where KB is true, often by checking the unsatisfiability of KB ∧ ¬α using a SAT solver. Theorem-proving operates at the syntactic level by searching for a sequence of inference rule applications, such as Modus Ponens, to derive α from KB. While direct derivation is one approach, applying negation to rewrite the problem is often more efficient in practice.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 32,
+      "title": "Entailment, method 2: theorem proving",
+      "summary": "Theorem proving establishes entailment syntactically by deriving a formula $\\alpha$ from a knowledge base $KB$, or equivalently, by deriving failure (an empty clause) from $KB \\land \\neg\\alpha$. This second approach serves as the practical input for applying the fundamental resolution rule. The resolution rule is an inference mechanism where premises above the line imply a conclusion below; it is not a mathematical division but a logical derivation step used to systematically prove that $KB$ entails $\\alpha$.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Entailment, method 2: theorem proving",
+      "summary": "The resolution rule serves as an inference mechanism for theorem proving, where applying the top part allows deriving the bottom part as a valid addition to the knowledge base. This method assumes formulas are in Conjunctive Normal Form (CNF), representing each clause as a set of literals where the truth of any single literal satisfies the entire clause. Consequently, logical disjunctions like $a \\lor \\neg b \\lor c$ are treated as sets $\\{a, \\neg b, c\\}$, and combining clauses corresponds to taking the union of their respective literal sets.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 34,
+      "title": "Entailment, method 2: theorem proving",
+      "summary": "Theorem proving via resolution operates on clauses represented as sets in conjunctive normal form (CNF). The rule identifies two clauses containing complementary literals—one positive ($L$) and one negative ($\\neg L$)—and derives a new clause called the resolvent by taking the union of the remaining literals from both clauses. For example, resolving $(a \\lor b \\lor c)$ and $(a \\lor e \\lor \\neg c)$ eliminates the complementary pair $c$ and $\\neg c$, producing the simplified, logically implied clause $(a \\lor b \\lor e)$.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 35,
+      "title": "Entailment, method 2: theorem proving",
+      "summary": "Theorem proving via the resolution rule combines clauses in conjunctive normal form by resolving on a literal and its negation to derive their union. Applying this to a knowledge base containing (a ∨ b ∨ c) and (¬a ∨ e ∨ ¬c) yields derived clauses like (a ∨ ¬a ∨ b ∨ e), which are tautologies because they contain both a literal and its negation. Since a statement of the form p ∨ ¬p is true in every possible interpretation, these derived results provide no new information for proving entailment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 36,
+      "title": "Entailment, method 2: theorem proving",
+      "summary": "Theorem proving via resolution identifies a contradiction when resolving two unit clauses containing complementary literals, such as $A$ and $\\neg A$. This process yields an empty clause, representing a set with no literals, which is unsatisfiable because no truth assignment can make it true. Deriving this empty clause signifies that the knowledge base is inconsistent, serving as a critical bottom case in the resolution algorithm for proving entailment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 37,
+      "title": "Entailment, method 2: theorem proving",
+      "summary": "Theorem proving via the Resolution Algorithm determines entailment by answering \"yes\" if and only if the knowledge base logically entails the query ($KB \\models \\alpha$). This method operates through proof by contradiction, which involves negating the query and attempting to derive a contradiction from the combined set of facts. If such a contradiction is found, it confirms that the original query must be true given the knowledge base.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 38,
+      "title": "Entailment, method 2: theorem proving",
+      "summary": "Theorem proving via the Resolution Algorithm determines entailment ($KB \\models \\alpha$) using proof by contradiction. The algorithm answers \"yes\" if and only if the conjunction of the knowledge base and the negation of the query ($KB \\land \\neg\\alpha$) is unsatisfiable, which is demonstrated by deriving an empty clause. This method confirms that a statement logically follows from the knowledge base by showing that assuming its negation leads to a contradiction.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 39,
+      "title": "Inference: proofs",
+      "summary": "A proof demonstrates entailment between a knowledge base (KB) and a statement $\\alpha$, typically using proof by contradiction on the set $KB \\cup \\{\\neg\\alpha\\}$. An algorithm is sound if it only proves entailed statements and complete if it can prove all entailed ones; for propositional logic, resolution is both sound and complete despite exponential time complexity. The ground resolution theorem guarantees that if a clause set is unsatisfiable, repeated application of the resolution rule will eventually derive the empty clause, confirming the original entailment.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 40,
+      "title": "The story so far:",
+      "summary": "Inference algorithms determine whether a knowledge base entails a sentence by either enumerating models or constructing proofs. Model checkers, such as SAT solvers, directly establish entailment through model enumeration, while theorem provers apply inference rules to build proofs. The DPLL algorithm specifically finds a possible model or proves none exist using recursive depth-first search; despite large knowledge bases, modern solvers remain highly efficient. Current state-of-the-art CDCL solvers enhance this by combining DPLL with resolution to simplify conflicts and learn new clauses.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

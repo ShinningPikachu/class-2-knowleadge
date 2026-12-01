@@ -1,0 +1,479 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 8: Syntactic parsing (12 Nov)",
+    "section_label": "Slide",
+    "completed": 52,
+    "total": 52,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Natural Language Processing:",
+      "summary": "This lecture introduces Natural Language Processing, specifically focusing on the subtask of syntactic parsing. The course is identified as H02B1A and is taught by Miryam de Lhoneux within the Department of Computer Science at KU Leuven. Syntactic parsing involves analyzing the grammatical structure of sentences to determine how words relate to one another, forming a foundational step in understanding human language computationally.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "summary": "This lecture introduces syntactic parsing in natural language processing, outlining the course structure to cover transition-based and graph-based dependency parsing, neural dependency parsing models, and constituency parsing. The session concludes with a summary of these core methods for analyzing sentence structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "Introduction",
+      "summary": "Syntactic analysis, also known as syntactic parsing, is the process of analyzing the structural organization of a sentence. This concept is often visualized through dependency trees, which map grammatical relationships such as the root verb and its subject or object dependencies, as illustrated by the example \"I love syntax.\"",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Introduction",
+      "summary": "Syntactic analysis, also known as syntactic parsing in Natural Language Processing, is the process of analyzing a sentence's structural organization. This analysis often employs constituency trees to represent hierarchical relationships between components such as sentences (S), noun phrases (NP), verbs (V), and verb phrases (VP). By breaking down sentences into these constituent parts, parsers reveal the underlying grammatical framework that governs how words combine to form meaningful structures.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Introduction",
+      "summary": "Syntactic parsing represents sentence structure using dependency or constituency trees, illustrated by \"I love syntax\" where the verb roots the dependencies. While constituency parsing is more expressive by capturing hierarchical groupings of adjacent tokens, dependency parsing is currently preferred for its ability to handle word-order flexibility across languages with a consistent tree structure. Although many original datasets like the Penn Treebank use constituency representations due to historical importance, they are often converted to dependency formats such as Universal Dependencies for modern NLP applications.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 6,
+      "title": "Introduction",
+      "summary": "Universal Dependencies (UD) is an ever-growing collection of syntactic dependency treebanks that expanded from 10 languages in 2014 to 193 languages in its latest release (v2.18). While the corpus exhibits a clear Middle European bias, it covers diverse global languages, with some high-resource entries converted from constituency formats and others directly annotated as dependencies. This ongoing effort provides hundreds of treebanks, including multiple versions for certain languages, serving as a foundational resource for cross-lingual syntactic parsing in NLP.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 7,
+      "title": "Introduction",
+      "summary": "Universal Dependencies emerged to resolve inconsistencies where linguists and NLP practitioners annotated semantically identical sentences differently across languages. Although English, Swedish, and Danish translations of \"A cat chases rats and mice\" share a one-to-one word correspondence, their original dependency schemes varied significantly; for instance, the object relationship or subject head was assigned to different words like conjunctions or determiners depending on the language. The initiative established a unified standard to ensure that equivalent linguistic structures are annotated consistently regardless of the specific language.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Introduction",
+      "summary": "This section introduces the utility of syntactic parsing within Natural Language Processing (NLP), highlighting its critical role in enabling question-answering systems. By analyzing sentence structure, syntactic parsing allows machines to interpret grammatical relationships necessary for accurate information retrieval and response generation.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Introduction",
+      "summary": "Dependency parsing extracts structured information from sentences to support tasks like question answering by identifying who did what to whom. Using the example \"Who developed the algorithm for the black hole image?\", the analysis isolates the subject (\"Who\"), the object (\"algorithm\"), and recognizes \"black hole\" as a compound modifier. Although its dominance in search engines has waned, this syntactic approach remains valuable for clarifying complex queries by mapping grammatical relationships such as subjects, objects, and modifiers within a labeled dependency tree.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Transition-based dependency parsing",
+      "summary": "This lecture prioritizes predicting syntactic structure over subject relation labels, as determining labels becomes straightforward once the structure is established, similar to POS-tagging. The session focuses on two primary algorithm families: transition-based and graph-based dependency parsing, before advancing to neural models and constituency parsing. Specifically, the discussion introduces transition-based parsing using the arc-hybrid algorithm, which is distinct from the arc-standard approach described in standard textbooks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs syntactic trees as a sequence of actions operating on a configuration consisting of a stack and a buffer. Decisions rely on three specific words: the top two stack items (S1, S0) and the first buffer item (b). The system executes three transitions: SHIFT moves b to the stack; RIGHT-ARC creates an arc from S1 to S0 and pops S0; LEFT-ARC creates an arc from b to S0 and pops S0. This Arc-hybrid approach differs from the standard textbook description, ultimately reaching a terminal state when the…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs a syntactic tree by applying a sequence of operations—specifically SHIFT, LEFT-ARC, and RIGHT-ARC—to an initial configuration containing the input sentence and a root node. The process relies on an \"oracle,\" which determines the optimal sequence of transitions required to build the known gold standard tree for a given sentence. This approach frames parsing as a step-by-step decision-making problem where each transition modifies the current state toward the final dependency structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs syntactic trees by applying a sequence of discrete actions, such as SHIFT, LEFT-ARC, and RIGHT-ARC, to move words from an input buffer onto a stack. The SHIFT action moves the next word onto the stack, while arc operations create directed dependencies between the top two stack elements or between the top element and the next buffer item. This incremental approach builds the dependency structure step-by-step until all words are processed and connected to a root node.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 14,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs syntactic trees by applying a sequence of discrete actions, such as SHIFT, LEFT-ARC, and RIGHT-ARC, to build dependencies between words. The process typically begins with a buffer containing the input sentence and an empty stack, where operations like SHIFT move tokens from the buffer to the stack while ARC operations create directed links between them. This incremental approach allows the parser to efficiently generate dependency structures by making local decisions at each step until the entire sentence is processed.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs syntactic trees by applying a sequence of discrete actions, specifically SHIFT, LEFT-ARC, and RIGHT-ARC. The SHIFT operation moves the next word from the input buffer onto the stack, while LEFT-ARC and RIGHT-ARC create directed dependencies between words on the stack or between the stack top and the buffer head. These transitions incrementally build the dependency structure until all words are processed and connected to a root node.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs syntactic trees by applying a sequence of discrete actions to a buffer and stack. The primary operations include SHIFT, which moves the next word from the input buffer onto the stack; LEFT-ARC, which creates a dependency where the top stack element becomes the head of the second element; and RIGHT-ARC, which makes the second element the head of the top element. These transitions incrementally build the dependency structure until all words are processed and attached to the root.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs syntactic trees by applying a sequence of discrete actions, specifically SHIFT, LEFT-ARC, and RIGHT-ARC. The SHIFT operation moves the next word from the input buffer onto the stack, while LEFT-ARC and RIGHT-ARC create directed dependencies between words on the stack or between the stack top and the buffer head. These transitions incrementally build the dependency structure until all words are processed and connected to a root node.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs syntactic trees by applying a sequence of discrete actions, such as SHIFT, LEFT-ARC, and RIGHT-ARC, to build dependencies between words. The process typically begins with a stack containing the root node and an input buffer holding the sentence tokens, like \"Drive your friend home.\" As the parser executes these transitions, it moves words from the buffer to the stack or creates directed arcs to establish grammatical relationships until the entire sentence is parsed.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs syntactic trees by applying a sequence of discrete actions, such as SHIFT, LEFT-ARC, and RIGHT-ARC, to build dependencies between words. The process typically begins with the root node and incrementally attaches other tokens; for instance, in the phrase \"Drive your friend home,\" the parser uses these transitions to link the verb \"Drive\" as the head of the sentence. This approach relies on a stack-based mechanism where each operation modifies the current parse state until the complete dependency structure is formed.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 20,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs syntactic trees by applying a sequence of discrete actions to a buffer and stack. The primary operations include SHIFT, which moves the next word from the input buffer onto the stack; LEFT-ARC, which creates a dependency where the top stack element becomes the head of the second element; and RIGHT-ARC, which makes the second element the head of the top element. These transitions incrementally build the dependency structure until all words are processed and attached to the root.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing constructs syntactic trees by applying a sequence of discrete actions—specifically SHIFT, LEFT-ARC, and RIGHT-ARC—to move from an initial state to a terminal configuration. This incremental approach processes the input sentence word-by-word, progressively building dependencies until the buffer is empty and the stack contains only the root node, representing the complete parse structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Transition-based dependency parsing",
+      "summary": "Transition-based dependency parsing predicts the next action using a classifier trained on treebanks, where an oracle deterministically derives the correct transition sequence from gold trees. During training, teacher forcing ensures the parser follows the oracle's path even after prediction errors to guarantee valid tree generation. This approach scores individual actions sequentially, contrasting with graph-based parsing which scores entire trees by factorizing them into subtrees.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Graph-based dependency parsing",
+      "summary": "Graph-based dependency parsing is a core method within syntactic parsing, positioned in the course outline alongside transition-based approaches, neural models, and constituency parsing. As an introductory topic in this module, it represents one of the primary strategies for determining sentence structure by modeling dependencies as a graph, distinct from the sequential decision-making of transition-based systems.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Graph-based dependency parsing",
+      "summary": "Graph-based dependency parsing evaluates complete syntactic trees rather than individual parsing actions. The method factorizes the overall tree score into contributions from its constituent subtrees, allowing the parser to identify the highest-scoring valid dependency structure directly. This approach contrasts with transition-based systems by focusing on global optimization of the entire parse tree.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Graph-based dependency parsing",
+      "summary": "Graph-based dependency parsing assigns scores to potential head-dependent pairs, where rows represent dependents and columns represent heads. While a naive approach selects the maximum score for each word—assigning \"love\" as the head of \"I\", \"root\" as the head of \"love\", and \"love\" as the head of \"syntax\"—this simple greedy strategy raises critical questions about its practical validity. The method highlights that merely picking the highest-scoring arc for every dependent may introduce structural issues, prompting consideration of whether this local optimization yields a valid global parse tree.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Graph-based dependency parsing",
+      "summary": "Graph-based dependency parsing cannot rely on greedily selecting the highest-scoring head for each word, as this approach risks creating cycles where words mutually select each other or result in ties. Instead, the Maximum Spanning Tree (MST) algorithm is employed to identify the single highest-scoring valid tree structure from a graph of potential dependencies. This method utilizes dynamic programming to ensure the resulting parse is acyclic and connected, avoiding the structural errors inherent in simple greedy decoding.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Graph-based dependency parsing",
+      "summary": "Graph-based dependency parsing formulates syntactic analysis as finding a Maximum Spanning Tree within a complete graph of potential word dependencies, where edges are weighted by their likelihood scores. The optimal parse corresponds to the tree structure that maximizes the sum of these edge weights while ensuring every word connects to exactly one head and the root remains unattached. As indicated on the slide, detailed algorithms and practical implementations for this approach are covered in the accompanying textbook and lab materials.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Neural dependency parsing models",
+      "summary": "Neural dependency parsing models represent a specific approach within syntactic parsing, following an outline that introduces transition-based and graph-based methods before addressing neural techniques. This section serves as a structural overview of the course material on NLP syntactic parsing, positioning neural models alongside constituency parsing and concluding with a summary. As no specific technical details or examples were provided in the aligned sources for this slide, it functions primarily as an agenda item indicating the upcoming discussion on neural architectures for dependency analysis.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 29,
+      "title": "Neural dependency parsing models",
+      "summary": "Neural dependency parsing models utilize Long Short-Term Memory (LSTM) networks to perform syntactic parsing. LSTMs are a specialized type of recurrent neural network designed to capture long-range dependencies in sequential data, making them effective for modeling the complex structural relationships between words in a sentence required for accurate dependency analysis.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Neural dependency parsing models",
+      "summary": "Neural dependency parsing commonly employs BiLSTMs to generate word representations that capture both left and right context by combining forward and backward hidden states via summation or concatenation. In transition-based parsing, vectors from the top stack items and the buffer's first item feed into a multi-layer perceptron (MLP) to predict the next action, such as shifting or reducing. The same architecture applies to graph-based parsing, where an MLP directly scores potential head-dependent pairs instead of predicting sequential transitions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 31,
+      "title": "Neural dependency parsing models",
+      "summary": "Neural dependency parsing models utilize a transition-based BiLSTM architecture, as proposed by Kiperwasser and Goldberg (2016), to predict syntactic structures. This system processes input tokens through forward and backward LSTM layers, concatenating their outputs to feed into an MLP that scores potential transitions: LEFT-ARC, RIGHT-ARC, SHIFT, and SWAP. The model dynamically constructs dependency trees by selecting the highest-scoring action at each step based on the current stack and buffer configuration.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 32,
+      "title": "Neural dependency parsing models",
+      "summary": "Neural dependency parsing models employ a graph-based BiLSTM architecture to predict syntactic dependencies between words in a sentence. This approach utilizes forward and backward LSTM layers to generate contextual representations for each token, which are then concatenated and processed by MLPs to score potential head-dependent relationships. The model assigns probabilities to all possible connections simultaneously, as demonstrated by the scoring of \"the brown fox jumped\" against a root node in the Kiperwasser and Goldberg (2016) framework.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Neural dependency parsing models",
+      "summary": "Neural dependency parsing models utilize a graph-based transformer architecture to predict syntactic relationships between words, such as in the sentence \"the brown fox jumped.\" The model processes word embeddings through multiple MLP layers to generate probability distributions for potential dependencies, assigning scores like 0.7 to the most likely head-word connections. This approach replaces traditional sequential methods by simultaneously evaluating all possible links within the sentence structure to determine the final parse tree.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 34,
+      "title": "Neural dependency parsing models",
+      "summary": "Neural dependency parsing models represent words using transformer encoder outputs, typically selecting the first subword representation. Transition-based parsers employ greedy search with quadratic complexity, making them faster, while graph-based parsers use exact global scoring via dynamic programming with cubic complexity for higher accuracy. However, in the neural era, this accuracy gap has diminished because rich contextual embeddings make exact search less necessary, allowing transition-based models to match graph-based performance despite the latter remaining the dominant paradigm.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 35,
+      "title": "Neural dependency parsing models",
+      "summary": "Neural dependency parsing models distinguish between recurrent and recursive neural networks based on their processing order. Recurrent networks process the sentence sequentially from left to right, whereas recursive networks build a hierarchical structure by combining constituents bottom-up, as illustrated by the phrase \"The largest city in Minnesota.\" This architectural difference determines how syntactic dependencies are learned and represented within the model.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 36,
+      "title": "Neural dependency parsing models",
+      "summary": "Neural dependency parsing models utilize recursive neural networks to compose word representations following the sentence's hierarchical structure rather than its sequential order, providing a theoretically advantageous inductive bias for syntactic analysis. In transition-based parsing, Dyer et al. (2015) introduced a composition function that recursively updates sub-tree vectors by combining the head, dependent, and relation label whenever an arc is added. This approach allows the model to build complex phrase representations, such as \"largest city,\" step-by-step during transitions like left-arc operations, improving upon standard unidirectional LSTM baselines.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 37,
+      "title": "Neural dependency parsing models",
+      "summary": "Neural dependency parsing models explore whether a hierarchical inductive bias, implemented via recursive composition of word representations, improves syntactic analysis. While early work suggested this approach enhanced LSTM-based parsers, de Lhoneux et al. (2019) later found it offered limited added value in BiLSTM architectures, leaving its necessity an open question relevant to both parsers and language models. Although recursive variants are straightforward for RNNs, adapting them to transformers is challenging due to parallelism constraints, prompting recent efficient solutions like Nandi et al. (2025).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 38,
+      "title": "Constituency parsing",
+      "summary": "Constituency parsing is a core method in syntactic analysis that structures sentences into hierarchical groups of words, known as constituents. This topic follows the discussion of transition-based, graph-based, and neural dependency parsing models within the broader NLP curriculum on syntactic parsing. As an outline item, it serves to introduce this distinct approach before moving to the course summary.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 39,
+      "title": "Constituency parsing",
+      "summary": "Constituency parsing is a syntactic analysis method that represents sentence structure as a hierarchical tree of nested phrases, where each node corresponds to a grammatical constituent. The process decomposes a sentence into categories such as Sentence (S), Noun Phrase (NP), and Verb Phrase (VP), illustrating how words like \"I\" and \"love\" group together under these larger structural units to reveal the underlying syntax.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 40,
+      "title": "Constituency parsing",
+      "summary": "Constituency parsing constructs syntactic trees using a Context-Free Grammar (CFG), which defines sentence structure through rules mapping non-terminal symbols (like S, NP, VP) to terminals or other non-terminals. While top-down generation is inefficient for large lexicons, the CKY algorithm employs dynamic programming with a chart to efficiently build the tree bottom-up by filling cells based on applicable binary rules. To ensure CKY works correctly, the grammar must be converted to Chomsky Normal Form, requiring all rules to have exactly two non-terminals on the right-hand side and eliminating unit productions that…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 41,
+      "title": "Constituency parsing",
+      "summary": "Constituency parsing utilizes Context-Free Grammars (CFGs) where lexical words constitute terminals and phrase symbols act as non-terminals, with S designated as the start symbol. The provided grammar illustrates this structure through rules like $S \\to NP\\ VP$ and $VP \\to V\\ NP$, which recursively decompose sentences into hierarchical constituents such as noun phrases (NP) and verb phrases (VP). Specific productions map abstract categories to concrete words, for instance, $V \\to eats$ and $N \\to fish$, enabling the systematic generation of syntactic trees.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 42,
+      "title": "Constituency parsing",
+      "summary": "Constituency parsing utilizes Context-Free Grammars (CFGs) to model syntactic structure through a formal grammar $G = \\langle T, N, S, R \\rangle$. This system comprises a set of terminals $T$ representing the lexicon with grammatical categories, a set of non-terminals $N$, and a designated start symbol $S$ selected from $N$. The grammar is completed by a set of rules $R$ in the form $X \\to \\gamma$, where $X$ is a non-terminal and $\\gamma$ is a sequence of one or more non-terminals or terminals.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 43,
+      "title": "Constituency parsing",
+      "summary": "Constituency parsing constructs a hierarchical tree structure for sentences using Context-Free Grammars (CFG) and algorithms like CKY. The slide illustrates this with the sentence \"She eats a fish with a fork,\" where rules such as $S \\to NP\\ VP$ and $VP \\to V\\ NP$ decompose the input into nested constituents including determiners, nouns, prepositions, and verb phrases to capture syntactic relationships.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 44,
+      "title": "Constituency parsing",
+      "summary": "Constituency parsing decomposes sentences into hierarchical phrase structures, as illustrated by the CKY algorithm applied to \"She eats a fish with a fork.\" The process identifies nested constituents where the sentence (S) splits into a noun phrase (NP) and verb phrase (VP), which further breaks down into determiners (Det), nouns (N), verbs (V), and prepositional phrases (PP). This hierarchical representation captures the syntactic relationships between words, distinguishing it from flat dependency structures.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 45,
+      "title": "Constituency parsing",
+      "summary": "Constituency parsing often requires converting grammars into Chomsky Normal Form (CNF), which enforces two strict constraints: all rules must be binary, and unit productions are prohibited. To satisfy these requirements, complex rules like VP → V NP PP are decomposed by introducing intermediate non-terminals, such as X, to create a chain of binary rules (VP → X PP and X → V NP). This transformation ensures the grammar adheres to CNF while preserving the original syntactic structure for efficient parsing.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 46,
+      "title": "Constituency parsing",
+      "summary": "Constituency parsing employs Probabilistic Context-Free Grammars (PCFGs) to identify the optimal parse tree among multiple possibilities for a sentence. PCFGs extend standard grammars by assigning probabilities to production rules based on their frequency in training data, calculated via maximum likelihood estimation as the ratio of a specific rule's occurrences to all occurrences of its left-hand side non-terminal. These conditional probabilities indicate the likelihood that a particular rule applies given a non-terminal, enabling early parser models to select the most probable syntactic structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 47,
+      "title": "Constituency parsing",
+      "summary": "Probabilities in Probabilistic Context-Free Grammars (PCFGs) are learned via Maximum Likelihood Estimation from treebanks, calculating the likelihood of a rule as its frequency divided by the parent non-terminal's frequency. These probabilities rely on strong independence assumptions where each rule application is independent of others, though lexicalized extensions exist but are largely superseded by neural networks. In CKY parsing, the probability of a parse tree is computed by multiplying the probabilities of all rules used to form it, analogous to the Viterbi algorithm's path scoring.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 48,
+      "title": "Constituency parsing",
+      "summary": "Neural constituency parsing replaces extended feature-based probabilities with representations learned by neural networks, typically using a transformer encoder to generate word vectors. Unlike word-level POS tagging, this process involves decisions about spans; each word's vector is split into start and end components, which are combined to represent potential spans for an MLP to score as tree nodes with specific labels. While primarily used as a probe to verify if models possess syntactic knowledge, parsing remains relevant for efficient neurosymbolic approaches where annotated data is limited.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 49,
+      "title": "Constituency parsing",
+      "summary": "Constituency parsing is a syntactic analysis method that structures sentences into hierarchical groups of words, known as constituents. This slide introduces the neural constituency parser proposed by Kitaev et al. (2019), illustrating its architecture through a figure adapted from Jurafsky and Martin (2025). As a core component of natural language processing, this approach enables machines to automatically identify the grammatical structure underlying textual input.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 50,
+      "title": "Summary",
+      "summary": "This section concludes the lecture on syntactic parsing by reviewing the course outline, which covered introduction, transition-based and graph-based dependency parsing, neural dependency parsing models, and constituency parsing. These topics collectively represent the primary methods for analyzing sentence structure in natural language processing. The summary serves as a final recap of these core parsing approaches discussed throughout the session.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 51,
+      "title": "Summary",
+      "summary": "This session summarized syntactic parsing by contrasting dependency and constituency frameworks. Key topics included transition-based and graph-based dependency algorithms, alongside models ranging from recurrent and recursive neural networks to transformers. The lecture also covered constituency parsing using the CKY algorithm with context-free grammars, while noting that the practical value of explicit hierarchical inductive bias remains an open research question.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 52,
+      "title": "Summary",
+      "summary": "This slide concludes the section on syntactic parsing by listing key references spanning foundational resources like the Penn Treebank and Universal Dependencies to modern deep learning approaches. The bibliography highlights critical works on transition-based and graph-based dependency parsing, LSTM feature representations, self-attention mechanisms, and recent efforts to integrate syntax into transformer language models via tree regularization. These citations collectively trace the evolution of NLP techniques from early discriminative training methods to current state-of-the-art architectures.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 8: Linguistics? (24 Nov)",
+    "section_label": "Slide",
+    "completed": 53,
+    "total": 53,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "faculty of arts",
+      "summary": "This lecture introduces the topic of linguistics within the Faculty of Arts, specifically for a Computational Linguistics course. The session is led by Tim Van de Cruys and takes place on Tuesday, 24 November 2026, marking the eighth lecture in the series.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Three paradigms",
+      "summary": "Computational linguistics employs three distinct paradigms for language modeling. The symbolic approach relies on rule-based systems using handcrafted dictionaries and grammars, while the statistical approach utilizes machine learning with large annotated corpora and manually engineered features. In contrast, the neural approach leverages neural networks trained on large annotated corpora but eliminates the need for explicit feature engineering.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "Linguistics",
+      "summary": "The symbolic approach to linguistics relies on the explicit formalization of language, utilizing grammar rules defined within Context-Free Grammar. In this framework, linguistic theory plays a key role in structuring computational models. This method contrasts with statistical approaches by prioritizing rule-based systems derived from formal linguistic analysis.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Linguistics",
+      "summary": "The statistical approach in computational linguistics relies on machine learning and unannotated texts, utilizing methods like n-gram language models and word space models based on co-occurrence without explicitly modeling linguistic rules within the core algorithm. Despite this, linguistic theory remains important as a supporting role, where features derived from annotations such as parts of speech (POS) and syntax are actively incorporated to enhance model performance.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Linguistics",
+      "summary": "The neural approach in linguistics constructs models directly from raw textual input, eliminating the need for explicit linguistic annotations. In this framework, words or subtokens are represented as embeddings that are randomly initialized and subsequently optimized specifically for the data and task at hand. Consequently, traditional linguistic theory is frequently absent from these systems, which rely on statistical patterns rather than predefined grammatical rules.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 6,
+      "title": "The role of linguistics",
+      "summary": "Throughout the history of natural language processing, the role of linguistics appears to be diminishing as the neural paradigm increasingly relies on models without explicit linguistic input. This shift raises two critical questions: whether neural models implicitly learn linguistic notions themselves—assessed through prediction tests, probing, adversarial analysis, and attention analysis—and whether there remains a need for explicit linguistic information given what is currently missing from state-of-the-art approaches.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 7,
+      "title": "Linguistic prediction tests",
+      "summary": "Linguistic prediction tests employ neural network models to evaluate subject–verb agreement and sentence grammaticality through language model predictions and scores. These tests distinguish correct structures, such as \"The key to the lockers was on the table,\" from ungrammatical ones like \"were on the table,\" by assessing how well the model predicts the appropriate verb form in complex contexts involving intervening nouns.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Linguistic prediction tests",
+      "summary": "Linguistic prediction tests employ recurrent neural networks, specifically LSTMs, for language modeling to evaluate grammatical sensitivity. These tests analyze prediction scores to determine if a model correctly distinguishes singular and plural forms based on local context. For instance, in the phrase \"the key to the cabinets,\" researchers examine whether the probability of the verb \"was\" exceeds that of \"were,\" testing the model's ability to resolve agreement despite intervening nouns.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Linguistic prediction tests (LSTM)",
+      "summary": "Linguistic prediction tests using Long Short-Term Memory (LSTM) networks evaluate model performance on subject-verb agreement by contrasting grammatical sentences like \"The author laughs\" with ungrammatical ones such as \"*The author laugh.\" This approach, based on Marvin and Linzen (2018), assesses whether the model can correctly predict the appropriate verb form given a singular third-person subject.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Linguistic prediction tests (LSTM)",
+      "summary": "Linguistic prediction tests using Long Short-Term Memory (LSTM) networks evaluate whether models can correctly predict subject-verb agreement across intervening nouns. As illustrated by Marvin and Linzen (2018), an LSTM should assign higher probability to the grammatical sentence \"The mechanics said the security guard laughs\" than to the ungrammatical version ending in \"laugh,\" where the verb incorrectly agrees with the local noun rather than the true subject. This setup tests the model's ability to maintain long-distance syntactic dependencies despite potential interference from nearby distractors.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Linguistic prediction tests (LSTM)",
+      "summary": "Linguistic prediction tests using Long Short-Term Memory (LSTM) networks evaluate whether models can correctly predict subject-verb agreement in complex sentences. Referencing Marvin and Linzen (2018), the slide contrasts a grammatical sentence where the plural subject \"authors\" agrees with the verb \"are\" against an ungrammatical version using the singular \"is,\" despite the intervening noun phrase \"the banker.\" This setup tests if the model can maintain the correct syntactic dependency across distractors rather than relying on local proximity.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Linguistic prediction tests (BERT)",
+      "summary": "Linguistic prediction tests evaluate BERT's syntactic abilities by presenting sentences with subject-verb agreement constraints, such as \"The authors who the banker sees are tall\" versus the ungrammatical \"*is tall.\" This example, drawn from Goldberg (2019), challenges the model to correctly identify that the plural head noun \"authors,\" not the intervening singular noun \"banker,\" determines the verb form. These tests assess whether BERT can accurately resolve long-distance dependencies and maintain grammatical consistency despite syntactic complexity.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Linguistic prediction tests (BERT)",
+      "summary": "Linguistic prediction tests evaluate BERT's syntactic abilities by presenting sentences with subject-verb agreement, such as \"The authors who the banker sees are tall\" versus the ungrammatical \"*is tall.\" This example, drawn from Goldberg (2019), challenges the model to correctly predict the plural verb form despite the intervening noun phrase \"the banker,\" testing its capacity to handle long-distance dependencies and structural constraints.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 14,
+      "title": "Linguistic prediction tests",
+      "summary": "Linguistic prediction tests evaluate whether computational models capture syntactic structure, though they do not reveal the mechanisms behind this capability. While sequential Recurrent Neural Networks (RNNs) excel at prediction, they often fail to model hierarchical syntax. In contrast, parallel Transformer models encode sentence representations simultaneously and appear superior in capturing these hierarchical structures according to such tests.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Prediction tests at LLM scale",
+      "summary": "The BLiMP benchmark evaluates Large Language Models on 67 grammatical phenomena using minimal pairs, scoring based on whether the model assigns higher probability to the grammatical sentence. While current LLMs approach human performance on agreement, they struggle with complex phenomena like negative polarity, and prompting models for explicit judgments yields lower scores than directly comparing probabilities. This distinction highlights that while core processing remains consistent across layers, the method of extracting answers from the final probability distribution significantly impacts evaluation outcomes.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Language models and language acquisition",
+      "summary": "The BabyLM challenge investigates whether language models can acquire English grammar using data scales comparable to human children, specifically pretraining on 10–100 million words of child-directed speech and books rather than the trillions used by standard LLMs. Results indicate that while this limited data suffices for much of English grammar, knowledge-heavy tasks still favor large models, and LLMs remain distinct from child development due to their lack of interaction and different input modalities.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing investigates whether neural architectures implicitly encode structural concepts like parts of speech, syntactic labels, or named entities within their internal representations despite being trained on raw data without explicit linguistic annotations. The procedure involves selecting a syntactic prediction task, such as part-of-speech classification or subject-verb agreement, and training a simple classifier (e.g., logistic regression) on top of the frozen network representations to predict these labels. Crucially, this method tests for encoded knowledge by evaluating the classifier on a separate test set without fine-tuning the underlying model itself.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates the internal representations of pre-trained language models, such as ELMo, by attaching a simple classifier like an LSTM to detect specific linguistic features. The slide illustrates this architecture using the sentence \"I am watching television,\" where the model processes the input through multiple LSTM layers to extract contextual embeddings that can be probed for syntactic or semantic properties. This approach helps researchers understand what linguistic knowledge is implicitly encoded within the model's hidden states without requiring task-specific fine-tuning.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates the linguistic knowledge encoded in pre-trained language models like ELMo by attaching a lightweight classifier to their internal representations. As illustrated with the sentence \"I am watching television,\" probes are applied to LSTM layers to predict specific syntactic properties, such as part-of-speech tags (e.g., PRP for pronouns, VBP for verbs), thereby revealing which linguistic features the model has implicitly learned at different depths.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 20,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates the internal representations of pre-trained language models, such as ELMo, by attaching a lightweight classifier to their hidden states. As illustrated with the sentence \"I am watching television,\" this process extracts features from LSTM layers to predict specific syntactic labels like nsubj, aux, ROOT, and dobj, thereby revealing what linguistic knowledge the model has implicitly learned.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates the internal representations of pre-trained language models, such as ELMo, by attaching a lightweight classifier to their hidden states. As illustrated with the sentence \"I am watching television,\" this process extracts features from LSTM layers to predict specific syntactic properties like part-of-speech tags or dependency relations (e.g., nsubj, aux, ROOT, dobj). This technique reveals whether the model has implicitly learned linguistic structures during its pre-training phase without explicit supervision on those tasks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 22,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates the internal representations of pre-trained language models, such as ELMo, by attaching a lightweight classifier to their hidden states. As illustrated with the sentence \"I am watching television,\" this process extracts features from LSTM layers to predict specific syntactic properties like part-of-speech tags or dependency relations (e.g., nsubj, aux, ROOT, dobj). This technique reveals whether the model has implicitly learned linguistic structures during its pre-training phase without explicit supervision on those tasks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 23,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates the internal representations of models like BERT by testing their ability to predict specific linguistic features from input sequences. The slide illustrates this using the example sentence \"I am television watching,\" which is tokenized and framed with special markers such as [CLS] and [SEP] to facilitate analysis. This approach helps researchers determine what syntactic or semantic knowledge the model has implicitly learned during pre-training.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates pre-trained language models like BERT by attaching a classifier to their internal representations to predict linguistic properties. As illustrated, the model processes an input sequence such as \"I am watching television\" (including special tokens [CLS] and [SEP]) to generate hidden states that are then probed for specific features like Part-of-Speech tags (e.g., PRP, VBP, VBG, NN). This process reveals whether the model has implicitly learned syntactic structures within its embeddings.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates pre-trained language models like BERT by attaching a classifier to their internal representations to predict linguistic properties. As illustrated, the model processes an input sequence such as \"I am watching television\" (including special tokens [CLS] and [SEP]) to generate hidden states that are then probed to extract specific features like part-of-speech tags (e.g., PRP, VBP, VBG, NN). This process reveals whether the model has implicitly learned syntactic structures within its layers.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates pre-trained language models like BERT by attaching a classifier to their internal representations to predict linguistic properties. As illustrated, the model processes an input sequence such as \"I am watching television\" (including special tokens [CLS] and [SEP]) to generate hidden states that are then probed to extract specific tags, such as part-of-speech labels (PRP, VBP, VBG, NN) for each token.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates the linguistic knowledge encoded within contextual representations, as investigated by Liu et al. (2019) in their study on transferability. This approach assesses how well pre-trained models capture specific linguistic features through diagnostic tasks. The slide highlights this methodology as a key result in understanding the capabilities of computational language models.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing evaluates the layer-wise performance of contextual representations to determine how well they encode specific linguistic knowledge. This approach, highlighted by Liu et al. (2019), investigates the transferability of these representations across different layers within a model. The analysis reveals which network depths contain the most relevant information for particular linguistic tasks.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 29,
+      "title": "Linguistic probing",
+      "summary": "Structural probing investigates whether syntactic trees can be recovered from the geometry of word representations by mapping tree distance to vector space distance and tree depth to vector length. This approach tests if models capture deep structural properties rather than relying on superficial local cues, such as correctly identifying that \"the key\" (singular) governs the verb \"was\" despite the intervening plural noun \"lockers.\" Similarly, in sentences with relative clauses like \"firemen who the pianist sees,\" the model must retrieve the head noun's plurality to select the correct verb form, demonstrating…",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Linguistic probing",
+      "summary": "Structural probing investigates whether neural network representations encode hierarchical syntactic trees by testing if vector distances and lengths correlate with syntactic distance and depth. Since raw vectors contain mixed semantic and knowledge information that obscures syntax, a linear transformation is learned on annotated trees to isolate these structural signals. Under this transformation, the hypothesis posits that vector distance reflects tree distance while vector length encodes syntactic depth, allowing the reconstruction of dependency structures for new sentences.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 31,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing, specifically the structural probe, is a technique used in computational linguistics to analyze internal representations within models. This slide introduces the concept as part of a broader series on evaluating model capabilities, crediting John Hewitt for the associated imagery. As no specific definitions or examples were provided in the aligned transcript, the focus remains on identifying this method as a key tool for investigating how linguistic structures are encoded.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 32,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing, specifically the structural probe, is a technique used in computational linguistics to analyze internal representations within models. This slide introduces the concept as part of a broader series on evaluating model capabilities, crediting John Hewitt for associated imagery. As no specific definitions or examples were provided in the aligned transcript, the focus remains on identifying this method as a key tool for investigating how linguistic structures are encoded.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 33,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing, specifically the structural probe, is a technique used in computational linguistics to analyze internal representations within models. This slide introduces the concept and attributes the associated imagery to John Hewitt, serving as a foundational reference point for examining how linguistic structures are encoded.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 34,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing, specifically the structural probe, is a technique used in computational linguistics to analyze internal representations within models. This slide introduces the concept and attributes the associated imagery to John Hewitt, serving as a section header for further discussion on how linguistic structures are extracted or evaluated from neural network embeddings.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 35,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing, specifically the structural probe, is a method used in computational linguistics to analyze internal representations within models. This slide introduces the concept as part of a broader series on evaluating model capabilities, crediting John Hewitt for associated imagery. As no specific definitions, examples, or rationales were provided in the aligned transcript or slide text beyond the title and attribution, the note serves solely to identify this topic as a key area of investigation into how models encode linguistic structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 36,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing involves using structural probes to analyze the internal representations of computational models. This specific slide introduces the concept of structural probing as a method within computational linguistics, crediting John Hewitt for the associated imagery. As no further transcript details were provided for this section, the note focuses solely on the introduction of structural probes as a key technique for investigating linguistic structures in machine learning systems.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 37,
+      "title": "Linguistic probing",
+      "summary": "Linguistic probing provides evidence that neural representations, particularly in transformer architectures like BERT, encode linguistic and structural information such as syntactic trees. While this offers insight into where specific structures are encoded within a network, interpreting results remains challenging because the supervised classifiers used are powerful learners. Consequently, it is difficult to determine whether successful classification reflects the model's inherent representation or merely the classifier's ability to extract patterns from the input data.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 38,
+      "title": "Adversarial analysis",
+      "summary": "Adversarial analysis provides an indirect assessment of a system's linguistic capabilities by testing its robustness against minimal text modifications. While a model may correctly answer a question based on a standard passage, adding a single adversarial sentence containing superficial cues can mislead it into selecting an incorrect answer. This failure suggests the system relies on shallow pattern matching rather than performing a proper linguistic analysis of the entire context, though such vulnerabilities have diminished in modern large language models.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 39,
+      "title": "Analysis of attention",
+      "summary": "Analyzing transformer self-attention reveals that specific heads often specialize in distinct syntactic relations, such as direct objects attending to verbs (86% accuracy) or modifiers linking to their heads. This interpretability allows researchers to quantify how frequently the most-attended-to word is linguistically relevant by comparing attention patterns against annotated corpora. Furthermore, evidence shows that separate heads capture coreference, with mentions like pronouns attending to their antecedents, confirming that linguistic structure is embedded within these mechanisms.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": true
+      }
+    },
+    {
+      "slide": 40,
+      "title": "Analysis of attention",
+      "summary": "This section introduces the analysis of attention mechanisms, specifically referencing Clark et al. (2019) and their study \"What does BERT look at?\" to investigate how transformer models like BERT allocate focus across input tokens. The citation serves as a foundational reference for understanding interpretability methods that visualize or quantify which parts of a sentence influence the model's predictions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 41,
+      "title": "Analysis of attention",
+      "summary": "This section introduces the analysis of attention mechanisms, specifically referencing Clark et al. (2019) and their study \"What does BERT look at?\" to investigate how transformer models like BERT allocate focus across input tokens. The slide serves as a transition to examining empirical findings on which parts of a sentence the model attends to during processing, highlighting the importance of interpreting attention weights to understand model behavior.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 42,
+      "title": "Analysis of attention",
+      "summary": "This section introduces the analysis of attention mechanisms, specifically referencing Clark et al. (2019) and their study \"What does BERT look at?\" to investigate how transformer models like BERT allocate focus across input tokens. The citation serves as a foundational reference for understanding interpretability methods that visualize or quantify which parts of an input sequence influence the model's internal representations and predictions.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 43,
+      "title": "Formal and functional competence",
+      "summary": "Formal linguistic competence encompasses the rules and regularities of a language, including grammar, vocabulary, and constructions, whereas functional linguistic competence involves using language in the world through reasoning, world knowledge, situation tracking, and pragmatics. These competencies rely on distinct neural networks in the human brain, allowing them to dissociate; for instance, individuals may exhibit aphasia with intact reasoning or fluent speech accompanied by impaired thought.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 44,
+      "title": "Formal and functional competence",
+      "summary": "Large language models exhibit near-human formal competence in grammatical agreement, hierarchical structure, and constructions. However, their functional competence remains inconsistent; while they possess broad world knowledge, they struggle with reliable reasoning, situation tracking, and pragmatics. Consequently, mastery of linguistic form does not imply mastery of actual language use.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 45,
+      "title": "The role of linguistics",
+      "summary": "Current NLP researchers sometimes claim their systems achieve human-analogous natural language understanding, yet evidence suggests this \"understanding\" relies on detecting statistical correlations rather than genuine comprehension. Adversarial analysis highlights this limitation by exposing how models fail when faced with inputs that disrupt these statistical patterns. This raises a fundamental question: can models truly understand language based solely on the data they are trained on?",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 46,
+      "title": "The octopus thought experiment",
+      "summary": "The octopus thought experiment, referenced from Bender and Koller's 2020 paper \"Climbing towards NLU,\" serves as a critical illustration in Computational Linguistics regarding the limitations of current language models. This concept challenges the assumption that statistical pattern matching equates to genuine understanding or semantic grounding, suggesting that systems may mimic linguistic competence without possessing true cognitive depth.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 47,
+      "title": "The octopus thought experiment",
+      "summary": "The octopus thought experiment, referenced from Bender and Koller's 2020 paper \"Climbing towards NLU,\" serves as a critical illustration in Computational Linguistics regarding the limitations of current language models. This concept challenges the assumption that statistical pattern matching equates to genuine understanding, suggesting that systems may appear intelligent without possessing true semantic comprehension or world knowledge.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 48,
+      "title": "The octopus thought experiment",
+      "summary": "The octopus thought experiment, introduced by Bender and Koller in their 2020 paper \"Climbing towards NLU,\" serves as a critical analogy to distinguish between statistical pattern matching and genuine language understanding. It illustrates how systems can produce fluent, contextually appropriate outputs without possessing any internal comprehension of the meaning behind those words, thereby challenging assumptions about current Natural Language Processing capabilities.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 49,
+      "title": "The octopus thought experiment",
+      "summary": "The octopus thought experiment, introduced by Bender and Koller in their 2020 paper \"Climbing towards NLU,\" serves as a critical analogy to distinguish between statistical pattern matching and genuine language understanding. It illustrates how an entity might successfully manipulate linguistic symbols based on surface-level correlations without possessing any internal semantic comprehension or world knowledge. This concept challenges the assumption that high performance in natural language tasks necessarily implies true Natural Language Understanding (NLU).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 50,
+      "title": "The octopus thought experiment",
+      "summary": "The octopus thought experiment, referenced from Bender and Koller's 2020 paper \"Climbing towards NLU,\" serves as a critical illustration in Computational Linguistics regarding the distinction between statistical pattern matching and genuine language understanding. This concept challenges the assumption that high performance on linguistic tasks equates to semantic comprehension, suggesting instead that systems may operate like an octopus mimicking human behavior without internalizing meaning.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 51,
+      "title": "The octopus thought experiment",
+      "summary": "The octopus thought experiment illustrates that while humans (A and B) retrieve meaning by hypothesizing and testing communicative intents expressed through linguistic form, an octopus can only learn the form itself. Because the octopus lacks any mechanism to access or learn the underlying meaning, it cannot retrieve the communicative intent. Consequently, mastering the linguistic structure alone is insufficient for genuine understanding without grasping the intent behind the words.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 52,
+      "title": "The debate revisited",
+      "summary": "The debate on language models revisits the tension between form and meaning: models are trained solely on linguistic form without an inherent commitment to truth, making hallucination a predictable failure mode. While fluent output often causes observers to over-attribute understanding, capabilities like coding and translation suggest that form encodes significant semantic content through distributional semantics, exceeding expectations based on surface structure alone.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 53,
+      "title": "The role of linguistics",
+      "summary": "Linguistics analyzes the relationship between linguistic form, meaning, and communicative intent, offering theories that can constrain neural networks to produce sensible outputs. More critically, its primary role is to reflect on the prerequisites for genuine language understanding by providing a top-down perspective. This involves identifying dataset limitations and evaluating whether tasks truly capture an understanding of communicative intent rather than just surface patterns.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

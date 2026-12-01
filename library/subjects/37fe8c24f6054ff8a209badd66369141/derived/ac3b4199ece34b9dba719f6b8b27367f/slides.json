@@ -1,0 +1,478 @@
+{
+  "metadata": {
+    "source_file": "Lecture_08_Syntactic_parsing_12_Nov_Slides.pdf",
+    "created_at": "2026-11-25T17:09:22.772659+00:00",
+    "slide_count": 52,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Natural Language Processing:",
+      "content": "Natural Language Processing: Syntactic Parsing H02B1A Miryam de Lhoneux Department of Computer Science KU Leuven",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "content": "Introduction Outline Introduction Transition-based dependency parsing Graph-based dependency parsing Neural dependency parsing models Constituency parsing Summary 1 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Introduction",
+      "content": "Introduction Introduction I love syntax root nsubj obj A dependency tree love I syntax nsubj obj Alternative illustration Syntactic analysis Analysis of the structure of the sentence. 2 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Introduction",
+      "content": "Introduction Introduction S NP I VP V love NP syntax A constituency tree Syntactic analysis Analysis of the structure of the sentence. 2 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Introduction",
+      "content": "Introduction Dependency vs Constituency representations Dependency Constituency I love syntax nsubj obj S NP I VP V love NP syntax Currently used more Historical importance Word order ﬂexibility More expressive Universal Dependencies (de Marneﬀe et al., 2021) Many original datasets, e.g. the Penn Treebank (PTB, Marcus et al. (1993)) 3 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Introduction",
+      "content": "Introduction Universal Dependencies UD v2.8: 114 languages Latest release (v2.18): 193 languages. 4 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Introduction",
+      "content": "Introduction Universal Dependencies A cat chases rats and mice det nsubj dobj cc conj En katt jagar råttor och möss DT SS CJ OO CJ En kat jager rotter og mus subj nobj dobj coord conj Dependency trees of sentences in English, Swedish and Danish in their original annotation scheme. UD: let’s annotate the same things the same way! 4 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Introduction",
+      "content": "Introduction Why is it useful? Question answering example 5 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Introduction",
+      "content": "Introduction Why is it useful? Who developed the algorithm for the black hole image nsubj root det obj case det compound compound obl Useful information for QA: who did what to whom: • The subject of the verb developed (nsubj →Who)) • Its object (obj →algorithm)) • The noun phrase (the black hole image) • This noun phrase modiﬁes the algorithm • black hole is a compound. 6 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Outline Introduction Transition-based dependency parsing Graph-based dependency parsing Neural dependency parsing models Constituency parsing Summary 7 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing LEFT−ARC RIGHT−ARC SHIFT Transitions: S1 S0 b Configuration: BUFFER STACK S0 S1 b S0 S1 b Arc-hybrid (Kuhlmann et al., 2011) note: diﬀerent from arc-standard described in the textbook 8 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing INITIAL CONFIGURATION Drive your friend home **root** [ ] [Drive your friend home **root**] LEFT−ARC RIGHT−ARC SHIFT Assume we know the gold tree for the sentence: what sequence of transitions can be used to construct it? (The oracle) 9 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing SHIFT Drive your friend home **root** [ Drive ] [your friend home **root**] LEFT−ARC RIGHT−ARC SHIFT 9 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing SHIFT Drive your friend home **root** [ Drive your ] [friend home **root**] LEFT−ARC RIGHT−ARC SHIFT 9 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing LEFT-ARC Drive your friend home **root** [ Drive ] [friend home **root**] LEFT−ARC RIGHT−ARC SHIFT 9 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing SHIFT Drive your friend home **root** [ Drive friend] [home **root**] LEFT−ARC RIGHT−ARC SHIFT 9 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing RIGHT-ARC Drive your friend home **root** [ Drive ] [home **root**] LEFT−ARC RIGHT−ARC SHIFT 9 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing SHIFT Drive your friend home **root** [ Drive home] [**root**] LEFT−ARC RIGHT−ARC SHIFT 9 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing RIGHT-ARC Drive your friend home **root** [ Drive ] [**root**] LEFT−ARC RIGHT−ARC SHIFT 9 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing LEFT-ARC Drive your friend home **root** [ ] [**root**] LEFT−ARC RIGHT−ARC SHIFT 9 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing TERMINAL CONFIGURATION Drive your friend home **root** [ ] [**root**] LEFT−ARC RIGHT−ARC SHIFT 9 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Transition-based dependency parsing",
+      "content": "Transition-based dependency parsing Transition-based parsing • In practice we want to parse a sentence for which we do not have the gold tree • Given features representing the conﬁguration (e.g. words and POS tags of S1, S0, b) • A classiﬁer predicts which action to take next • The classiﬁer is trained using a treebank: a collection of sentences with dependency annotation • Given a gold tree for a sentence, the oracle determines the correct sequence of transitions 10 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Graph-based dependency parsing",
+      "content": "Graph-based dependency parsing Outline Introduction Transition-based dependency parsing Graph-based dependency parsing Neural dependency parsing models Constituency parsing Summary 11 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Graph-based dependency parsing",
+      "content": "Graph-based dependency parsing Graph-based parsing • Score trees, not actions • Factorize score into subtrees 12 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Graph-based dependency parsing",
+      "content": "Graph-based dependency parsing d ↓h → root I love syntax root I 0.1 0.7 0.2 love 0.8 0.1 0.1 syntax 0.1 0.3 0.6 I love syntax Picking the highest scoring head for each word 13 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Graph-based dependency parsing",
+      "content": "Graph-based dependency parsing • Not as easy as picking the highest scoring head for each word • Maximum Spanning Tree (MST) algorithm: ﬁnd the highest scoring tree (McDonald et al., 2005) • Using dynamic programming 14 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Graph-based dependency parsing",
+      "content": "Graph-based dependency parsing Maximum Spanning Tree root love I syntax 0.8 0.1 0.1 0.1 0.7 0.6 0.1 0.3 0.2 See the textbook and the lab. 15 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Neural dependency parsing models",
+      "content": "Neural dependency parsing models Outline Introduction Transition-based dependency parsing Graph-based dependency parsing Neural dependency parsing models Constituency parsing Summary 16 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "Neural dependency parsing models",
+      "content": "Neural dependency parsing models Parsing with LSTMs Visual representation of an LSTM 17 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Neural dependency parsing models",
+      "content": "Neural dependency parsing models Parsing with LSTMs Visualization of a BiLSTM (Huang et al., 2021) BiLSTM Run LSTMs forward and backward through the sequence and combine the hidden nodes (here by element-wise summation, alternative: concatenation). 18 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Neural dependency parsing models",
+      "content": "Neural dependency parsing models LSTM f LSTM b LSTM f LSTM b LSTM f LSTM b concat concat concat concat LSTM f LSTM b MLP concat LSTM f LSTM b X X Vthe Vfox Vjumped Vroot X Vbrown X the X brown fox jumped root (score(LEFT−ARC),score(RIGHT−ARC),score(SHIFT),score(SWAP)) Transition-based BiLSTM architecture (Kiperwasser and Goldberg, 2016). 19 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Neural dependency parsing models",
+      "content": "Neural dependency parsing models root the brown fox jumped root the 0.1 0.1 0.7 0.1 brown 0.1 0.1 0.6 0.1 fox 0.1 0.3 0.1 0.5 jumped 0.7 0.1 0.1 0.1 concat concat concat concat concat LSTM f LSTM b LSTM f LSTM b LSTM f LSTM b LSTM f LSTM b LSTM f LSTM b MLP MLP MLP MLP MLP MLP MLP MLP MLP MLP X X Vthe Vfox Vjumped Vroot X Vbrown X the X brown fox jumped root Graph-based BiLSTM architecture (Kiperwasser and Goldberg, 2016). 19 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Neural dependency parsing models",
+      "content": "Neural dependency parsing models root the brown fox jumped root the 0.1 0.1 0.7 0.1 brown 0.1 0.1 0.6 0.1 fox 0.1 0.3 0.1 0.5 jumped 0.7 0.1 0.1 0.1 MLP MLP MLP MLP MLP MLP MLP MLP MLP MLP X X Vthe Vfox Vjumped Vroot X Vbrown X the X brown fox jumped root Transformer Graph-based transformer architecture. 19 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "Neural dependency parsing models",
+      "content": "Neural dependency parsing models Transition-based vs Graph-based Transition-based • Greedy search • Faster Graph-based • Exact search • More accurate In the neural era, the diﬀerences between the two paradigms in terms of accuracy decreased (Kulmizev et al., 2019). 20 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "Neural dependency parsing models",
+      "content": "Neural dependency parsing models Recurrent vs recursive NNs The largest city in Minnesota Recursive The largest city in Minnesota Recurrent 21 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "Neural dependency parsing models",
+      "content": "Neural dependency parsing models Recursive NN for Transition-based parsing the largest city left-arc left-arc nmod det Recursive composition function (Dyer et al., 2015): c(h, d, r) = tanh(W [h; d; r] + b)W [city, largest, left −nmod] hi = c(hi−1, d, r)W [city, largest, left −nmod] city1 = c(city0, largest, left −nmod) city2 = c(city1, the, left −det) where h=head, d=dependent and r=relation Dyer et al. (2015) found this recursive composition function to improve parsing with a unidirectional LSTM. 22 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "Neural dependency parsing models",
+      "content": "Neural dependency parsing models Hierarchical inductive bias Hierarchical inductive bias • de Lhoneux et al. (2019) found this recursive composition function to have limited added value in a BiLSTM parser. • Necessity or usefulness of a hierarchical inductive bias is an open question • Not just relevant to syntactic parsers but also LMs • Actively researched in the LSTM era: Recursive NNs are a straightforward variant of RNNs • Hierarchical variants of transformers are less straightforward • Recent eﬃcient solution: Nandi et al. (2025) 23 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing Outline Introduction Transition-based dependency parsing Graph-based dependency parsing Neural dependency parsing models Constituency parsing Summary 24 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing Constituency parsing S NP I VP V love NP syntax 25 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing Context-Free Grammar (CFG) S NP She VP VP V eats NP Det a N ﬁsh PP P with NP Det a N fork S →NP VP VP →VP PP VP →V NP VP →eats PP →P NP NP →Det N NP →She V →eats P →with N →ﬁsh N →fork Det →a A context-free grammar is a set of rules which describes how these trees are formed. 26 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 41,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing CFG • Words in the lexicon form the set of terminals • Symbols representing phrases form the set of non-terminals • S is the start symbol S →NP VP VP →VP PP VP →V NP VP →eats PP →P NP NP →Det N NP →She V →eats P →with N →ﬁsh N →fork Det →a 27 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 42,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing CFG Putting it together G = ⟨T, N, S, R⟩ • T is a set of terminals (lexicon, i.e. words with grammatical category) • N is a set of non-terminals • S is a start symbol (one of the non-terminals) • R is a set of rules of the form X →γ, where X is a non-terminal and γ is a sequence of one or more non-terminals, or a terminal 28 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 43,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing CKY NP S S S V,VP VP VP Det NP N P PP Det NP N She eats a ﬁsh with a fork Context-Free Grammar S →NP VP VP →VP PP VP →V NP VP →eats PP →P NP NP →Det N NP →She V →eats P →with N →ﬁsh N →fork Det →a 29 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 44,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing CKY NP S S S V,VP VP VP Det NP N P PP Det NP N She eats a ﬁsh with a fork S NP She VP VP V eats NP Det a N ﬁsh PP P with NP Det a N fork 29 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 45,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing Chomsky Normal Form Constraints • Only binary rules • No unit productions original grammar CNF VP →V NP PP VP →X PP X →V NP NP →N NP →ﬁsh N →ﬁsh 30 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 46,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing Probabilistic Context Free Grammars (PCFG) Probabilistic Context-Free Grammar 1 S →NP VP 0.5 VP →VP PP 0.4 VP →V NP 0.1 VP →eats 1 PP →P NP 0.8 NP →Det N 0.2 NP →She 1 V →eats 1 P →with 0.5 N →ﬁsh 0.5 N →fork 1 Det →a 31 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 47,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing PCFG Probabilities of a PCFG • are learned using MLE based on a treebank: P(R = A →B) = Count(A→B) Count(A) • can be used to compute the probability of a path in CKY: The probability of a subtree is deﬁned as the product of probabilities of rules used to form the subtree 32 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 48,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing Neural constituency parsing • Similarly to probabilistic POS tagging, these probabilities can be computed using extended features. • But nowadays, better replaced by features learned by a neural network. 33 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 49,
+      "title": "Constituency parsing",
+      "content": "Constituency parsing Neural constituency parser (Kitaev et al., 2019), ﬁg. from Jurafsky and Martin (2025). 34 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 50,
+      "title": "Summary",
+      "content": "Summary Outline Introduction Transition-based dependency parsing Graph-based dependency parsing Neural dependency parsing models Constituency parsing Summary 35 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 51,
+      "title": "Summary",
+      "content": "Summary Summary • Syntax: dependency and constituency • Dependency parsing algorithms: transition-based and graph-based • Models: Recurrent and recursive neural networks, transformers • Constituency parsing: CKY and (P)CFGs 36 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 52,
+      "title": "Summary",
+      "content": "Summary References Chris Dyer, Miguel Ballesteros, Wang Ling, Austin Matthews, and Noah A. Smith. 2015. Transition-based dependency parsing with stack long short-term memory. In Proceedings of ACL-IJCNLP. Ping Huang, Luexing Zheng, Ying Wang, and Huijuan Zhu. 2021. Sentiment analysis of chinese text based on cnn-bilstm serial hybrid model. 2021 10th International Conference on Computing and Pattern Recognition. Daniel Jurafsky and James H. Martin. 2025. Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition, with Language Models, 3rd edition. Online manuscript released August 24, 2025. Eliyahu Kiperwasser and Yoav Goldberg. 2016. Simple and Accurate Dependency Parsing Using Bidirectional LSTM Feature Representations. Transactions of the Association for Computational Linguistics, 4:313–327. Nikita Kitaev, Steven Cao, and Dan Klein. 2019. Multilingual constituency parsing with self-attention and pre-training. In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics. Marco Kuhlmann, Carlos Gómez-Rodríguez, and Giorgio Satta. 2011. Dynamic programming algorithms for transition-based dependency parsers. In Proceedings of the 49th Annual Meeting of the Association for Computational Linguistics: Human Language Technologies. Artur Kulmizev, Miryam de Lhoneux, Johannes Gontrum, Elena Fano, and Joakim Nivre. 2019. Deep contextualized word embeddings in transition-based and graph-based dependency parsing - a tale of two parsers revisited. In EMNLP-IJCNLP. Miryam de Lhoneux, Miguel Ballesteros, and Joakim Nivre. 2019. Recursive subtree composition in LSTM-based dependency parsing. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers). Mitchell P. Marcus, Beatrice Santorini, and Mary Ann Marcinkiewicz. 1993. Building a large annotated corpus of English: The Penn Treebank. Computational Linguistics, 19(2):313–330. Marie-Catherine de Marneﬀe, Christopher D. Manning, Joakim Nivre, and Daniel Zeman. 2021. Universal Dependencies. Computational Linguistics, 47(2):255–308. Ryan McDonald, Koby Crammer, and Fernando Pereira. 2005. Spanning Tree Methods for Discriminative Training of Dependency Parsers. Technical Report MS-CIS-05-11, University of Pennsylvania, Department of Computer and Information Science. Ananjan Nandi, Christopher D Manning, and Shikhar Murty. 2025. Sneaking syntax into transformer language models with tree regularization. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers). 37 NLP: Syntactic Parsing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}

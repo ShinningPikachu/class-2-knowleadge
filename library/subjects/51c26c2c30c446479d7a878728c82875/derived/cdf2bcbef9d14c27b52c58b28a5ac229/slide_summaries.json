@@ -1,0 +1,479 @@
+{
+  "metadata": {
+    "lecture_title": "Lecture 7: Large language models (17 Nov)",
+    "section_label": "Slide",
+    "completed": 52,
+    "total": 52,
+    "is_partial": false
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "faculty of arts",
+      "summary": "This lecture introduces the topic of large language models within the Faculty of Arts. It is the seventh session in the Computational Linguistics course, presented by Tim Van de Cruys on Tuesday, 17 November 2026. As an administrative title slide, it establishes the course context and date without providing substantive technical content or definitions for study.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 2,
+      "title": "Large language models",
+      "summary": "Large language models are primarily built on three transformer architectures: encoder-only (exemplified by BERT), decoder-only (exemplified by GPT), and encoder-decoder (the original design for machine translation). Despite these structural variations, current large language models are almost exclusively implemented as decoder-only transformers.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 3,
+      "title": "The decoder as a language model",
+      "summary": "The decoder functions as a language model by predicting the next token in a sequence based on preceding context. As illustrated, given the input \"I am television watching\" followed by special tokens like `<start>` and `[SEP]`, the model generates subsequent words such as \"am,\" \"television,\" or \"watching.\" This process demonstrates how the decoder leverages prior tokens to probabilistically construct coherent sentences, effectively modeling the statistical structure of language.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 4,
+      "title": "Decoder-only models",
+      "summary": "Decoder-only models unify understanding and generation within a single architecture by framing all natural language processing tasks as text-in, text-out problems. This approach provides a training signal at every position in a sequence, allowing the same objective to scale effectively with increased data and parameters. Despite these advantages, encoder-based models like BERT remain essential for specific applications such as classification and retrieval.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 5,
+      "title": "Scale",
+      "summary": "The fundamental architecture remains the 2018 transformer decoder; performance gains arise from massive scaling in parameters (millions to hundreds of billions), data (millions to trillions of tokens), and compute (single GPU to months on thousands-GPU clusters). This shift emphasizes that increased scale and post-training, rather than architectural innovation, drive modern capabilities.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 6,
+      "title": "A brief timeline",
+      "summary": "The evolution of large language models accelerated rapidly from GPT-1 (117M parameters) in 2018 to GPT-3 (175B) in 2020, followed by the public release of ChatGPT in November 2022, which reached 100 million users within two months. Since 2023, the landscape has diversified with major releases like GPT-4 and Llama, alongside a proliferation of model families from many labs. By 2024, this expansion included significant open-weight models such as Qwen and DeepSeek.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 7,
+      "title": "The current landscape",
+      "summary": "The current landscape of large language models divides into closed-weight and open-weight categories. Closed-weight models, such as OpenAI's GPT series, Anthropic's Claude, and Google's Gemini, are accessible only via APIs or applications. In contrast, open-weight models like Meta's Llama, Mistral AI's Mistral, Alibaba's Qwen, DeepSeek, Google's Gemma, and Ai2's OLMo can be downloaded and executed on local hardware.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 8,
+      "title": "Pretraining",
+      "summary": "The pretraining objective is the language modeling task of predicting the next token in a sequence, formalized as minimizing the negative log-likelihood loss $L(\\theta) = - \\sum_t \\log p_\\theta(w_t | w_1, \\dots, w_{t-1})$. This process involves a single pass over trillions of tokens to adjust billions of model weights using gradient descent.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 9,
+      "title": "Pretraining",
+      "summary": "Pretraining utilizes self-supervised next-token prediction, where the text itself provides labels, eliminating the need for manual annotation and enabling all digitized text to serve as training data. To accurately predict subsequent tokens, models implicitly acquire spelling, morphology, syntax, lexical and world knowledge, as well as style, register, and discourse structure.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 10,
+      "title": "Pretraining",
+      "summary": "Pretraining relies on a diverse mix of training data, including filtered web text from Common Crawl, books, news, scientific articles, Wikipedia, source code, and increasingly synthetic data generated by other models. The scale of this data has grown dramatically, with GPT-3 (2020) utilizing about 300 billion tokens while recent models exceed 10 trillion. Researchers often employ curated open datasets such as C4, The Pile, and FineWeb to support this massive-scale training process.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 11,
+      "title": "Pretraining",
+      "summary": "Pretraining relies on rigorous data curation starting with web crawls to gather raw text, which is inherently noisy due to boilerplate, spam, and machine-generated content. This data undergoes filtering for language identification, quality scoring, and the removal of toxic or personal information, alongside deduplication to prevent model memorization of repeated documents. Finally, the specific weighting of the data mix across languages, code, and domains critically shapes the resulting model's behavior.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 12,
+      "title": "Pretraining",
+      "summary": "Pretraining raises critical ethical and legal concerns regarding consent, copyright, and data contamination. Since authors often did not consent to their texts being used, opt-out mechanisms unfairly shift the burden onto creators, fueling ongoing lawsuits against AI companies. Additionally, models may memorize and reproduce training passages or suffer from benchmark contamination when test sets appear in training data. While closed models lack documented training data, regulations like the EU AI Act now mandate transparency about these datasets.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 13,
+      "title": "Tokenization in LLMs",
+      "summary": "Large Language Models process text as subword tokens rather than individual letters, utilizing vocabularies ranging from 32,000 to 256,000 entries. Because the model perceives words like \"strawberry\" as opaque IDs, it must indirectly infer character-level structures such as spelling or rhyme from training data. This abstraction causes numbers to be split into arbitrary chunks (e.g., \"12345\" becoming \"123\" and \"45\"), a limitation that underlies several well-known LLM failures.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 14,
+      "title": "Tokenization in LLMs",
+      "summary": "Tokenization in Large Language Models creates multilingual inequality because Byte Pair Encoding (BPE) merges are learned from training corpora dominated by English. While English is tokenized efficiently with roughly one token per common word, other languages often require several times more tokens, and some scripts assign multiple tokens to a single character. This inefficiency results in higher API costs, shorter effective context windows, and slower generation speeds for non-English content.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 15,
+      "title": "Scaling laws",
+      "summary": "Scaling laws describe the predictable improvement of model loss as compute, parameters, or data increase, following a power law relationship where loss is proportional to compute raised to a negative exponent. This regularity allows researchers to train small models, fit the resulting curve, and extrapolate performance for larger scales. The Chinchilla study (2022) further refines this by demonstrating that data should grow proportionally with parameters, revealing that early large language models were often undertrained relative to their size.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 16,
+      "title": "Emergent abilities",
+      "summary": "Emergent abilities describe phenomena where model loss decreases smoothly, yet specific capabilities appear suddenly rather than gradually. These abilities manifest as near-chance performance in small models followed by a sharp jump beyond a certain scale threshold. Key examples include multi-step arithmetic, following instructions, and translating between language pairs never explicitly trained together, as identified by Wei et al. (2022).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 17,
+      "title": "Emergent abilities",
+      "summary": "Schaeffer et al. (2023) argue that sharp jumps in model performance, often cited as emergent abilities, may be artifacts of discontinuous metrics like exact-match accuracy on 5-digit sums, which are all-or-nothing. While underlying per-token probabilities improve smoothly and smooth metrics cause most apparent emergence to disappear, the debate remains unsettled because some abilities still appear abrupt. Consequently, whether a capability represents a qualitative leap often depends fundamentally on how it is measured.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 18,
+      "title": "Finetuning vs n-shot learning",
+      "summary": "While the standard approach to NLP involves pre-training on language modeling followed by finetuning on labeled data, large language models can now learn from few examples or perform tasks without any labeled data. This capability is categorized as n-shot learning: few-shot learning provides a small set of examples, one-shot learning offers a single example, and zero-shot learning supplies no examples at all, relying solely on a task description.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 19,
+      "title": "Few shot learning",
+      "summary": "Few-shot learning is a machine learning paradigm where models are trained to perform tasks using only a small number of labeled examples. This approach contrasts with traditional supervised learning by enabling generalization from limited data, often leveraging pre-trained representations to adapt quickly to new scenarios. The concept is central to modern computational linguistics and is frequently illustrated using resources from platforms like Hugging Face.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 20,
+      "title": "One shot learning",
+      "summary": "One-shot learning is a machine learning paradigm where a model must generalize to new tasks or classes after observing only a single example. This approach addresses scenarios with extremely limited training data, requiring the system to leverage prior knowledge or meta-learning strategies to perform effectively without extensive retraining. The concept is particularly relevant in computational linguistics for handling rare words or novel semantic categories where large labeled datasets are unavailable.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 21,
+      "title": "Zero shot learning",
+      "summary": "Zero-shot learning is a machine learning approach where models perform tasks on unseen classes without specific training examples for those categories. This slide introduces the concept within computational linguistics, noting that illustrative images are sourced from Hugging Face. As no specific definitions, mechanisms, or examples were provided in the aligned transcript, the note reflects only the topic title and source attribution visible on the slide.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 22,
+      "title": "In-context learning",
+      "summary": "In-context learning enables a model to perform tasks by analyzing examples provided directly within the prompt, without requiring any parameter updates or changes to the model itself. This capability emerges only in large-scale language models and does not exist in smaller ones, despite the fact that these models were originally trained solely to predict the next token.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 23,
+      "title": "In-context learning",
+      "summary": "In-context learning may function by having demonstrations locate a task already acquired during pretraining rather than teaching a new one, as suggested by Min et al. (2022). Evidence for this includes findings that replacing demonstration labels with random ones often barely hurts performance, indicating that the format, domain, and label space of examples matter most. Consequently, the precise mechanism remains an active research question in computational linguistics.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 24,
+      "title": "Prompt engineering",
+      "summary": "Prompt engineering serves as the title for this section of the Computational Linguistics lecture series, indicating a focus on techniques for designing effective inputs for language models. As no specific definitions, examples, or methodological details were provided in the aligned transcript or slide text beyond the heading and attribution to cohere.ai, no further technical elaboration can be included without inventing information.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 25,
+      "title": "Prompt engineering",
+      "summary": "This section introduces prompt engineering as a core topic within the Computational Linguistics course, presented by Tim Van de Cruys. As an introductory title slide, it establishes the subject matter without providing specific definitions, techniques, or examples in the available source material. The content serves to mark the transition to this module, with visual support credited to cohere.ai.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 26,
+      "title": "Prompt engineering",
+      "summary": "Prompt engineering is the practice of designing and refining input instructions to guide large language models toward generating desired outputs. This concept serves as a foundational technique in computational linguistics for optimizing model performance without altering underlying parameters. As indicated by the slide's attribution, visual examples illustrating these techniques are often sourced from platforms like cohere.ai.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 27,
+      "title": "Prompt engineering",
+      "summary": "This section introduces prompt engineering as a core topic within the Computational Linguistics course. The slide serves as a title page for this module, indicating it is lecture 24 of 48 and crediting image sources to cohere.ai. No specific definitions, techniques, or examples regarding prompt engineering are provided in the available source material for this particular slide.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 28,
+      "title": "Prompt engineering",
+      "summary": "This section introduces prompt engineering within the context of a Computational Linguistics course, noting that it is slide 24 of 48. The material credits cohere.ai for its imagery and provides contact information for the instructor, Tim Van De Cruys at KU Leuven. As no specific definitions, techniques, or examples regarding prompt engineering are provided in the aligned sources, this entry serves solely as a title page identifying the topic and course logistics.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 29,
+      "title": "Retrieval-augmented generation (RAG)",
+      "summary": "Retrieval-augmented generation (RAG) addresses the limitation that language models only possess knowledge from their training data by combining a retriever with a generator. This architecture embeds documents into a vector index and queries them with an embedded question to retrieve the top-k nearest neighbor passages, which are then provided to the LLM alongside the original query to generate an answer. Proposed by Lewis et al. (2020), this approach enables models to perform knowledge-intensive NLP tasks using external information rather than relying solely on internal parameters.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 30,
+      "title": "Retrieval-augmented generation",
+      "summary": "Retrieval-augmented generation (RAG) enhances model responses by embedding document passages with a sentence encoder and retrieving relevant context via cosine similarity, which is then included in the prompt alongside an instruction to answer using only that provided information. This approach ensures the model accesses only specific retrieved passages rather than the entire collection, allowing knowledge updates to occur simply by modifying the index without retraining the underlying model.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 31,
+      "title": "From base model to assistant",
+      "summary": "Pretraining produces a base model that functions by continuing documents rather than answering questions directly. When prompted with \"What is the capital of France?\", a base model typically generates similar queries like \"What is the capital of Germany?\" instead of providing an answer. In contrast, an assistant model responds correctly with \"The capital of France is Paris.\" Transforming a base model into this helpful assistant behavior requires an additional post-training phase.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 32,
+      "title": "From base model to assistant",
+      "summary": "Transforming a base model into an assistant involves a three-stage pipeline: pretraining via next-token prediction on trillions of tokens, supervised finetuning on instruction data, and preference tuning using RLHF or DPO with human judgements. While pretraining consumes the vast majority of computational cost, the final two steps are responsible for almost all assistant-like behavior. This specific recipe, detailed by Ouyang et al. (2022), underpins models like ChatGPT (InstructGPT).",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 33,
+      "title": "ChatGPT",
+      "summary": "This section introduces ChatGPT within the context of a Computational Linguistics course, directing students to the official OpenAI blog post for detailed information. As no specific technical definitions, examples, or clarifications were provided in the aligned transcript or slide text beyond the title and reference link, the material serves primarily as an administrative pointer to external resources regarding the model's capabilities and release details.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 34,
+      "title": "Supervised finetuning",
+      "summary": "Supervised finetuning, also known as instruction tuning (e.g., InstructGPT), aims to teach models conversational and instruction-following behaviors rather than adding new knowledge. This process utilizes training data consisting of (instruction, response) pairs created by human annotators or generated by other large language models. Remarkably, strong performance can be achieved with surprisingly little data, often requiring only about 10,000 samples to effectively align the model's output with desired interaction patterns.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 35,
+      "title": "Supervised finetuning",
+      "summary": "Supervised finetuning adapts a model to act as an assistant by performing ordinary next-token training exclusively on response tokens within instruction-response pairs. For example, given the instruction to explain why the sky is blue, the model learns to generate the specific scientific explanation and then stop. This process trains the model to recognize the assistant format: answering the provided question directly without continuing beyond the intended response.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 36,
+      "title": "Alignment",
+      "summary": "Alignment is an optional step following supervised finetuning that aims to improve a model's quality, trustworthiness, and safety. By steering models to follow human preference data, this process specifically reduces issues such as toxicity, hallucination, and unnecessary chattiness.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 37,
+      "title": "Alignment",
+      "summary": "Alignment via Reinforcement Learning from Human Feedback (RLHF) begins by collecting comparisons where annotators rank multiple model responses to the same prompt from best to worst. These rankings train a reward model, an LLM that maps a prompt-response pair to a score, specifically optimized to prefer the responses humans favored. This process, described by Ouyang et al. (2022), enables language models to better follow instructions by learning human preferences.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 38,
+      "title": "Alignment",
+      "summary": "Alignment via RLHF involves optimizing the LLM policy against a reward model using Proximal Policy Optimization (PPO), where weights are adjusted to increase the likelihood of high-reward responses. A penalty term constrains the model to remain close to the Supervised Fine-Tuning (SFT) baseline, preventing \"reward hacking\" where the model exploits degenerate strategies to maximize scores. This process relies on complex infrastructure, including a separate reward model and an inherently unstable reinforcement learning loop.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 39,
+      "title": "Alignment",
+      "summary": "Direct Preference Optimization (DPO), introduced by Rafailov et al. (2023), serves as a lightweight alternative to Reinforcement Learning from Human Feedback (RLHF). Unlike RLHF, DPO eliminates the need for a separate reward model and avoids complex reinforcement learning loops. Instead, it directly optimizes the model's parameters to favor preferred outputs, streamlining the alignment process while maintaining effectiveness.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 40,
+      "title": "Alignment",
+      "summary": "Alignment training utilizes paired examples where a model learns to prefer specific, actionable responses over vague ones. In the provided egg-boiling example, the \"chosen\" response is favored because it offers precise cooking times for soft, medium, and hard eggs along with cooling instructions, whereas the \"rejected\" response is deemed inferior due to its ambiguity and lack of direct guidance. This contrast illustrates how alignment data shapes models to deliver helpful, concrete answers rather than non-committal statements.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 41,
+      "title": "Alignment",
+      "summary": "Alignment targets three often conflicting goals: being helpful by fulfilling user requests, harmless by refusing dangerous or toxic inputs, and honest by avoiding fabrication while expressing uncertainty. Maximizing one goal can undermine the others, such as when being maximally harmless leads to refusing all requests, whereas being maximally helpful might ignore safety constraints. Consequently, alignment encodes normative choices made by companies regarding how to balance these competing priorities in language assistants.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 42,
+      "title": "Annotation work",
+      "summary": "Annotation work in Reinforcement Learning from Human Feedback (RLHF) involves human labor to rate, rank, and rewrite model outputs. This work is frequently outsourced to low-paid annotators who face prolonged exposure to toxic and traumatic material during safety labeling. Crucially, these annotators' judgments directly determine which languages and social norms the resulting AI models learn to reward.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 43,
+      "title": "Post-training",
+      "summary": "Post-training continues to evolve, particularly with reasoning models developed between 2024 and 2025 that utilize reinforcement learning on tasks with verifiable answers, such as mathematics and code. These models are trained to generate an extended chain of reasoning before providing a final answer. Despite these advancements in reasoning capabilities, the standard recipe for creating assistant models remains the combination of pretraining, supervised fine-tuning (SFT), and preference tuning.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 44,
+      "title": "Decoding",
+      "summary": "Decoding converts a model's probability distribution over the next token into actual text by iteratively selecting a token, appending it to the context, and repeating. The specific rule for this selection is the decoding strategy; for instance, greedy decoding deterministically picks the most probable token but often results in repetitive output. Consequently, applying different decoding strategies to the same model can produce significantly different generated text.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 45,
+      "title": "Decoding",
+      "summary": "Decoding can involve sampling from the probability distribution rather than selecting the single most likely token. The temperature parameter $T$ rescales logits before applying softmax, where lower values ($T < 1$) sharpen the distribution for predictable text and higher values ($T > 1$) flatten it to increase diversity. As $T$ approaches zero, sampling converges to greedy decoding, which always selects the highest-probability token.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 46,
+      "title": "Decoding",
+      "summary": "Pure sampling risks selecting improbable tokens from the long tail of the probability distribution, leading to unreliable outputs. To mitigate this while preserving variability, Top-k sampling restricts selection to the k most probable tokens, whereas Top-p (nucleus) sampling draws from the smallest set of tokens whose cumulative probability exceeds a threshold p. Both methods effectively truncate the unreliable tail of the distribution to improve generation quality.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 47,
+      "title": "Decoding",
+      "summary": "Decoding variability means that identical prompts can yield different answers because each output is a sample from the model's probability distribution rather than a single deterministic result. For research reproducibility, it is essential to report decoding settings, use a temperature of zero or a fixed seed, and average results over multiple runs. Even with these controls, exact reproducibility cannot be guaranteed for API models due to external factors like serving infrastructure changes or silent model updates.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 48,
+      "title": "Efficiency",
+      "summary": "Efficiency in large language models is primarily constrained by inference costs, which persist throughout a model's lifetime unlike the one-time expense of training. Running a 70-billion parameter model at 16-bit precision requires approximately 140 GB of memory and multiple high-end GPUs, as every generated token necessitates a full pass through the entire network. These computational demands translate directly into significant financial costs, increased latency, and high energy consumption.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 49,
+      "title": "Efficiency",
+      "summary": "Efficiency techniques optimize large language models through four primary strategies. Quantization reduces storage by representing weights with fewer bits, shrinking a 70B model from 140 GB to 35 GB with minimal loss. Distillation trains a smaller student model to imitate a larger teacher, while specialized small models (1–10B parameters) leverage curated data for local, private execution. Finally, Mixture of Experts architectures maintain large capacity but activate only a subset of parameters per token to reduce computational load.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 50,
+      "title": "Energy and environment",
+      "summary": "Training frontier models requires months of computation across thousands of accelerators, consuming significant electricity, water for cooling, and hardware resources. While inference now dominates with billions of daily queries, the small cost per query masks a massive aggregate environmental footprint, especially as data-centre construction reshapes global electricity demand. Precise figures remain elusive due to limited corporate disclosure, though studies by Strubell et al. (2019) and Luccioni et al. (2023) highlight these critical impacts.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 51,
+      "title": "Open vs. closed",
+      "summary": "Large language models exist on a spectrum from closed to fully open. Closed models like GPT and Claude restrict access to an API while keeping weights, data, and training recipes secret. Models with downloadable weights, such as Llama and Mistral, are often inaccurately termed \"open source\" because their training data remains undisclosed and licenses may impose usage restrictions. In contrast, fully open models like OLMo and BLOOM provide complete transparency by releasing weights, code, training logs, and the underlying data.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    },
+    {
+      "slide": 52,
+      "title": "Open vs. closed",
+      "summary": "Open models are essential for rigorous research because they ensure reproducibility, as closed models may change behind an API and prevent experiment replication. Access to weights enables interpretability by allowing probes into internal representations, while known training data is required to verify claims about contamination and memorization. Furthermore, open weights facilitate adaptation for low-resource languages and specialized domains, and local processing of sensitive data enhances privacy.",
+      "sources": {
+        "slide": true,
+        "teacher_audio": false
+      }
+    }
+  ]
+}

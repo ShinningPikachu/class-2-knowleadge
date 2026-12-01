@@ -1,0 +1,92 @@
+[
+  {
+    "key": "SL1",
+    "title": "Scripting introduction",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/39a1b2e21dd541708bc04009cd6ce67a/files/29e5c897e2be41babb455bf78648395c/4ce03fd0e9a04e45978bb8e0a530429f_Slides.pdf",
+    "locator": "PDF pp. 13-14; printed 12-13: weighting and exam"
+  },
+  {
+    "key": "SL2",
+    "title": "Values, variables, strings and lists",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/39a1b2e21dd541708bc04009cd6ce67a/files/81fe0a1c913948c3afc462376f64a801/afe7fb9447de435ca3485ad7580ecd40_Slides.pdf",
+    "locator": "Types, sequences and mutability"
+  },
+  {
+    "key": "SL3",
+    "title": "Conditions and repetition",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/39a1b2e21dd541708bc04009cd6ce67a/files/2df7df7d175044778113742cf26c4a8f/e1b227105f524a1989ba1b1a4638c3f3_Slides.pdf",
+    "locator": "Branching and loops"
+  },
+  {
+    "key": "SL4",
+    "title": "Functions, dictionaries and tuples",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/39a1b2e21dd541708bc04009cd6ce67a/files/a3ecbbfd468c40d79716c30f4e36a39a/efb818fe88894231846e2d455e2a0f1b_Slides.pdf",
+    "locator": "Reusable code and mappings"
+  },
+  {
+    "key": "SL5",
+    "title": "Files, paths and modules",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/39a1b2e21dd541708bc04009cd6ce67a/files/f76bf3e5c30b4931a82a6dda9470a2b1/4ca3de8a9a6b42f9bb725693ce411bf1_Slides.pdf",
+    "locator": "PDF pp. 33-34; printed 29-30: project and grading"
+  },
+  {
+    "key": "SL6",
+    "title": "Object oriented programming",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/39a1b2e21dd541708bc04009cd6ce67a/files/41f74322dc734244af06ce4b0b36e9a2/854fe75a61b241feba154e9d57fc8923_Slides.pdf",
+    "locator": "Classes, methods and instances"
+  },
+  {
+    "key": "SL7",
+    "title": "Text processing and exceptions",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/39a1b2e21dd541708bc04009cd6ce67a/files/5c059c563c1b4facbc4d5a56746c09a0/f9f147ee165044638b0b10e3a362592b_Slides.pdf",
+    "locator": "Tokenization, normalization and error handling"
+  },
+  {
+    "key": "SL8",
+    "title": "Regular expressions",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/39a1b2e21dd541708bc04009cd6ce67a/files/4f037e92ed2a48d9b61c5211c93e1014/13411cd7b94a42d9a25e23d097c465bc_Slides.pdf",
+    "locator": "PDF pp. 30-31: submission, deadline and rubric"
+  },
+  {
+    "key": "CL1",
+    "title": "Computational Linguistics introduction",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/51c26c2c30c446479d7a878728c82875/files/6cd07e90459b48328a04f7366e5ba387/8eb7547c9a9940ce98a2417a74d2e10b_Slides.pdf",
+    "locator": "PDF p. 16; printed 14: no exam, final project"
+  },
+  {
+    "key": "CL2",
+    "title": "Probability and machine learning",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/51c26c2c30c446479d7a878728c82875/files/67ddb4de6bb24ad0a0c20cda96940cdc/5842ddadbf5844d4abe55f9bcbfb2fe6_Slides.pdf",
+    "locator": "Supervised learning and evaluation; follows lecture 1 continuation"
+  },
+  {
+    "key": "CL3",
+    "title": "Language models and word meaning",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/51c26c2c30c446479d7a878728c82875/files/d7e61f1ea17b4c2eac57033a26b82618/9c4453baa962437dbf2a53dc2fc45c47_Slides.pdf",
+    "locator": "Evaluation and language modeling; continued in the next folder"
+  },
+  {
+    "key": "CL3b",
+    "title": "Language models continued",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/51c26c2c30c446479d7a878728c82875/files/ad949709f0b940bcb55e2c6b04985969/7124d3cea471422cbe6aaa104039e62d_Slides.pdf",
+    "locator": "Embeddings and neural network basics"
+  },
+  {
+    "key": "CL4",
+    "title": "Neural sentence architectures",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/51c26c2c30c446479d7a878728c82875/files/3acecfd8040345278102abc1f790cab6/d1b7b799e5344979b67c42ae1db2e391_Slides.pdf",
+    "locator": "Recurrent networks, attention and transformers"
+  },
+  {
+    "key": "CL5",
+    "title": "Machine translation and project brief",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/51c26c2c30c446479d7a878728c82875/files/d85356b506dd44d78594f1bafc54fcf7/4b928430455e4d9a9eca6dce68ce4202_Slides.pdf",
+    "locator": "PDF pp. 63-65; printed 34-36: all project requirements"
+  },
+  {
+    "key": "CL7",
+    "title": "Large language models",
+    "path": "/Users/jinhenglin/Documents/work/class-2-knowleadge/library/subjects/51c26c2c30c446479d7a878728c82875/files/cdf2bcbef9d14c27b52c58b28a5ac229/b414cde6a0a44516b32607ff9f0fbb33_Slides.pdf",
+    "locator": "Pretraining, finetuning and in-context learning"
+  }
+]

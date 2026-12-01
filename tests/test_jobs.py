@@ -187,6 +187,20 @@ class JobManagerTest(unittest.TestCase):
         retry_event = self.manager.list_job_events(retry.id)[-1]
         self.assertTrue(retry_event.data["resumes_cleanup_checkpoints"])
 
+    def test_failed_notes_retry_reuses_transcription_and_note_checkpoints(self) -> None:
+        original = self._enqueue("Note recovery", PRIORITIES["Normal"])
+        run_directory = self.root / "runs" / "note-recovery"
+        run_directory.mkdir(parents=True)
+        self.manager._merge_job_result(original.id, {"run_dir": str(run_directory)})
+        self.manager._update_job(original.id, stage="notes", progress=85, message="Writing notes")
+        self.manager._finish_job(original.id, "failed", "Task failed", "placeholder note")
+
+        retry = self.manager.retry_failed_job(original.id)
+
+        self.assertEqual(retry.payload["resume_run_directory"], str(run_directory.resolve()))
+        self.assertTrue(self.manager.list_job_events(retry.id)[-1].data["resumes_run_checkpoints"])
+        self.assertEqual(self.manager.get_job(original.id).status, "failed")
+
     def test_failed_translation_and_slide_review_can_retry_with_the_same_saved_parameters(self) -> None:
         source_job = self._enqueue("Source lecture", PRIORITIES["Normal"])
         self.manager._claim_next_job()

@@ -1,0 +1,577 @@
+{
+  "metadata": {
+    "source_file": "Lecture_09_Lexical_and_compositional_semantics_19_Nov_Slides.pdf",
+    "created_at": "2026-11-25T16:23:15.716670+00:00",
+    "slide_count": 63,
+    "format": "pdf"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Natural Language Processing:",
+      "content": "Natural Language Processing: Lexical and compositional semantics H02B1A Miryam de Lhoneux Slides adapted from Nathan Schneider and colleagues Department of Computer Science KU Leuven",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 2,
+      "title": "Introduction",
+      "content": "Introduction Outline Introduction Lexical semantics WordNet Word sense disambiguation Word sense induction Compositional semantics PropBank and FrameNet Semantic Role Labelling Summary 1 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 3,
+      "title": "Introduction",
+      "content": "Introduction Introduction Semantics The study of meaning. 2 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 4,
+      "title": "Introduction",
+      "content": "Introduction Lexical semantics The meaning of individual words. Word senses 3 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 5,
+      "title": "Introduction",
+      "content": "Introduction Compositional semantics How word meanings combine to form the meaning of sentences. 4 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 6,
+      "title": "Introduction",
+      "content": "Introduction Use case Consider the case of building a question answering system. 5 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 7,
+      "title": "Introduction",
+      "content": "Introduction Use case: semantics in QA Example Question: When was Barack Obama born? Text available: Barack Obama was born on August 4, 1961 This is easy: convert question into statement via syntactic rules 6 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 8,
+      "title": "Introduction",
+      "content": "Introduction Use case: semantics in QA Example Question: What plants are native to Scotland? Text available: A new chemical plant was opened in Scotland. What is hard? • Words may have diﬀerent meanings (senses) • We need to be able to disambiguate between them 7 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 9,
+      "title": "Introduction",
+      "content": "Introduction Use case: semantics in QA Example Question: Where did David Cameron go on vacation? Text available: David Cameron spent his holiday in Cornwall What is hard? • Words may have the same meaning (synonyms) • We need to be able to match them 8 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 10,
+      "title": "Introduction",
+      "content": "Introduction Use case: semantics in QA Example Question: Which animals love to swim? Text available: Polar bears love to swim in the freezing waters of the Arctic. What is hard? • Words can refer to a subset (hyponym) or superset (hypernym) of the concept referred to by another word • We need to have a database of such relationships This is called an ontology 9 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 11,
+      "title": "Introduction",
+      "content": "Introduction Use case: semantics in QA Example Question: What is a good way to remove wine stains? Text available: Salt is a great way to eliminate wine stains What is hard? • Words may be related in other ways, including similarity and gradation • We need to be able to recognize these • Note: all problems up to here are problems for lexical semantics 10 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 12,
+      "title": "Introduction",
+      "content": "Introduction Use case: semantics in QA Example Question: Did Poland reduce its carbon emissions since 1989? Text available: Due to the collapse of the industrial sector after the end of communism in 1989, all countries in Central Europe saw a fall in carbon emissions. Poland is a country in Central Europe. What is hard? • We need to do inference • This is a problem for compositional semantics 11 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 13,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics Outline Introduction Lexical semantics WordNet Word sense disambiguation Word sense induction Compositional semantics PropBank and FrameNet Semantic Role Labelling Summary 12 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 14,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WordNet • A hand-built ontology containing 117,000 synsets (sets of synonymous words) in English. • Synsets are connected by relations such as: • Hyponym/hypernym: IS-A: chair - furniture • Meronym: PART-WHOLE: leg - chair • Antonym: OPPOSITES: good - bad • globalwordnet.org now lists wordnets in over 50 languages (but variable size/quality/licensing) 14 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 15,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics Example WordNet entry for (one sense of) the word chair . 15 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 16,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics • Completely diﬀerent words can be spelled the same (homonyms): I put money in the bank vs He rested at the bank of the river You can do it vs She bought a can of soda • Words can have multiple (related or unrelated) senses (polysemes). 16 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 17,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics Example WordNet entry for the word chair . 17 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 18,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics Example WordNet entry graph visualization for the word chair . 18 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 19,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics How many senses does interest have? • She pays 3% interest on the loan. • He showed a lot of interest in the painting. • Microsoft purchased a controlling interest in Google. • It is in the national interest to invade the Bahamas. • I only have your best interest in mind. • Playing chess is one of my interests. • Business interests lobbied for the legislation. PollEv.com/mdelhoneux 19 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 20,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics How many senses does interest have? Choice between: Lumping usages into a small number of senses Splitting senses to reﬂect ﬁne-grained distinctions 20 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 21,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics How many senses does interest have in WordNet? S1: a sense of concern with and curiosity about someone or something, Synonym: involvement S2: the power of attracting or holding one’s interest (because it is unusual or exciting etc.), Synonym: interestingness S3: a reason for wanting something done, Synonym: sake S4: a ﬁxed charge for borrowing money; usually a percentage of the amount borrowed S5: a diversion that occupies one’s time and thoughts (usually pleasantly), Synonyms: pastime, pursuit S6: a right or legal share of something; a ﬁnancial involvement with something, Synonym: stake S7: (usually plural) a social group whose members control some ﬁeld of activity and who have common aims, Synonym: interest group 21 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 22,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics Synsets (\"Synonym sets\") The basic unit of organization in WordNet. • Each synset is speciﬁc to nouns (.n), verbs (.v), adjectives (.a, .s), or adverbs (.r). • Synonymous words belong to the same synset: car.n.01 = car,auto,automobile. • Polysemous words belong to multiple synsets: car.n.04 = car,elevator car. Numbered roughly in descending order of frequency. • Synsets are organized into a network by relations such as hypernymy, meronymy. E.g. ambulance Is-A car.n.01, car.n.01 Has-A auto accessory. 22 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 23,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics Example WordNet entry graph visualization for the sense car.01 . 23 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 24,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics Word sense disambiguation (WSD) Task Given a polysemous word, ﬁnd the sense in a given context. Data Sense-labeled training data: • She pays 3% interest/INTEREST-MONEY on the loan. • He showed a lot of interest/INTEREST-CURIOSITY in the painting. • Playing chess is one of my interests/INTEREST-HOBBY. Can be treated as supervised classiﬁcation. 25 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 25,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSD Lexical Sample task • Small pre-selected set of target words (line, plant) • Inventory of senses for each word • Train a classiﬁer for each word 26 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 26,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSD All-words task • Every (open-class) word in an entire text • Inventory of senses for each word • Treated as sequence tagging Example of all-words WSD task (Jurafsky and Martin, 2025) 27 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 27,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSD Nearest-neighbour algorithm • Training: • Pass a sense-tagged corpus through an encoder to obtain contextualized embeddings of each word • The embedding of the sense is the average of the embeddings of words tagged with that sense • Inference: • Pass test sentences through an encoder to obtain contextualized embeddings of each word • Find the nearest neighbour in the possible sense embeddings for that word 28 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 28,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSD Nearest neighbour algorithm for WSD (Jurafsky and Martin, 2025) 29 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 29,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSD What about words unseen at training time? • Use the hierarchical structure of WordNet (Levine et al., 2020) • E.g. wheelchair is represented by the embedding of chair 30 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 30,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSD Knowledge-based method • What if you don’t have an annotated corpus for your domain/language? • The simpliﬁed Lesk algorithm: choose sense with most word overlap between gloss and context (not counting function words) 31 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 31,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSD Illustration of the simpliﬁed Lesk algorithm (Jurafsky and Martin, 2025) 32 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 32,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSD Evaluation and state-of-the-art • Word-level accuracy • Human agreement: 75-80% • Most frequent sense baseline: 60-65% • SOTA models (Barba et al., 2021): 80-85% • For non-English languages: limited data but typically lower by 5 to 10% See the diﬀerent SemEval shared tasks for datasets and more results, if you are interested. 33 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 33,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSD Isn’t WSD obsolete? • Contextualized embeddings capture the meaning of words in the context in which they occur • Consider these sentences: S1 She deposited her paycheck at the bank. S2 The bank approved his loan this morning. S3 They had a picnic on the river bank. The vector of the word bank is more similar in S1 and S2 than in S3. 34 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 34,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSD • Sense-aware static embeddings can still be useful • E.g. for sense-aware retrieval • IR queries tend to be underspeciﬁc • E.g. a user wants to ﬁnd out about the swine ﬂu • Likely to use underspeciﬁed query swine User query in the SPIKE sense-aware retrieval system (Eyal et al., 2022). Try it out 35 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 35,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSI Limitations of WordNet • Expensive and time-consuming to build • Cannot deal with new word senses WordNet entry for the word corona 37 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 36,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSI Word Sense Induction (WSI) • Learning word senses in an unsupervised way • By representing word tokens by the contexts in which they occur • Then clustering these representations • Each cluster corresponds to a sense of a word type 38 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 37,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSI Naive WSI (Eyal et al., 2022) 39 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 38,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSI • This is ineﬃcient (storing N vectors for each word type) • Eyal et al. (2022) propose an eﬃcient solution 40 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 39,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSI Scalable WSI (Eyal et al., 2022) Scalable WSI • A word occurrence is represented by its top-k substitutes, lemmatized • All lemmas are clustered based on random samples • Cluster representatives and top-k substitutes are compared to assign cluster to words 41 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 40,
+      "title": "Lexical semantics",
+      "content": "Lexical semantics WSI • Results from Eyal et al. (2022) • Competitive results in multiple tasks Representative words for the two senses of Java and train in Eyal et al. (2022) 42 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 41,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics Outline Introduction Lexical semantics WordNet Word sense disambiguation Word sense induction Compositional semantics PropBank and FrameNet Semantic Role Labelling Summary 43 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 42,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics Compositional semantics • How word meanings combine to form the meaning of sentences. • Who did what to whom? • Can’t we just use syntax? 44 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 43,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics Mary loaded the truck with hay nsubj det obj case obl Hay was loaded onto the truck by Mary nsubj:pass aux:pass case det obl case obl Syntactic analysis does not allow to capture commonalities in argument structure alternations. 45 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 44,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics Argument structure alternations • Mary opened the door. The door opened. • Mary loaded the truck with hay. Mary loaded hay onto the truck. The truck was loaded with hay (by Mary). Hay was loaded onto the truck (by Mary). • John got Mary a present. John got a present for Mary. Mary got a present from John. 46 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 45,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics Semantic roles Indicate the role participants play in some event, e.g. agent or instrument. Datasets: PropBank (Palmer et al., 2005): simpler, more data FrameNet (Baker et al., 1998): richer, less data 48 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 46,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics PropBank Set of roles of a verb sense. E.g: load.01: cause to be burdened Arg0: loader, agent Arg1: bearer Arg2: cargo Arg3: instrument • [Arg0 Mary] loaded [Arg2 hay] onto [Arg1 the truck] • [Arg0 Mary] loaded [Arg1 the truck] with [Arg2 hay] 49 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 47,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics PropBank agree.01 Arg0: Agreer Arg1: Proposition Arg2: Other entity agreeing • [Arg0 The group] agreed [Arg1 it wouldn’t make an oﬀer] • [Arg0 John] agrees [Arg2 with Mary] [Arg1 on everything ] 50 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 48,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics PropBank fall.01 Arg1: Logical subject, patient, thing falling Arg2: Extent, amount fallen Arg3: start point Arg4: end point, end state of Arg1 • [Arg1 Sales] fell [Arg4 to $25M ] [Arg3 from $27M ] 51 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 49,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics PropBank More generally Arg0: Proto-Agent Arg1: Proto-Patient Arg2: Often the benefactive, instrument, attribute or end state Arg3: start point, benefactive, attribute Arg4: end point General patterns but still deﬁned at the predicate level. FrameNet attempts to capture these generalities. 52 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 50,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics FrameNet • James snapped a photo of me with Sheila • Sheila and me had our picture taken by James 53 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 51,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics FrameNet Example frame in FrameNet, from Gamerschlag et al. (2014). 54 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 52,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics FrameNet Partial description of the cutting frame, from Gamerschlag et al. (2014). 55 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 53,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics Semantic Role Labelling (SRL) • Task of ﬁnding the semantic roles of each argument of each predicate in a sentence. • Supervised learning using FrameNet and PropBank 57 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 54,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics Feature-based algorithm 1. Parse the sentence 2. Traverse the tree to ﬁnd all predicates 3. For each predicate: For each node in parse tree Extract features Classify semantic role based on features (can be NONE) 58 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 55,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics S NP=Arg0 DT The NNP San NNP Francisco NNP Examiner VP VBD=TARGET issued NP=Arg1 DT a JJ special NN edition PP=ArgM-TMP IN around NP NN noon NP yesterday 59 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 56,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics Feature-based algorithm • Independent constituent level classiﬁcation may lead to inconsistencies. E.g. using the Arg0 label two times ⇒ 1. Compute label probabilities per constituent 2. Global decoding with viterbi 60 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 57,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics Neural SRL • Treat it as a sequence labelling task using the BIO scheme. • Pass token embedding + predicate embedding to a softmax function • Optionally: decode with CRF Semantic role labelling: who did what to whom, when (Jindal et al., 2020) 61 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 58,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics Neural SRL • Treat it as a sequence labelling task using the BIO scheme. • Pass token embedding + predicate embedding to a softmax function • Optionally: decode with CRF Neural SRL illustration (Jurafsky and Martin, 2025). 61 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 59,
+      "title": "Compositional semantics",
+      "content": "Compositional semantics SRL Evaluation and state-of-the-art • Exact span matching • Human agreement: 66 to 82% depending on the predicate (Gildea and Jurafsky, 2002) • SOTA for English (Fei et al., 2021): 85-89% • Other languages: 70-87% • Note: other languages are few and high-resource (German, French, Italian, Spanish, Portuguese, Finnish, Chinese) • Data is mostly silver (automatically predicted, not manually validated), see the Universal PropBank • Generally, very little work outside English for this task 62 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 60,
+      "title": "Summary",
+      "content": "Summary Outline Introduction Lexical semantics WordNet Word sense disambiguation Word sense induction Compositional semantics PropBank and FrameNet Semantic Role Labelling Summary 63 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 61,
+      "title": "Summary",
+      "content": "Summary Lexical semantics • The study of the meaning of individual words • WordNet: an ontology for lexical semantics • The task of Word Sense Disambiguation • Unsupervised approach: Word Sense Induction Compositional semantics • The study of how word meanings combine to form the meaning of sentences • PropBank and FrameNet: datasets with semantic annotations • The task of semantic role labelling 64 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 62,
+      "title": "Summary",
+      "content": "Summary Acknowledgments The intro, WordNet and WSD slides are largely inspired by Nathan Schneider (based on slides by Sharon Goldwater and Philipp Koehn) The compositional semantics slides also took some inspiration from Nathan Schneider 65 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    },
+    {
+      "slide": 63,
+      "title": "Summary",
+      "content": "Summary References Collin F. Baker, Charles J. Fillmore, and John B. Lowe. 1998. The Berkeley FrameNet project. In COLING 1998 Volume 1: The 17th International Conference on Computational Linguistics. Edoardo Barba, Luigi Procopio, and Roberto Navigli. 2021. ConSeC: Word sense disambiguation as continuous sense comprehension. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing. Matan Eyal, Shoval Sadde, Hillel Taub-Tabib, and Yoav Goldberg. 2022. Large scale substitution-based word sense induction. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). Hao Fei, Meishan Zhang, Bobo Li, and Donghong Ji. 2021. End-to-end semantic role labeling with neural transition-based model. Proceedings of the AAAI Conference on Artiﬁcial Intelligence, 35(14):12803–12811. Thomas Gamerschlag, Doris Gerland, Rainer Osswald, and Wiebke Petersen, editors. 2014. Frames and Concept Types: Applications in Language and Philosophy, volume 94 of Studies in Linguistics and Philosophy. Springer International Publishing, Cham. Daniel Gildea and Daniel Jurafsky. 2002. Automatic labeling of semantic roles. Computational Linguistics, 28(3):245–288. Ishan Jindal, Ranit Aharonov, Siddhartha Brahma, Huaiyu Zhu, and Yunyao Li. 2020. Improved semantic role labeling using parameterized neighborhood memory adaptation. ArXiv, abs/2011.14459. Daniel Jurafsky and James H. Martin. 2025. Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition, with Language Models, 3rd edition. Online manuscript released August 24, 2025. Yoav Levine, Barak Lenz, Or Dagan, Ori Ram, Dan Padnos, Or Sharir, Shai Shalev-Shwartz, Amnon Shashua, and Yoav Shoham. 2020. SenseBERT: Driving some sense into BERT. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics. Martha Palmer, Daniel Gildea, and Paul Kingsbury. 2005. The Proposition Bank: An annotated corpus of semantic roles. Computational Linguistics, 31(1):71–106. 66 NLP: Semantic processing",
+      "notes": "",
+      "images": [],
+      "visual_text": [],
+      "preview_image": ""
+    }
+  ]
+}
