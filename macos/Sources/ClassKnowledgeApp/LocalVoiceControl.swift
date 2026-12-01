@@ -152,8 +152,8 @@ struct LocalVoiceControl: View {
                         Text("Choose a voice matching the language of the displayed text.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        if advanceToNext != nil {
-                            Text("When narration finishes, the next slide plays automatically. Stop or change slides to end continuous narration.")
+                        if advanceToNext != nil && nextContentID != nil {
+                            Text("When narration finishes, the next page plays automatically. Stop or change pages to end continuous narration.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

@@ -22,7 +22,7 @@ struct ElasticPresentationStage<Content: View>: View {
                 .allowsHitTesting(false)
         }
         .clipped()
-        .background(WheelInput(onDelta: receive, onQuiet: settle, onCancel: cancelPull))
+        .background(PresentationWheelInput(onDelta: receive, onQuiet: settle, onCancel: cancelPull))
         .accessibilityLabel("Presentation page \(index + 1) of \(count). Scroll to turn pages.")
     }
 
@@ -68,22 +68,25 @@ final class PresentationRegionView: NSView {
 }
 
 /// Observe wheel events only inside this stage, including trackpad momentum.
-private struct WheelInput: NSViewRepresentable {
+struct PresentationWheelInput: NSViewRepresentable {
     let onDelta: (CGFloat) -> Void
     let onQuiet: () -> Void
     let onCancel: () -> Void
+    var scrollContentFirst = false
 
     func makeNSView(context: Context) -> WheelView {
         let view = WheelView()
         view.onDelta = onDelta
         view.onQuiet = onQuiet
         view.onCancel = onCancel
+        view.scrollContentFirst = scrollContentFirst
         return view
     }
     func updateNSView(_ view: WheelView, context: Context) {
         view.onDelta = onDelta
         view.onQuiet = onQuiet
         view.onCancel = onCancel
+        view.scrollContentFirst = scrollContentFirst
         view.installMonitorIfNeeded()
     }
     static func dismantleNSView(_ view: WheelView, coordinator: ()) { view.stop() }
@@ -92,6 +95,7 @@ private struct WheelInput: NSViewRepresentable {
         var onDelta: ((CGFloat) -> Void)?
         var onQuiet: (() -> Void)?
         var onCancel: (() -> Void)?
+        var scrollContentFirst = false
         private enum Route { case navigation, text }
         private var route: Route?
         private var momentumRoute: Route?
@@ -154,7 +158,8 @@ private struct WheelInput: NSViewRepresentable {
                 guard area.contains(point) else { return event }
                 let overStage = convert(bounds, to: root).contains(point)
                 let overText = !overStage && markers.contains { $0.isText && $0.convert($0.visibleRect, to: root).contains(point) }
-                route = overText && textCanScroll(root: root, point: point, delta: -event.scrollingDeltaY) ? .text : .navigation
+                let shouldScrollContent = overText || (overStage && scrollContentFirst)
+                route = shouldScrollContent && textCanScroll(root: root, point: point, delta: -event.scrollingDeltaY) ? .text : .navigation
                 momentumRoute = nil
             }
             let owned = route == .navigation

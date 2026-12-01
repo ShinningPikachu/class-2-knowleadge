@@ -3,6 +3,7 @@ import Foundation
 enum WorkspaceArea: String, CaseIterable, Identifiable {
     case library = "Library"
     case agent = "Agent"
+    case thesisCompanion = "Thesis Companion"
     case lectureNotes = "Lecture Notes"
     case jobQueue = "Job Queue"
     case sharing = "Share"
@@ -14,7 +15,8 @@ enum WorkspaceArea: String, CaseIterable, Identifiable {
         switch self {
         case .library: "books.vertical"
         case .agent: "sparkles"
-        case .lectureNotes: "waveform.and.note"
+        case .thesisCompanion: "book.pages"
+        case .lectureNotes: "note.text"
         case .jobQueue: "tray.full"
         case .sharing: "square.and.arrow.up"
         case .settings: "gearshape"

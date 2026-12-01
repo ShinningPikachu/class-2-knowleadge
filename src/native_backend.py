@@ -586,10 +586,19 @@ class NativeBackend:
             if params.get("document_id"):
                 document = self.library.get_document(str(params["document_id"]))
                 path, name = document.stored_path, document.original_name
+                location = f"{document.subject_name} / {document.folder_name or 'Subject files'}"
             else:
                 path = Path(str(params.get("path", "")))
                 name = path.name
-            return _serialize(self.companion.open(path, self.config, name=name))
+                location = str(path.expanduser().parent)
+            return _serialize(self.companion.open(path, self.config, name=name, location=location))
+        if method == "companion.history":
+            return _serialize(self.companion.recent(limit=int(params.get("limit", 100))))
+        if method == "companion.reopen":
+            return _serialize(self.companion.reopen(str(params.get("id", "")), self.config))
+        if method == "companion.forget":
+            self.companion.forget(str(params["id"]) if params.get("id") else None)
+            return _serialize(self.companion.recent())
         if method == "companion.ask":
             from src.thesis_companion import explain_document
             config = replace(self.config, **(params.get("config") or {}))

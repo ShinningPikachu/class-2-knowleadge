@@ -30,6 +30,7 @@ final class AppModel: ObservableObject {
     @Published var isAgentResponding = false
 
     let backend = BackendClient()
+    let companion = ThesisCompanionModel()
     private var didStart = false
     private let workspaceDefaultsKey = "classKnowledgeWorkspaceRoot"
 
@@ -73,6 +74,7 @@ final class AppModel: ObservableObject {
             return
         }
         await backend.stop()
+        companion.clear()
         didStart = false
         isConnected = false
         snapshot = nil
@@ -208,6 +210,11 @@ final class AppModel: ObservableObject {
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    func openInCompanion(_ document: LibraryDocument) {
+        selectedArea = .thesisCompanion
+        Task { await companion.open(backend: backend, documentID: document.id) }
     }
 
     func selectDocument(_ document: LibraryDocument) {

@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sqlite3
+import time
 import tempfile
 import threading
 from typing import Any
@@ -32,6 +34,16 @@ class CompanionDocument:
     notice: str = ""
 
 
+@dataclass(frozen=True)
+class CompanionRecentFile:
+    id: str
+    name: str
+    location: str
+    opened_at: float
+    page_count: int
+    available: bool
+
+
 class ThesisCompanion:
     """Keep dropped files outside the library and reuse content-addressed snapshots."""
 
@@ -39,7 +51,7 @@ class ThesisCompanion:
         self.cache_root = cache_root
         self._lock = threading.Lock()
 
-    def open(self, path: Path, config: PipelineConfig, *, name: str | None = None) -> CompanionDocument:
+    def open(self, path: Path, config: PipelineConfig, *, name: str | None = None, location: str | None = None) -> CompanionDocument:
         path = path.expanduser().resolve()
         if path.suffix.lower() not in SUPPORTED_SLIDE_SUFFIXES:
             raise ValueError("Choose a PDF, PPTX, or PPT file.")
@@ -52,7 +64,7 @@ class ThesisCompanion:
             source = staging / f"source{path.suffix.lower()}"
             shutil.copyfile(path, source)
             digest = hashlib.sha256()
-            digest.update(source.suffix.encode())
+            digest.update(f"reader-v1:{source.suffix}:ocr={config.enable_ocr}".encode())
             with source.open("rb") as stream:
                 for block in iter(lambda: stream.read(1024 * 1024), b""):
                     digest.update(block)
@@ -67,11 +79,117 @@ class ThesisCompanion:
                         "notice": notice,
                     }
                     (staging / "document.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-                    if destination.exists():
-                        shutil.rmtree(destination)
-                    # All output becomes visible together, after successful extraction.
-                    staging.rename(destination)
-        return self.get(document_id, name=name or path.name)
+                    # All output becomes visible together. A second app process
+                    # may finish the same immutable snapshot at the same time.
+                    try:
+                        staging.rename(destination)
+                    except OSError:
+                        if not (destination / "document.json").is_file():
+                            raise
+        document = self.get(document_id, name=name or path.name)
+        self._remember(document, location=str(path.parent) if location is None else location, source_path=str(path))
+        return document
+
+    def _history(self) -> sqlite3.Connection:
+        """Use SQLite transactions so desktop and browser visits cannot overwrite one another."""
+        self.cache_root.mkdir(parents=True, exist_ok=True)
+        connection = sqlite3.connect(self.cache_root / "history.sqlite3", timeout=10)
+        connection.row_factory = sqlite3.Row
+        try:
+            with connection:
+                connection.execute("""CREATE TABLE IF NOT EXISTS recent_documents (
+                    id TEXT PRIMARY KEY, name TEXT NOT NULL, location TEXT NOT NULL,
+                    source_path TEXT NOT NULL, opened_at REAL NOT NULL, page_count INTEGER NOT NULL
+                )""")
+                connection.execute("CREATE TABLE IF NOT EXISTS history_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+                connection.execute("BEGIN IMMEDIATE")
+                imported = connection.execute("SELECT 1 FROM history_metadata WHERE key = 'existing_snapshots'").fetchone()
+                if imported is None:
+                    # Earlier readers kept snapshots without their original filename.
+                    # Recover their PDF title or first text line for the initial history.
+                    for manifest in self.cache_root.glob("*/document.json"):
+                        if not re.fullmatch(r"[0-9a-f]{64}", manifest.parent.name):
+                            continue
+                        try:
+                            document = self.get(manifest.parent.name)
+                            title = ""
+                            try:
+                                import fitz
+                                with fitz.open(document.pdf_path) as pdf:
+                                    title = str(pdf.metadata.get("title") or "").strip()
+                            except Exception:
+                                pass
+                            if not title:
+                                title = next((line.strip() for page in document.pages for line in page.text.splitlines() if line.strip()), "Previously opened document")
+                            source = next(iter(manifest.parent.glob("source.*")), Path(document.pdf_path))
+                            name = " ".join(title.split())[:120]
+                            if not name.lower().endswith(source.suffix.lower()):
+                                name += source.suffix.lower()
+                            connection.execute("INSERT OR IGNORE INTO recent_documents VALUES (?, ?, ?, ?, ?, ?)",
+                                               (document.id, name, "Previously opened", "", manifest.stat().st_mtime, len(document.pages)))
+                        except (OSError, ValueError, TypeError):
+                            continue
+                    connection.execute("INSERT INTO history_metadata VALUES ('existing_snapshots', '1')")
+            return connection
+        except BaseException:
+            connection.close()
+            raise
+
+    def _remember(self, document: CompanionDocument, *, location: str, source_path: str) -> None:
+        connection = self._history()
+        try:
+            with connection:
+                connection.execute("""INSERT INTO recent_documents VALUES (?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(id) DO UPDATE SET name=excluded.name, location=excluded.location,
+                    source_path=excluded.source_path, opened_at=excluded.opened_at, page_count=excluded.page_count""",
+                    (document.id, document.name, location, source_path, time.time(), len(document.pages)))
+        finally:
+            connection.close()
+
+    def recent(self, *, limit: int = 100) -> list[CompanionRecentFile]:
+        connection = self._history()
+        try:
+            rows = connection.execute("SELECT * FROM recent_documents ORDER BY opened_at DESC, id LIMIT ?", (max(1, min(200, int(limit))),)).fetchall()
+        finally:
+            connection.close()
+        entries = []
+        for row in rows:
+            folder = self.cache_root / row["id"]
+            snapshot_exists = bool(re.fullmatch(r"[0-9a-f]{64}", row["id"])) and (folder / "document.json").is_file() and any(
+                (folder / candidate).is_file() for candidate in ("source.pdf", "reader.pdf", "converted/source.pdf", "rendered_presentation/source.pdf")
+            )
+            available = snapshot_exists or bool(row["source_path"] and Path(row["source_path"]).is_file())
+            entries.append(CompanionRecentFile(row["id"], row["name"], row["location"], row["opened_at"], row["page_count"], available))
+        return entries
+
+    def reopen(self, document_id: str, config: PipelineConfig) -> CompanionDocument:
+        connection = self._history()
+        try:
+            row = connection.execute("SELECT * FROM recent_documents WHERE id = ?", (document_id,)).fetchone()
+        finally:
+            connection.close()
+        if row is None:
+            raise ValueError("This file is no longer in recent history. Choose it again.")
+        try:
+            document = self.get(document_id, name=row["name"])
+        except ValueError:
+            if row["source_path"] and Path(row["source_path"]).is_file():
+                return self.open(Path(row["source_path"]), config, name=row["name"], location=row["location"])
+            raise ValueError("This file is no longer available. Choose the original file again.") from None
+        self._remember(document, location=row["location"], source_path=row["source_path"])
+        return document
+
+    def forget(self, document_id: str | None = None) -> None:
+        """Remove history metadata while retaining the documents themselves."""
+        connection = self._history()
+        try:
+            with connection:
+                if document_id is None:
+                    connection.execute("DELETE FROM recent_documents")
+                else:
+                    connection.execute("DELETE FROM recent_documents WHERE id = ?", (document_id,))
+        finally:
+            connection.close()
 
     def get(self, document_id: str, *, name: str = "Document") -> CompanionDocument:
         if not re.fullmatch(r"[0-9a-f]{64}", document_id):
@@ -111,9 +229,9 @@ class ThesisCompanion:
             pdf_path = source
         else:
             payload = PDFProcessor(config).process(source, staging / "slides.json")
-            pages = [CompanionPage(int(slide["number"]), "\n\n".join(
+            pages = [CompanionPage(int(slide["slide"]), "\n\n".join(
                 str(slide.get(key, "")).strip() for key in ("title", "content", "notes") if slide.get(key)
-            )) for slide in payload["slides"]]
+            ) + ("\n\n" + "\n".join(slide.get("visual_text", [])) if slide.get("visual_text") else "")) for slide in payload["slides"]]
             # Prefer the faithful LibreOffice PDF already produced by PDFProcessor.
             pdf_path = next(iter(staging.glob("**/source.pdf")), None)
             if pdf_path is None:

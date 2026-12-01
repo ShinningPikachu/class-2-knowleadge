@@ -473,6 +473,12 @@ struct LibraryWorkspaceView: View {
                                 .foregroundStyle(.secondary)
                         }
                         Spacer()
+                        if ["pdf", "ppt", "pptx"].contains(document.fileURL.pathExtension.lowercased()) {
+                            Button { model.openInCompanion(document) } label: {
+                                Image(systemName: "book.pages")
+                            }
+                            .help("Open in Thesis Companion")
+                        }
                         Button {
                             openWindow(id: "library-document", value: document.id)
                         } label: {

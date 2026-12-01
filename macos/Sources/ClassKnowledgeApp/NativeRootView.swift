@@ -75,6 +75,8 @@ struct NativeRootView: View {
                         LibraryWorkspaceView()
                     case .agent:
                         AgentWorkspaceView()
+                    case .thesisCompanion:
+                        ThesisCompanionWorkspaceView(reader: model.companion)
                     case .lectureNotes:
                         LectureWorkspaceView()
                     case .jobQueue:

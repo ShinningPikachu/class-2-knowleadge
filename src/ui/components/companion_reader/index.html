@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {box-sizing:border-box} body {margin:0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#27312e}
+header {display:flex;align-items:center;gap:12px;padding:10px 0;background:white;position:sticky;top:0;z-index:2}
+button {background:#235c4a;color:white;border:0;border-radius:7px;padding:9px 14px;cursor:pointer;font:inherit}
+button:disabled {opacity:.45;cursor:default} #status {color:#68756f;font-size:12px}
+#viewport {height:660px;overflow:auto;background:#e8edea;padding:20px;border-radius:10px}
+#page {position:relative;background:white;margin:0 auto;box-shadow:0 3px 20px #0002;flex-shrink:0}
+#page img {width:100%;height:100%;position:absolute;inset:0;user-select:none;pointer-events:none}
+#page span {position:absolute;color:transparent;white-space:pre;cursor:text;transform-origin:top left;line-height:1}
+#page span::selection {background:#2c9b7370;color:transparent}
+details {margin-top:12px} #text {font-size:17px;line-height:1.6;white-space:pre-wrap;padding:12px;max-height:240px;overflow:auto}
+@media(prefers-color-scheme:dark) {
+ body {color:#e4ece7} header {background:#151b18}
+ #status {color:#aab8b0} #viewport {background:#222e28}
+}
+</style>
+</head>
+<body>
+<header><button id="use" disabled>Use selected passage</button><span id="status">Highlight text on the page or in Page text below.</span></header>
+<div id="viewport"><div id="page"></div></div>
+<details><summary>Page text · useful for scanned pages and converted slides</summary><div id="text"></div></details>
+<script>
+const post=(type,data={})=>parent.postMessage({isStreamlitMessage:true,type,...data},"*");
+const page=document.getElementById('page'),text=document.getElementById('text'),use=document.getElementById('use'),status=document.getElementById('status');
+let selected='',signature='',args=null;
+function height(){post('streamlit:setFrameHeight',{height:document.documentElement.scrollHeight});}
+function draw(){
+ if(!args)return;
+ const available=document.getElementById('viewport').clientWidth;
+ if(available<=40)return;
+ const a=args,key=a.document_id+':'+a.number+':'+a.zoom+':'+available;
+ if(key===signature)return;signature=key;
+ page.replaceChildren();selected='';use.disabled=true;
+ const scale=a.zoom * Math.min(1,(available-40)/a.width);
+ page.style.width=(a.width*scale)+'px';page.style.height=(a.height*scale)+'px';
+ const img=document.createElement('img');img.src='data:image/png;base64,'+a.image;img.alt='Document page '+a.number;page.append(img);
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ for(const word of a.words){
+  const [x0,y0,x1,y1,value]=word,span=document.createElement('span'),size=(y1-y0)*scale;
+  span.textContent=value+' ';span.style.left=(x0*scale)+'px';span.style.top=(y0*scale)+'px';span.style.fontSize=size+'px';
+  ctx.font=size+'px sans-serif';const natural=ctx.measureText(value).width;
+  if(natural>0)span.style.transform='scaleX('+((x1-x0)*scale/natural)+')';page.append(span);
+ }
+ text.textContent=a.text||'No readable text on this page. An OCR copy may help.';
+ document.getElementById('viewport').scrollTo(0,0);height();
+}
+window.addEventListener('message',event=>{
+ if(event.data.type!=='streamlit:render')return;
+ args=event.data.args;draw();
+});
+new ResizeObserver(draw).observe(document.getElementById('viewport'));
+// Keep a wheel gesture on its original route. Zoomed pages pan until their
+// edge; a later gesture turns one page after the wheel/trackpad settles.
+const viewport=document.getElementById('viewport');
+let wheelPull=0,wheelRoute=null,wheelTimer=null;
+viewport.addEventListener('wheel',event=>{
+ if(event.ctrlKey||Math.abs(event.deltaX)>Math.abs(event.deltaY)||!event.deltaY)return;
+ if(wheelRoute===null){
+  const maximum=Math.max(0,viewport.scrollHeight-viewport.clientHeight);
+  const canPan=event.deltaY>0?viewport.scrollTop<maximum-1:viewport.scrollTop>1;
+  wheelRoute=maximum>1&&canPan?'pan':'page';
+ }
+ clearTimeout(wheelTimer);
+ if(wheelRoute==='page'){
+  event.preventDefault();
+  const units=event.deltaMode===1?16:event.deltaMode===2?viewport.clientHeight:1;
+  wheelPull=Math.max(-142,Math.min(142,wheelPull+event.deltaY*units));
+ }
+ wheelTimer=setTimeout(()=>{
+  const turn=wheelRoute==='page'&&Math.abs(wheelPull)>=118;
+  const step=wheelPull>0?1:-1;
+  wheelRoute=null;wheelPull=0;wheelTimer=null;
+  if(turn&&args&&args.number+step>=1&&args.number+step<=args.count){
+   post('streamlit:setComponentValue',{value:{action:'page',page:args.number+step,nonce:Date.now()}});
+  }
+ },160);
+},{passive:false});
+document.addEventListener('selectionchange',()=>{
+ const selection=window.getSelection();
+ selected=selection?.toString().trim()||'';use.disabled=!selected;
+ status.textContent=selected?selected.length+' characters selected':'Highlight text on the page or in Page text below.';
+});
+use.addEventListener('mousedown',event=>event.preventDefault());
+use.addEventListener('click',()=>{if(selected)post('streamlit:setComponentValue',{value:{text:selected,nonce:Date.now()}})});
+document.querySelector('details').addEventListener('toggle',height);
+post('streamlit:componentReady',{apiVersion:1});height();
+</script>
+</body></html>

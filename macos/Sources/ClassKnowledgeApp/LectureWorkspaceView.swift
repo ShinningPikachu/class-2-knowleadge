@@ -18,11 +18,22 @@ struct LectureWorkspaceView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                VStack(alignment: .leading, spacing: 5) {
-                    Text("Lecture Notes")
-                        .font(.largeTitle.weight(.semibold))
-                    Text("Queue a recording, class slides, or both. Processing runs locally in the background.")
-                        .foregroundStyle(.secondary)
+                HStack(spacing: 14) {
+                    Image(systemName: WorkspaceArea.lectureNotes.symbol)
+                        .font(.system(size: 26, weight: .medium))
+                        .foregroundStyle(.white)
+                        .frame(width: 52, height: 52)
+                        .background(
+                            LinearGradient(colors: [.indigo, .blue], startPoint: .topLeading, endPoint: .bottomTrailing),
+                            in: RoundedRectangle(cornerRadius: 13)
+                        )
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text("Lecture Notes")
+                            .font(.largeTitle.weight(.semibold))
+                        Text("Queue a recording, class slides, or both. Processing runs locally in the background.")
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 GroupBox("1. Lecture sources") {
